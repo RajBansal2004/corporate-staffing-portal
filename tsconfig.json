@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "app/components/employee/QuickLinks.jsx", "app/components/employee/LatestNoticeCard.jsx", "app/components/employee/QuickActionCard.jsx", "app/components/employee/StatCard.jsx"  ],
   "exclude": ["node_modules"]
 }
