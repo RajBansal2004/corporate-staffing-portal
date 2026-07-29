@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-import Header from "./components/layout/Header";
-import Footer from "./components/layout/Footer";
+import Providers from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +23,13 @@ export const metadata: Metadata = {
 
   description:
     "Leading manpower, recruitment, staffing, payroll, security and facility management company providing workforce solutions across India.",
+icons: {
+  icon: [
+    { url: "/logo.png", type: "image/png", sizes: "512x512" },
+  ],
+  apple: "/logo.png",
+},
+
 
   keywords: [
     "manpower services",
@@ -72,7 +77,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <Providers>
+
+            {children}
+
+          </Providers>
+        </main>
       </body>
     </html>
   );

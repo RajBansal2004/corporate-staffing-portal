@@ -17,19 +17,82 @@ import Image from "next/image";
 export default function ContactPage() {
     return (
         <div className=" min-h-screen">
-            <div className="bg-[#F5F8FC] max-w-9xl mx-auto px-6 lg:px-14 px-4 py-5">
-
-                <h1 className="text-[28px] font-semibold text-[#111827]">
-                    Contact Us
-                </h1>
-
-                <div className="mt-1 text-[12px] text-[#94A3B8]">
-                    Home
-                    <span className="mx-2">›</span>
-                    Contact Us
-                </div>
-
-            </div>
+          <section className="relative overflow-hidden">
+                  <div className="absolute inset-0">
+                    <Image
+                      src="/about-image.jpg"
+                      alt="About Banner"
+                      fill
+                      priority
+                      className="object-cover"
+                    />
+          
+                    <div className="absolute inset-0 bg-[#071B45]/75" />
+          
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#081F49]/90 via-[#081F49]/75 to-transparent" />
+          
+                  </div>
+          
+                  <div className="relative max-w-7xl mx-auto ">
+          
+                    <div className="min-h-[120px] flex p-6">
+          
+                      <div className="max-w-3xl">
+                        <h1
+                          className="
+                    text-2xl
+                    md:text-3xl
+                    font-bold
+                    text-white
+                    "
+                        >
+                          Contact Us
+                        </h1>
+                        <div
+                          className="
+                    mt-5
+                    inline-flex
+                    items-center
+                    gap-2
+                    rounded-xl
+                    bg-white/10
+                    backdrop-blur-xl
+                    px-5
+                    py-3
+                    text-sm
+                    text-blue-100
+                    "
+                        >
+                          <span>Home</span>
+          
+                          <span className="text-white">›</span>
+          
+                          <span className="font-semibold text-white">
+                            Contact Us
+                          </span>
+                        </div>
+          
+                        <p
+                          className="
+                    mt-6
+                    max-w-2xl
+                    text-sm
+                    leading-6
+                    text-blue-100
+                    "
+                        >
+                          Delivering trusted manpower, recruitment, staffing,
+                          payroll and facility management solutions with
+                          excellence, compliance and long-term client partnerships.
+                        </p>
+          
+                      </div>
+          
+                    </div>
+          
+                  </div>
+          
+                </section>
             <div className="max-w-9xl mx-auto lg:px-6 px-2">
 
                 <div className="bg-white overflow-hidden">
@@ -241,13 +304,13 @@ export default function ContactPage() {
     border border-[#E5EAF3]
     shadow-sm
   ">
-    <iframe
-      src="https://www.google.com/maps?q=Sector+62+Noida&output=embed"
-      className="w-full h-[280px]"
-      loading="lazy"
-      title="Google Map"
-    />
-  </div>
+                                        <iframe
+                                            src="https://www.google.com/maps?q=Sector+62+Noida&output=embed"
+                                            className="w-full h-[280px]"
+                                            loading="lazy"
+                                            title="Google Map"
+                                        />
+                                    </div>
                                 </div>
 
                                 {/* MAP */}

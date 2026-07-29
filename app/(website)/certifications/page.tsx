@@ -53,96 +53,198 @@ export default function CompliancePage() {
     <div className="min-h-screen">
       <PageBanner
         title="Compliance & Certifications"
+        image="/about-image.jpg"
+        description="Our certifications and compliance standards reflect our commitment to quality, operational excellence, legal compliance and trusted workforce management services."
         breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Compliance" },
+          {
+            label: "Home",
+            href: "/",
+          },
+          {
+            label: "Certifications",
+          },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto">
-        <div className="bg-white overflow-hidden">
-          {/* Cards Section */}
-          <div className="p-4 lg:p-8">
-            <div
-              className="
-              grid
-              grid-cols-2
-              lg:grid-cols-4
-              gap-4
-              "
-            >
-              {certifications.map((item, index) => {
-                const Icon = item.icon;
+      <div className="max-w-7xl mx-auto px-5 py-10">
 
-                return (
-                  <div
-                    key={index}
+        <div
+          className="
+    grid
+    grid-cols-1
+    sm:grid-cols-2
+    lg:grid-cols-3
+    xl:grid-cols-4
+    gap-6
+    "
+        >
+
+          {certifications.map((item, index) => {
+
+            const Icon = item.icon;
+
+            return (
+
+              <div
+                key={index}
+                className="
+          group
+          relative
+          overflow-hidden
+
+          rounded-2xl
+
+          border
+          border-slate-400
+          shadow-lg
+          bg-white
+
+          p-7
+
+          transition-all
+          duration-300
+
+          hover:-translate-y-2
+          hover:border-[#0D3B8E]
+          hover:shadow-[0_18px_45px_rgba(13,59,142,.10)]
+          "
+              >
+
+                {/* Top Accent */}
+
+                <div
+                  className="
+            absolute
+            top-0
+            left-0
+
+            h-1
+            w-full
+
+            bg-[#0D3B8E]
+
+            scale-x-0
+
+            origin-left
+
+            transition-transform
+            duration-500
+
+            group-hover:scale-x-100
+            "
+                />
+
+                {/* Icon */}
+
+                <div
+                  className="
+            mx-auto
+
+            flex
+            h-18
+            w-18
+
+            items-center
+            justify-center
+
+            rounded-full
+
+            bg-[#EEF4FF]
+
+            transition-all
+            duration-300
+
+            group-hover:bg-[#0D3B8E]
+            "
+                >
+
+                  <Icon
+                    size={34}
+                    strokeWidth={1.7}
                     className="
-                    border
-                    border-[#E2E8F0]
-                    rounded-md
-                    bg-white
-                    text-center
-                    py-6
-                    px-3
-                    hover:shadow-md
-                    transition-all
-                    duration-300
-                    "
+              text-[#0D3B8E]
+
+              transition-all
+              duration-300
+
+              group-hover:text-white
+              "
+                  />
+
+                </div>
+
+                {/* Title */}
+
+                <h3
+                  className="
+            mt-4
+
+            text-lg
+
+            font-bold
+
+            leading-7
+
+            text-[#1E293B]
+            text-center
+
+            min-h-[56px]
+            "
+                >
+                  {item.title}
+                </h3>
+
+
+                <div className="flex justify-center">
+
+                  <button
+                    className="
+    inline-flex
+    items-center
+    gap-2
+
+    rounded-lg
+
+    border
+    border-[#D7E6FF]
+
+    px-5
+    py-2.5
+
+    text-sm
+    font-semibold
+
+    text-[#0D3B8E]
+
+    transition-all
+    duration-300
+
+    hover:bg-[#0D3B8E]
+    hover:text-white
+    "
                   >
-                    <div
-                      className="
-                      w-14
-                      h-14
-                      mx-auto
-                      rounded-full
-                      border
-                      border-[#D9E2F2]
-                      flex
-                      items-center
-                      justify-center
-                      "
-                    >
-                      <Icon
-                        size={28}
-                        strokeWidth={1.7}
-                        className="text-[#0D3B8E]"
-                      />
-                    </div>
+                    View Certificate
 
-                    <h3
-                      className="
-                      mt-4
-                      text-[13px]
-                      font-medium
-                      text-[#374151]
-                      min-h-[36px]
-                      "
-                    >
-                      {item.title}
-                    </h3>
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
 
-                    <button
-                      className="
-                      mt-2
-                      text-[12px]
-                      text-[#0D3B8E]
-                      hover:underline
-                      "
-                    >
-                      View / Download
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+                  </button>
+
+                </div>
+
+              </div>
+
+            );
+
+          })}
+
         </div>
-        
+
       </div>
       <div className=" max-w-9xl mx-auto   bg-[#0D3B8E]     py-8  " >
-            <div
-              className="
+        <div
+          className="
               flex
               flex-col
               md:flex-row
@@ -152,36 +254,36 @@ export default function CompliancePage() {
               text-center
               px-12
               "
-            >
-              <ShieldCheck
-                size={150}
-                strokeWidth={1}
-                className="text-white"
-              />
+        >
+          <ShieldCheck
+            size={150}
+            strokeWidth={1}
+            className="text-white"
+          />
 
-              <div>
-                <h3
-                  className="
+          <div>
+            <h3
+              className="
                   text-white
                   text-[16px]
                   font-semibold
                   "
-                >
-                  We are 100% Compliant with all Statutory Requirements
-                </h3>
+            >
+              We are 100% Compliant with all Statutory Requirements
+            </h3>
 
-                <p
-                  className="
+            <p
+              className="
                   text-white/80
                   text-sm
                   mt-1
                   "
-                >
-                  Your business is safe with us.
-                </p>
-              </div>
-            </div>
+            >
+              Your business is safe with us.
+            </p>
           </div>
+        </div>
+      </div>
     </div>
   );
 }

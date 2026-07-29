@@ -28,35 +28,42 @@ export default function IndustriesPage() {
     ];
 
     return (
-        <div className="bg-[#f5f8fc] min-h-screen py-6">
-             <PageBanner
-                        title=" Industries Served"
-                        breadcrumbs={[
-                            { label: "Home", href: "/" },
-                            { label: "Industries" },
-                        ]}
-                    />
+        <div className="bg-[#f5f8fc] min-h-screen">
+            <PageBanner
+                title="Industries"
+                image="/about-image.jpg"
+                description="Delivering specialized manpower, staffing, payroll and facility management solutions across diverse industries with a commitment to quality, compliance and operational excellence."
+                breadcrumbs={[
+                    {
+                        label: "Home",
+                        href: "/",
+                    },
+                    {
+                        label: "Industries",
+                    },
+                ]}
+            />
             <div className="max-w-9xl mx-auto ">
                 <div className=" overflow-hidden">
-                   
+
 
                     {/* Industries Grid */}
-                   {/* Industries Grid */}
+                    {/* Industries Grid */}
 
-<div className="bg-white lg:p-12 p-4">
-  <div
-    className="
+                    <div className="bg-white lg:p-12 p-4">
+                        <div
+                            className="
     grid
     grid-cols-2
     md:grid-cols-3
     lg:grid-cols-5
     gap-5
     "
-  >
-    {industries.map((item, index) => (
-      <div
-        key={index}
-        className="
+                        >
+                            {industries.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="
         border
         border-[#E2E8F0]
         rounded-md
@@ -67,54 +74,54 @@ export default function IndustriesPage() {
         transition-all
         duration-300
         "
-      >
-        {/* Image */}
+                                >
+                                    {/* Image */}
 
-        <div
-          className="
+                                    <div
+                                        className="
           h-[110px]
           relative
           overflow-hidden
           "
-        >
-          <Image
-            src={item.icon}
-            alt={item.name}
-            fill
-            className="
+                                    >
+                                        <Image
+                                            src={item.icon}
+                                            alt={item.name}
+                                            fill
+                                            className="
             object-cover
             transition-transform
             duration-500
             hover:scale-110
             "
-          />
-        </div>
+                                        />
+                                    </div>
 
-        {/* Title */}
+                                    {/* Title */}
 
-        <div
-          className="
+                                    <div
+                                        className="
           bg-[#F8FAFC]
           border-t
           border-[#E2E8F0]
           py-3
           text-center
           "
-        >
-          <p
-            className="
+                                    >
+                                        <p
+                                            className="
             text-[12px]
             font-medium
             text-[#374151]
             "
-          >
-            {item.name}
-          </p>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
+                                        >
+                                            {item.name}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
 
                     {/* Blue Stats Strip */}
                     <div

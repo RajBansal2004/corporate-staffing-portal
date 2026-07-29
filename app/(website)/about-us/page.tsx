@@ -37,32 +37,82 @@ export default function AboutPage() {
 
   return (
     <div className="bg-[#f5f8fc]">
-      <div className="px-6 md:px-14 pt-4 pb-3">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/about-image.jpg"
+            alt="About Banner"
+            fill
+            priority
+            className="object-cover"
+          />
 
-        <h1 className="
-    text-[24px]
-    md:text-[28px]
-    font-semibold
-    text-[#0D3B8E]
-    leading-none
-    "
-        >
-          About Us
-        </h1>
+          <div className="absolute inset-0 bg-[#071B45]/75" />
 
-        <div
-          className="
-    mt-2
-    text-[12px]
-    text-[#94A3B8]
-    "
-        >
-          Home
-          <span className="mx-2">›</span>
-          About Us
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081F49]/90 via-[#081F49]/75 to-transparent" />
+
         </div>
 
-      </div>
+        <div className="relative max-w-7xl mx-auto ">
+
+          <div className="min-h-[120px] flex p-6">
+
+            <div className="max-w-3xl">
+              <h1
+                className="
+          text-2xl
+          md:text-3xl
+          font-bold
+          text-white
+          "
+              >
+                About Us
+              </h1>
+              <div
+                className="
+          mt-5
+          inline-flex
+          items-center
+          gap-2
+          rounded-xl
+          bg-white/10
+          backdrop-blur-xl
+          px-5
+          py-3
+          text-sm
+          text-blue-100
+          "
+              >
+                <span>Home</span>
+
+                <span className="text-white">›</span>
+
+                <span className="font-semibold text-white">
+                  About Us
+                </span>
+              </div>
+
+              <p
+                className="
+          mt-6
+          max-w-2xl
+          text-sm
+          leading-6
+          text-blue-100
+          "
+              >
+                Delivering trusted manpower, recruitment, staffing,
+                payroll and facility management solutions with
+                excellence, compliance and long-term client partnerships.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
       <div className="bg-white rounded-lg overflow-hidden">
 
         {/* COMPANY OVERVIEW */}
@@ -84,35 +134,35 @@ export default function AboutPage() {
 
               <ul className="mt-6 space-y-4">
 
-  <li className="flex items-center gap-3">
-    <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
-    <span className="text-gray-700 text-sm">
-      Experienced Management
-    </span>
-  </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
+                  <span className="text-gray-700 text-sm">
+                    Experienced Management
+                  </span>
+                </li>
 
-  <li className="flex items-center gap-3">
-    <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
-    <span className="text-gray-700 text-sm">
-      Quality Service Delivery
-    </span>
-  </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
+                  <span className="text-gray-700 text-sm">
+                    Quality Service Delivery
+                  </span>
+                </li>
 
-  <li className="flex items-center gap-3">
-    <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
-    <span className="text-gray-700 text-sm">
-      100% Compliance
-    </span>
-  </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
+                  <span className="text-gray-700 text-sm">
+                    100% Compliance
+                  </span>
+                </li>
 
-  <li className="flex items-center gap-3">
-    <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
-    <span className="text-gray-700 text-sm">
-      Customer Satisfaction
-    </span>
-  </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B8E]" />
+                  <span className="text-gray-700 text-sm">
+                    Customer Satisfaction
+                  </span>
+                </li>
 
-</ul>
+              </ul>
             </div>
 
             <div>

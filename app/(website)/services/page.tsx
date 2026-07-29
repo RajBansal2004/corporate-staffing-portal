@@ -93,50 +93,201 @@ export default function ServicesPage() {
     <section className="bg-white">
       <div className="max-w-8xl">
         <PageBanner
-          title="Our Services"
+          title="Services"
+          image="/about-image.jpg"
+          description="Comprehensive manpower, staffing and facility management services tailored to your business needs."
           breadcrumbs={[
-            { label: "Home", href: "/" },
-            { label: "Services" },
+            {
+              label: "Home",
+              href: "/",
+            },
+            {
+              label: "Services",
+            },
           ]}
         />
 
-        <div className="mt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 px-5">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 px-10">
+
           {services.map((service, index) => {
+
             const Icon = service.icon;
 
             return (
+
               <div
                 key={index}
-                className="bg-white border border-gray-200 rounded-md p-6 min-h-[220px] flex flex-col items-center text-center hover:shadow-md transition"
+                className="
+  group
+  relative
+  flex
+  flex-col
+  rounded-2xl
+  border
+  border-slate-400
+  shadow-lg
+  bg-white
+  p-6
+  transition-all
+  duration-300
+  hover:-translate-y-2
+  hover:border-[#1E3A8A]
+  hover:shadow-[0_18px_40px_rgba(30,58,138,.10)]
+  "
               >
-                <div className="w-14 h-14 flex items-center justify-center border border-gray-200 rounded-md mb-4">
-                  <Icon
-                    size={28}
-                    className="text-[#1E3A8A]"
-                    strokeWidth={1.8}
-                  />
+
+                {/* Top */}
+
+                <div className="flex items-start justify-between">
+
+                  <div
+                    className="
+      flex
+      h-14
+      w-14
+      items-center
+      justify-center
+      rounded-xl
+      bg-[#EEF4FF]
+      transition-all
+      duration-300
+      group-hover:bg-[#1E3A8A]
+      "
+                  >
+                    <Icon
+                      size={28}
+                      className="
+        text-[#1E3A8A]
+        transition-all
+        duration-300
+        group-hover:text-white
+        "
+                    />
+                  </div>
+
+                  <div
+                    className="
+      flex
+      h-10
+      w-10
+      items-center
+      justify-center
+      rounded-full
+      bg-[#F8FAFD]
+      text-[#1E3A8A]
+      transition-all
+      duration-300
+      group-hover:bg-[#1E3A8A]
+      group-hover:text-white
+      "
+                  >
+                    →
+                  </div>
+
                 </div>
 
-                <h3 className="text-[16px] font-semibold text-[#1f2937] mb-3">
+                {/* Title */}
+
+                <h3
+                  className="
+    mt-6
+    text-[19px]
+    font-bold
+    leading-7
+    text-[#1E293B]
+    "
+                >
                   {service.title}
                 </h3>
 
-                <p className="text-[13px] leading-6 text-gray-500 flex-grow">
+                {/* Description */}
+
+                <p
+                  className="
+    mt-3
+    text-[14px]
+    leading-6
+    text-slate-500
+    line-clamp-3
+    "
+                >
                   {service.description}
                 </p>
 
-                <button className="mt-4 text-[#1E3A8A] text-sm font-medium">
-                  Learn More →
+                {/* Divider */}
+
+                <div className="my-5 h-px bg-[#EEF2F7]" />
+
+                {/* Bottom */}
+
+                <button
+                  className="
+    inline-flex
+    items-center
+    gap-2
+    text-sm
+    font-semibold
+    text-[#1E3A8A]
+    transition-all
+    duration-300
+    group-hover:gap-4
+    "
+                >
+                  Learn More
+
+                  <span
+                    className="
+      transition-transform
+      duration-300
+      group-hover:translate-x-1
+      "
+                  >
+                    →
+                  </span>
+
                 </button>
+
               </div>
+
             );
+
           })}
+
         </div>
 
-        <div className="flex justify-center mt-6 mb-4">
-          <button className="bg-[#1E3A8A] hover:bg-[#17306f] text-white px-8 py-3 rounded-md text-sm font-medium">
+        {/* CTA */}
+
+        <div className="flex justify-center mt-8 mb-4">
+
+          <button
+            className="
+    inline-flex
+    items-center
+
+    rounded-xl
+
+    bg-[#1E3A8A]
+
+    px-9
+    py-4
+
+    text-white
+    font-semibold
+
+    shadow-lg
+    shadow-[#1E3A8A]/20
+
+    transition-all
+    duration-300
+
+    hover:-translate-y-1
+    hover:bg-[#17306F]
+    hover:shadow-[0_18px_40px_rgba(30,58,138,.25)]
+    "
+          >
             Request Consultation
           </button>
+
         </div>
       </div>
     </section>
