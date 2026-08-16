@@ -132,7 +132,7 @@ export default function PayrollReportTable({
                             animate-spin
                             rounded-full
                             border-4
-                            border-blue-600
+                            border-[#0D3B8E]
                             border-t-transparent
                         "
                     />

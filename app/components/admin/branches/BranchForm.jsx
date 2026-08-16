@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 const initialState = {
     branchName: "",
-    branchType: "Branch Office", 
+    branchType: "Branch Office",
     email: "",
     phone: "",
     gstNumber: "",
@@ -69,7 +69,7 @@ export default function BranchForm({
             onSubmit={submit}
             className="space-y-6"
         >
-            <div className="rounded-3xl border border-[#DCE8FF] bg-gradient-to-r from-[#0D3B8E] via-[#1553C7] to-[#0D3B8E] p-8 text-white shadow-xl">
+            <div className="rounded-3xl border border-[#EEF4FF] bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#0D3B8E] p-8 text-white shadow-xl">
 
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 
@@ -501,7 +501,7 @@ font-semibold
 text-white
 shadow-lg
 transition
-hover:bg-[#0A3279]
+hover:bg-[#082F74]
 disabled:opacity-50
 "
                         >

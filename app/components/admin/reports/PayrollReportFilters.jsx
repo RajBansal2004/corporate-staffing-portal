@@ -28,7 +28,7 @@ export default function PayrollReportFilters({
                             placeholder="Search Payroll No / Employee"
                             value={filters.search}
                             onChange={(e) => onChange("search", e.target.value)}
-                            className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-4 text-sm shadow-sm transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                            className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-4 text-sm shadow-sm transition-all duration-200 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/10"
                         />
 
                     </div>
@@ -42,7 +42,7 @@ export default function PayrollReportFilters({
                     <select
                         value={filters.month}
                         onChange={(e) => onChange("month", e.target.value)}
-                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm shadow-sm transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm shadow-sm transition-all duration-200 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/10"
                     >
                         <option value="">All Months</option>
 
@@ -66,7 +66,7 @@ export default function PayrollReportFilters({
                     <select
                         value={filters.paymentStatus}
                         onChange={(e) => onChange("paymentStatus", e.target.value)}
-                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm shadow-sm transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                        className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm shadow-sm transition-all duration-200 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/10"
                     >
                         <option value="">All Status</option>
 

@@ -129,7 +129,7 @@ export default function AttendanceReportTable({
 
                 </div>
 
-                <div className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+                <div className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-[#0D3B8E]">
 
                     Total Records : {attendance.length}
 

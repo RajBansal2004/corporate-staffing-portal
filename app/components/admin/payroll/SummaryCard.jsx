@@ -158,7 +158,7 @@ export default function SummaryCard({ payroll }) {
         rounded-b-3xl
         bg-gradient-to-r
         from-[#0D3B8E]
-        via-[#1748A6]
+        via-[#2563EB]
         to-[#0D3B8E]
         px-8
         py-10

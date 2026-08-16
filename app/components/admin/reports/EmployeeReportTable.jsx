@@ -94,7 +94,7 @@ export default function EmployeeReportTable({
 
                 </div>
 
-                <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
+                <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-[#0D3B8E]">
 
                     {employees.length} Records
 

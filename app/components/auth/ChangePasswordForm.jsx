@@ -176,33 +176,31 @@ export default function ChangePasswordForm() {
 
     }
 
-    return ( 
+    return (
         <>
-    <div className="mx-auto max-w-2xl">
-
-        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+    <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
 
             {/* Header */}
 
-            <div className="border-b bg-gradient-to-r from-[#0D3B8E] to-[#1E40AF] px-8 py-8 text-white">
+            <div className="border-b border-slate-200/70 px-8 py-6">
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
 
-                    <div className="rounded-2xl bg-white/15 p-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EEF4FF] to-[#DCE8FF]">
 
-                        <ShieldCheck size={32} />
+                        <ShieldCheck size={20} className="text-[#0D3B8E]" />
 
                     </div>
 
                     <div>
 
-                        <h2 className="text-3xl font-bold">
+                        <h2 className="text-lg font-bold tracking-tight text-slate-900">
 
                             Change Password
 
                         </h2>
 
-                        <p className="mt-1 text-sm text-blue-100">
+                        <p className="mt-0.5 text-sm text-slate-500">
 
                             Create a strong password to keep your account secure.
 
@@ -333,7 +331,7 @@ export default function ChangePasswordForm() {
                     text-white
                     transition-all
                     duration-300
-                    hover:bg-[#082D73]
+                    hover:bg-[#082F74]
                     hover:shadow-lg
                     disabled:cursor-not-allowed
                     disabled:opacity-60
@@ -372,8 +370,6 @@ export default function ChangePasswordForm() {
                 </button>
 
             </form>
-
-        </div>
 
     </div>
 

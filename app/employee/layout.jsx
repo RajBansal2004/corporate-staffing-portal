@@ -64,7 +64,7 @@ export default function EmployeeLayout({
                         <MobileSidebar/>
 
                         {/* Page Content */}
-                        <main className="flex-1 overflow-y-auto p-5">
+                        <main className="flex-1 overflow-y-auto p-5 pt-20 lg:pt-5">
 
                             {children}
 

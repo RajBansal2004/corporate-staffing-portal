@@ -349,7 +349,7 @@ export default function RequirementPage() {
 
                 {/* Top */}
 
-                <div className="flex flex-col gap-4 rounded-2xl border border-[#1D4ED8] bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-[#2563EB] bg-white p-5 lg:flex-row lg:items-center lg:justify-between">
 
                     <RequirementSearch
 

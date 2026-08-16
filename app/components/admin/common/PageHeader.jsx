@@ -9,6 +9,7 @@ import {
 
 export default function PageHeader({
   title,
+  description,
   breadcrumb = [],
   buttonText,
   buttonLink,
@@ -32,15 +33,21 @@ export default function PageHeader({
 
         <h1
           className="
-          text-[30px]
-          md:text-[34px]
-          font-bold
-          text-[#0D3B8E]
+          text-[28px]
+          md:text-[32px]
+          font-extrabold
+          text-slate-900
           tracking-tight
           "
         >
           {title}
         </h1>
+
+        {description && (
+          <p className="mt-1.5 text-sm text-slate-500">
+            {description}
+          </p>
+        )}
 
         <div
           className="
@@ -48,12 +55,12 @@ export default function PageHeader({
           items-center
           flex-wrap
           gap-2
-          mt-2
+          mt-2.5
           text-sm
           "
         >
           <Home
-            size={15}
+            size={14}
             className="text-slate-400"
           />
 
@@ -64,7 +71,7 @@ export default function PageHeader({
             >
               {index !== 0 && (
                 <ChevronRight
-                  size={15}
+                  size={14}
                   className="text-slate-300"
                 />
               )}
@@ -81,7 +88,7 @@ export default function PageHeader({
                   {item.label}
                 </Link>
               ) : (
-                <span className="font-medium text-[#0D3B8E]">
+                <span className="font-semibold text-[#0D3B8E]">
                   {item.label}
                 </span>
               )}

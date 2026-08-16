@@ -63,7 +63,7 @@ export default function AttendanceReportFilters({
 
                     placeholder="Search Attendance..."
 
-                    className="h-11 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-blue-500"
+                    className="h-11 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-[#2563EB]"
 
                 />
 
@@ -134,14 +134,14 @@ export default function AttendanceReportFilters({
                             flex-1
                             h-11
                             rounded-xl
-                            bg-blue-600
+                            bg-[#0D3B8E]
                             text-white
                             font-medium
                             flex
                             items-center
                             justify-center
                             gap-2
-                            hover:bg-blue-700
+                            hover:bg-[#082F74]
                             transition
                         "
 

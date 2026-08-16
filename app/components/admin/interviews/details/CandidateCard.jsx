@@ -220,7 +220,7 @@ export default function CandidateCard({
                                         px-4
                                         py-2
                                         text-white
-                                        hover:bg-[#1149ab]
+                                        hover:bg-[#082F74]
                                         "
 
                                     >

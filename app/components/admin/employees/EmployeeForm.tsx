@@ -397,7 +397,7 @@ export default function EmployeeForm({
           shadow-lg
           shadow-blue-200
 
-          hover:bg-[#0A2F75]
+          hover:bg-[#082F74]
 
           disabled:opacity-60
           disabled:cursor-not-allowed

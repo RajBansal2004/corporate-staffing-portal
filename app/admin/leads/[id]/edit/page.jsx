@@ -45,7 +45,7 @@ export default function EditLeadPage() {
 
         return (
 
-            <div className="rounded-2xl bg-white p-10 text-center">
+            <div className="rounded-2xl border border-slate-200/70 bg-white p-10 text-center shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
 
                 Loading Lead...
 

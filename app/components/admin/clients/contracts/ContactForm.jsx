@@ -255,7 +255,7 @@ export default function ContactForm({
 
             disabled={loading}
 
-            className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#1149ab]"
+            className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#082F74]"
 
           >
 

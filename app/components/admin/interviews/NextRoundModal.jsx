@@ -294,7 +294,7 @@ export default function NextRoundModal({
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="rounded-xl bg-[#0D3B8E] px-7 py-3 font-semibold text-white hover:bg-[#1149ab] disabled:opacity-50"
+              className="rounded-xl bg-[#0D3B8E] px-7 py-3 font-semibold text-white hover:bg-[#082F74] disabled:opacity-50"
             >
               {loading
                 ? "Scheduling..."

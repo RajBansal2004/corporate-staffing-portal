@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
+import { ChevronsLeft, ChevronsRight, ShieldCheck } from "lucide-react";
 
 import SidebarSection from "./SidebarSection";
 import { menus } from "./menuConfig";
@@ -10,7 +11,7 @@ import { menus } from "./menuConfig";
 import { logout } from "../../redux/slices/authSlice";
 import { clearTokens } from "../../services/token.service";
 
-export default function Sidebar() {
+export default function Sidebar({ collapsed = false, onToggleCollapse }) {
 
   const dispatch = useDispatch();
 
@@ -39,7 +40,7 @@ export default function Sidebar() {
   return (
 
     <aside
-      className="
+      className={`
       hidden
       lg:flex
 
@@ -52,16 +53,19 @@ export default function Sidebar() {
 
       h-screen
 
-      w-[230px]
-
       flex-col
 
-      bg-[#0D3B8E]
+      bg-[#0B1739]
 
       text-white
 
       shadow-2xl
-      "
+
+      transition-[width]
+      duration-300
+
+      ${collapsed ? "w-[84px]" : "w-[230px]"}
+      `}
     >
 
       {/* ========================= */}
@@ -71,7 +75,7 @@ export default function Sidebar() {
       {/* ========================= */}
 
       <div
-        className="
+        className={`
         h-[78px]
 
         border-b
@@ -87,18 +91,20 @@ export default function Sidebar() {
         gap-3
 
         shrink-0
-        "
+
+        ${collapsed ? "justify-center" : ""}
+        `}
       >
 
         <div
           className="
-          h-12
+          h-11
 
-          w-12
+          w-11
 
           overflow-hidden
 
-          rounded-full
+          rounded-xl
 
           bg-white
 
@@ -114,9 +120,9 @@ export default function Sidebar() {
 
             alt="Logo"
 
-            width={48}
+            width={44}
 
-            height={48}
+            height={44}
 
             className="h-full w-full object-cover"
 
@@ -124,35 +130,43 @@ export default function Sidebar() {
 
         </div>
 
-        <div>
+        {!collapsed && (
 
-          <h6
-            className="
-            text-base
-            text-sm
-            font-bold
+          <div className="min-w-0">
 
-            tracking-wide
-            "
-          >
+            <h6
+              className="
+              truncate
+              text-sm
+              font-bold
 
-            Corporate Staffing
+              tracking-wide
+              "
+            >
 
-          </h6>
+              SV INFRATECH
 
-          <p
-            className="
-            text-xs
+            </h6>
 
-            text-white/70
-            "
-          >
+            <p
+              className="
+              text-[10px]
 
-            HRMS Portal
+              uppercase
 
-          </p>
+              tracking-[1.5px]
 
-        </div>
+              text-white/50
+              "
+            >
+
+              Admin Panel
+
+            </p>
+
+          </div>
+
+        )}
 
       </div>
 
@@ -163,12 +177,12 @@ export default function Sidebar() {
       {/* ========================= */}
 
       <div
-        className="
+        className={`
         flex-1
 
         overflow-y-auto
 
-        px-4
+        ${collapsed ? "px-2" : "px-4"}
 
         py-5
 
@@ -177,7 +191,7 @@ export default function Sidebar() {
         scrollbar-thumb-white/20
 
         scrollbar-track-transparent
-        "
+        `}
       >
 
         {
@@ -191,6 +205,8 @@ export default function Sidebar() {
               section={section}
 
               onLogout={handleLogout}
+
+              collapsed={collapsed}
 
             />
 
@@ -211,38 +227,81 @@ export default function Sidebar() {
         border-t
 
         border-white/10
-
-        p-5
-
-        text-center
         "
       >
 
-        <p
-          className="
-          text-[11px]
+        {!collapsed && (
 
-          text-white/50
+          <div className="px-4 pt-4">
+
+            <div className="rounded-xl bg-white/5 p-4">
+
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB]/20">
+                <ShieldCheck className="h-5 w-5 text-[#3B82F6]" strokeWidth={2} />
+              </div>
+
+              <p className="text-[13px] font-semibold text-white">
+                Secure. Reliable. Scalable.
+              </p>
+
+              <p className="mt-1 text-[11px] leading-relaxed text-white/50">
+                Your data is protected with enterprise grade security.
+              </p>
+
+              <button
+                type="button"
+                className="mt-3 w-full rounded-lg bg-white/10 py-2 text-[12px] font-medium text-white transition-colors hover:bg-white/15"
+              >
+                View Security
+              </button>
+
+            </div>
+
+          </div>
+
+        )}
+
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title={collapsed ? "Expand Menu" : "Collapse Menu"}
+          className="
+          flex
+
+          w-full
+
+          items-center
+
+          gap-2
+
+          px-5
+
+          py-3.5
+
+          text-xs
+
+          font-semibold
+
+          text-white/60
+
+          transition
+
+          hover:bg-white/5
+
+          hover:text-white
           "
         >
 
-          Corporate Staffing Portal
+          {collapsed ? (
+            <ChevronsRight size={16} className="mx-auto" />
+          ) : (
+            <>
+              <ChevronsLeft size={16} />
+              Collapse Menu
+            </>
+          )}
 
-        </p>
-
-        <p
-          className="
-          mt-1
-
-          text-[10px]
-
-          text-white/35
-          "
-        >
-
-          Version 1.0
-
-        </p>
+        </button>
 
       </div>
 

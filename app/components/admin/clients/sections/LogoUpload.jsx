@@ -279,7 +279,7 @@ export default function LogoUpload({
 
                 transition
 
-                hover:bg-[#1147a8]
+                hover:bg-[#082F74]
                 "
 
               >

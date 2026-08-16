@@ -237,7 +237,7 @@ export default function AgreementRenewModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#1149ab] disabled:opacity-60"
+                className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#082F74] disabled:opacity-60"
               >
 
                 {loading ? "Renewing..." : "Renew Agreement"}

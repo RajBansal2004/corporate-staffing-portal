@@ -369,7 +369,7 @@ export default function InterviewPage() {
 
                 {/* Search */}
 
-                <div className="rounded-2xl border border-[#1D4ED8] bg-white p-5">
+                <div className="rounded-2xl border border-[#2563EB] bg-white p-5">
 
                     <InterviewSearch
 

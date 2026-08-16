@@ -275,7 +275,7 @@ export default function AgreementForm({
                 file:px-4
                 file:py-2
                 file:text-white
-                hover:file:bg-[#1149ab]
+                hover:file:bg-[#082F74]
               "
             />
 
@@ -346,7 +346,7 @@ export default function AgreementForm({
             font-semibold
             text-white
             transition
-            hover:bg-[#1149ab]
+            hover:bg-[#082F74]
             disabled:cursor-not-allowed
             disabled:opacity-60
           "

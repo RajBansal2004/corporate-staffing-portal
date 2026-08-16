@@ -500,7 +500,7 @@ export default function RequirementDetailsPage() {
 
                     <button
                         onClick={() => setCandidateOpen(true)}
-                        className="rounded-xl bg-[#0D3B8E] px-5 py-2 font-medium text-white hover:bg-[#1149ab]"
+                        className="rounded-xl bg-[#0D3B8E] px-5 py-2 font-medium text-white hover:bg-[#082F74]"
                     >
                         + Assign Candidate
                     </button>

@@ -276,7 +276,7 @@ export default function JobForm({
 
         >
 
-            <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0D3B8E] via-[#1457D8] to-[#3478F6] shadow-xl">
+            <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#2563EB] shadow-xl">
 
                 <div className="flex flex-col gap-8 p-8 lg:flex-row lg:items-center lg:justify-between">
 
@@ -1597,8 +1597,8 @@ Footer
                 rounded-xl
                 bg-gradient-to-r
                 from-[#0D3B8E]
-                via-[#1457D8]
-                to-[#3478F6]
+                via-[#2563EB]
+                to-[#2563EB]
                 px-8
                 py-3
                 font-semibold

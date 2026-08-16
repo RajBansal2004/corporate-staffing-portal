@@ -27,14 +27,14 @@ export default function EmptyState({
 
     <div
       className="
-      rounded-2xl
+      rounded-3xl
       border
       border-dashed
       border-slate-300
       bg-white
       px-8
       py-16
-      shadow-sm
+      shadow-[0_2px_16px_rgba(15,23,42,0.04)]
       "
     >
 
@@ -60,13 +60,16 @@ export default function EmptyState({
           items-center
           justify-center
           rounded-full
-          bg-slate-100
+          bg-gradient-to-br
+          from-[#EEF4FF]
+          to-[#DCE8FF]
           "
         >
 
           <Icon
-            size={38}
-            className="text-slate-500"
+            size={34}
+            strokeWidth={1.75}
+            className="text-[#0D3B8E]"
           />
 
         </div>
@@ -75,8 +78,9 @@ export default function EmptyState({
 
         <h2
           className="
-          text-2xl
+          text-xl
           font-bold
+          tracking-tight
           text-slate-800
           "
         >
@@ -119,7 +123,7 @@ export default function EmptyState({
             font-semibold
             text-white
             transition
-            hover:bg-[#1147a8]
+            hover:bg-[#082F74]
             "
           >
 

@@ -307,7 +307,7 @@ export default function UploadOfferModal({
 
                                 disabled={loading || !file}
 
-                                className="rounded-xl bg-[#0D3B8E] px-7 py-3 font-semibold text-white hover:bg-[#1149ab] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-xl bg-[#0D3B8E] px-7 py-3 font-semibold text-white hover:bg-[#082F74] disabled:cursor-not-allowed disabled:opacity-50"
 
                             >
 

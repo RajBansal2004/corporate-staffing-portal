@@ -246,7 +246,7 @@ export default function DeploymentPage() {
                     buttonLink="/admin/deployments/create"
                 />
 
-                <div className="rounded-2xl shadow-md border border-[#1D4ED8] bg-white p-5">
+                <div className="rounded-2xl shadow-md border border-[#2563EB] bg-white p-5">
                     <DeploymentSearch
 
                         value={search}

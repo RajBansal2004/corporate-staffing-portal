@@ -113,6 +113,7 @@ export default function MobileSidebar() {
 
       <aside
         className={`
+          lg:hidden
           fixed
           top-0
           left-0

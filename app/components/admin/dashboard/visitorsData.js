@@ -1,3 +1,5 @@
+export const DEMO_VISITORS_TOTAL = 0;
+
 const visitorsData = [
   { month: "Jan", visitors: 20000 },
   { month: "Feb", visitors: 28000 },

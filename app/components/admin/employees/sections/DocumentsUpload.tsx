@@ -134,7 +134,7 @@ export default function DocumentsUpload({
 
               border-2
               border-dashed
-              border-[#DCE5F3]
+              border-[#EEF4FF]
 
               bg-[#FCFDFF]
 

@@ -219,7 +219,7 @@ export default function LoginForm({
 
                 >
 
-                    <h1 className="text-center text-2xl font-bold text-[#0B2A66]">
+                    <h1 className="text-center text-2xl font-bold text-[#0D3B8E]">
 
                         {title}
 
@@ -414,7 +414,7 @@ export default function LoginForm({
                             bg-[#0D3B8E]
                             text-white
                             font-semibold
-                            hover:bg-[#082D73]
+                            hover:bg-[#082F74]
                             disabled:opacity-70
                             "
 

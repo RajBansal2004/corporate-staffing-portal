@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 
 import Sidebar from "../components/layout/Sidebar";
@@ -13,9 +14,10 @@ import { Toaster } from "sonner";
 
 export default function AdminLayout({ children }) {
 
+    const [collapsed, setCollapsed] = useState(false);
+
     const pathname = usePathname();
 
-    const isDashboard = pathname === "/admin/dashboard";
     const authPages = [
         "/admin/login",
         "/admin/forgot-password",
@@ -42,12 +44,16 @@ export default function AdminLayout({ children }) {
         <AuthGuard>
             <RoleGuard role="admin">
 
-                <div className="h-screen flex overflow-hidden">
-                    <Sidebar />
+                <div className="h-screen flex overflow-hidden bg-[#F5F7FB]">
+                    <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed((v) => !v)} />
 
-                    <div className="flex-1 lg:ml-[230px] flex flex-col min-w-0">
+                    <div
+                        className={`flex-1 flex flex-col min-w-0 transition-[margin] duration-300 ${
+                            collapsed ? "lg:ml-[84px]" : "lg:ml-[230px]"
+                        }`}
+                    >
                         <div className="hidden lg:block">
-                            <DashboardHeader />
+                            <DashboardHeader onToggleSidebar={() => setCollapsed((v) => !v)} />
                         </div>
                         <MobileSidebar />
 
@@ -56,7 +62,9 @@ export default function AdminLayout({ children }) {
                                 flex-1
                                 overflow-auto
                                 p-5
-                                ${isDashboard ? "bg-[#F5F7FB]" : "bg-white"}
+                                pt-20
+                                lg:pt-5
+                                bg-[#F5F7FB]
                             `}
                         >
                             {children}

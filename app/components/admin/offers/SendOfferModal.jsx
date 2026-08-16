@@ -171,7 +171,7 @@ export default function SendOfferModal({
 
                         disabled={loading}
 
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#1149ab] disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#082F74] disabled:opacity-50"
 
                     >
 

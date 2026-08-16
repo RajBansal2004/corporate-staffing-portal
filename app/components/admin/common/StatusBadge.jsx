@@ -91,13 +91,13 @@ export default function StatusBadge({
       items-center
       gap-2
 
-      rounded-md
+      rounded-full
 
       px-3.5
       py-1.5
 
       text-xs
-      font-semibold
+      font-bold
 
       ${style.bg}
       ${style.text}

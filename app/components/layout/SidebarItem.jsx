@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export default function SidebarItem({ item,onNavigate }) {
+export default function SidebarItem({ item, onNavigate, collapsed = false }) {
   const pathname = usePathname();
 
   const hasChildren =
@@ -38,6 +38,7 @@ export default function SidebarItem({ item,onNavigate }) {
       <Link
         href={item.href}
         onClick={onNavigate}
+        title={collapsed ? item.title : undefined}
         className={`
 relative
 flex
@@ -53,40 +54,35 @@ transition-all
 duration-300
 group
 
+outline-none
+focus-visible:ring-2
+focus-visible:ring-[#3B82F6]
+focus-visible:ring-offset-0
+
+${collapsed ? "justify-center px-0" : ""}
+
 ${
   active
     ? `
-bg-gradient-to-r
-from-white
-to-slate-100
-text-[#0D3B8E]
+bg-gradient-to-br
+from-[#4338CA]
+to-[#7C3AED]
+text-white
 shadow-lg
+shadow-indigo-900/30
 `
     : `
-text-white/80
+text-white/70
 hover:bg-white/10
 hover:text-white
 `
 }
 `}
       >
-        {active && (
-          <span
-            className="
-absolute
-left-0
-top-2
-bottom-2
-w-1
-rounded-r-full
-bg-[#3B82F6]
-"
-          />
-        )}
-
         <Icon
-          size={20}
+          size={18}
           className={`
+shrink-0
 transition-transform
 duration-300
 
@@ -98,9 +94,49 @@ ${
 `}
         />
 
-        <span className="font-medium text-sm">
-          {item.title}
-        </span>
+        {!collapsed && (
+          <span className="truncate text-[13px] font-medium">
+            {item.title}
+          </span>
+        )}
+      </Link>
+    );
+  }
+
+  // ===================================
+  // COLLAPSED PARENT MENU (icon only)
+  // ===================================
+
+  if (collapsed) {
+    const ParentIcon = item.icon;
+    const firstHref = item.children[0]?.href || "#";
+
+    return (
+      <Link
+        href={firstHref}
+        onClick={onNavigate}
+        title={item.title}
+        className={`
+flex
+items-center
+justify-center
+
+rounded-xl
+
+px-0
+py-3
+
+transition-all
+duration-300
+
+${
+  active
+    ? "bg-gradient-to-br from-[#4338CA] to-[#7C3AED] text-white shadow-lg shadow-indigo-900/30"
+    : "text-white/70 hover:bg-white/10 hover:text-white"
+}
+`}
+      >
+        <ParentIcon size={18} />
       </Link>
     );
   }
@@ -128,44 +164,40 @@ justify-between
 
 rounded-xl
 
+border
+
 px-4
 py-3
 
 transition-all
 duration-300
 
+outline-none
+focus-visible:ring-2
+focus-visible:ring-[#3B82F6]
+focus-visible:ring-offset-0
+
 ${
-  active
+  open
     ? `
-bg-white/10
+border-[#8B5CF6]/50
+bg-white/5
 text-white
 `
     : `
-text-white/80
+border-transparent
+text-white/70
 hover:bg-white/10
 hover:text-white
 `
 }
 `}
       >
-        {active && (
-          <span
-            className="
-absolute
-left-0
-top-2
-bottom-2
-w-1
-rounded-r-full
-bg-[#3B82F6]
-"
-          />
-        )}
 
         <div className="flex items-center gap-3">
 
           <ParentIcon
-            size={20}
+            size={18}
             className={`
 transition-transform
 duration-300
@@ -174,7 +206,7 @@ ${open ? "scale-110" : ""}
 `}
           />
 
-          <span className="font-medium text-sm">
+          <span className="text-[13px] font-medium">
 
             {item.title}
 
@@ -183,7 +215,7 @@ ${open ? "scale-110" : ""}
         </div>
 
         <ChevronDown
-          size={18}
+          size={16}
           className={`
 transition-all
 duration-300
@@ -228,7 +260,8 @@ space-y-1
               child.icon;
 
             const childActive =
-              pathname === child.href;
+              pathname === child.href ||
+              pathname.startsWith(`${child.href}/`);
 
             return (
               <Link
@@ -250,12 +283,20 @@ py-2.5
 transition-all
 duration-300
 
+outline-none
+focus-visible:ring-2
+focus-visible:ring-[#3B82F6]
+focus-visible:ring-offset-0
+
 ${
   childActive
     ? `
-bg-white
-text-[#0D3B8E]
+bg-gradient-to-br
+from-[#4338CA]
+to-[#7C3AED]
+text-white
 shadow-md
+shadow-indigo-900/30
 `
     : `
 text-white/70
@@ -265,23 +306,8 @@ hover:text-white
 }
 `}
               >
-                {childActive && (
-                  <span
-                    className="
-absolute
-left-2
 
-h-2
-w-2
-
-rounded-full
-
-bg-blue-500
-"
-                  />
-                )}
-
-                <div className="ml-3 flex items-center gap-3">
+                <div className="flex items-center gap-3">
 
                   {ChildIcon && (
                     <ChildIcon size={16} />

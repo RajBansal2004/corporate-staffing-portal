@@ -214,7 +214,7 @@ export default function AgreementsTab({
 
             }}
 
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 font-medium text-white hover:bg-[#1149ab]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 font-medium text-white hover:bg-[#082F74]"
 
           >
 
@@ -229,7 +229,7 @@ export default function AgreementsTab({
         {/* Search */}
 
         <div className="flex flex-col gap-4 rounded-2xl border
-            border-[#1D4ED8] bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
+            border-[#2563EB] bg-white p-3 lg:flex-row lg:items-center lg:justify-between">
 
           <AgreementSearch
 

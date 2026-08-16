@@ -194,7 +194,7 @@ export default function DocumentsCard({
 
                                                 rel="noreferrer"
 
-                                                className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1149ab]"
+                                                className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#082F74]"
 
                                             >
 

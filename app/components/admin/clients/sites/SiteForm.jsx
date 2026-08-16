@@ -442,7 +442,7 @@ export default function SiteForm({
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-medium text-white transition hover:bg-[#1149ab] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-xl bg-[#0D3B8E] px-6 py-3 font-medium text-white transition hover:bg-[#082F74] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
             ? "Saving..."

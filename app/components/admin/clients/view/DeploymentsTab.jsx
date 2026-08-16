@@ -328,7 +328,7 @@ export default function DeploymentsTab({
 
             }}
 
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 font-medium text-white hover:bg-[#1149ab]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 font-medium text-white hover:bg-[#082F74]"
 
           >
 

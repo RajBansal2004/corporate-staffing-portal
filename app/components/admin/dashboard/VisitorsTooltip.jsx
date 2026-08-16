@@ -6,6 +6,8 @@ active,
 
 payload,
 
+label,
+
 }){
 
 if(!active || !payload?.length) return null;
@@ -14,27 +16,33 @@ return(
 
 <div
 className="
-bg-white
 rounded-xl
-shadow-xl
 border
 border-[#EDF2F8]
-px-4
-py-3
+bg-white
+px-3
+py-2
+shadow-lg
 "
 >
 
-<p className="text-xs text-gray-500">
+<p className="text-[11px] font-medium text-slate-400">
 
-Visitors
+{label}
 
 </p>
 
-<h4 className="font-bold text-[#173168]">
+<div className="mt-1 flex items-center gap-1.5">
 
-{payload[0].value}
+<span className="h-2 w-2 rounded-full bg-[#2563EB]" />
 
-</h4>
+<span className="text-xs font-semibold text-[#082F74]">
+
+Visitors: {Number(payload[0].value).toLocaleString()}
+
+</span>
+
+</div>
 
 </div>
 

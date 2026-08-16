@@ -109,7 +109,7 @@ export default function PersonalInformation({
   rounded-2xl
   border-2
   border-dashed
-  border-[#D6E4FF]
+  border-[#EEF4FF]
   bg-[#F8FBFF]
   flex
   flex-col

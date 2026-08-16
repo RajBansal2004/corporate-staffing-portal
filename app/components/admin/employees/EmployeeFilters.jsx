@@ -33,10 +33,10 @@ export default function EmployeeFilters() {
             outline-none
             transition-all
             duration-200
-            hover:border-[#3554F5]
-            focus:border-[#3554F5]
+            hover:border-[#2563EB]
+            focus:border-[#2563EB]
             focus:ring-2
-            focus:ring-[#3554F5]/10
+            focus:ring-[#2563EB]/10
             "
           >
             <option>All Departments</option>
@@ -73,10 +73,10 @@ export default function EmployeeFilters() {
             outline-none
             transition-all
             duration-200
-            hover:border-[#3554F5]
-            focus:border-[#3554F5]
+            hover:border-[#2563EB]
+            focus:border-[#2563EB]
             focus:ring-4
-            focus:ring-[#3554F5]/10
+            focus:ring-[#2563EB]/10
             "
           >
             <option>All Locations</option>
@@ -113,10 +113,10 @@ export default function EmployeeFilters() {
             outline-none
             transition-all
             duration-200
-            hover:border-[#3554F5]
-            focus:border-[#3554F5]
+            hover:border-[#2563EB]
+            focus:border-[#2563EB]
             focus:ring-4
-            focus:ring-[#3554F5]/10
+            focus:ring-[#2563EB]/10
             "
           >
             <option>All Status</option>
@@ -164,10 +164,10 @@ export default function EmployeeFilters() {
             outline-none
             transition-all
             duration-200
-            hover:border-[#3554F5]
-            focus:border-[#3554F5]
+            hover:border-[#2563EB]
+            focus:border-[#2563EB]
             focus:ring-4
-            focus:ring-[#3554F5]/10
+            focus:ring-[#2563EB]/10
             "
           />
 

@@ -13,8 +13,8 @@ export default function SvgDefs() {
         x2="100%"
         y2="100%"
       >
-        <stop offset="0%" stopColor="#4F8CFF" />
-        <stop offset="100%" stopColor="#246BFD" />
+        <stop offset="0%" stopColor="#2563EB" />
+        <stop offset="100%" stopColor="#2563EB" />
       </linearGradient>
 
       {/* Green */}

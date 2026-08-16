@@ -94,7 +94,7 @@ export default function CreateDeploymentPage() {
 
             {/* Form */}
 
-            <div className="rounded-3xl border border-[#1D4ED8] bg-white shadow-sm">
+            <div className="rounded-3xl border border-[#2563EB] bg-white shadow-sm">
 
                 <DeploymentForm
 

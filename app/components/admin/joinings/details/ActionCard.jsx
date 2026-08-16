@@ -105,7 +105,7 @@ export default function ActionCard({
                     font-semibold
                     text-white
                     transition
-                    hover:bg-[#1149ab]
+                    hover:bg-[#082F74]
                     "
 
                 >

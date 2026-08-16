@@ -449,7 +449,7 @@ export default function CandidateRegisterForm() {
         bg-[#0D3B8E]
         text-white
         font-semibold
-        hover:bg-[#082D73]
+        hover:bg-[#082F74]
         transition
         disabled:opacity-60
         disabled:cursor-not-allowed

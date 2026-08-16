@@ -242,7 +242,7 @@ export default function AttendanceForm({
 
         <button
           disabled={loading}
-          className="bg-[#0D3B8E] hover:bg-[#0b3277] text-white rounded-lg px-6 py-2"
+          className="bg-[#0D3B8E] hover:bg-[#082F74] text-white rounded-lg px-6 py-2"
         >
           {loading
             ? "Saving..."

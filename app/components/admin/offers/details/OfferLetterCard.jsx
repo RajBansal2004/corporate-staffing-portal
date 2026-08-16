@@ -100,7 +100,7 @@ export default function OfferLetterCard({
 
                                         target="_blank"
 
-                                        className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1149ab]"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#082F74]"
 
                                     >
 
@@ -204,7 +204,7 @@ export default function OfferLetterCard({
 
                                 onClick={onUpload}
 
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#1149ab]"
+                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-6 py-3 font-semibold text-white hover:bg-[#082F74]"
 
                             >
 

@@ -1,18 +1,13 @@
 "use client";
 
-import {
-    PieChart,
-    Pie,
-    Cell,
-    ResponsiveContainer,
-} from "recharts";
+import { FileStack, Briefcase } from "lucide-react";
 
 const COLORS = [
     "#2563EB",
-    "#7C3AED",
-    "#10B981",
-    "#EF4444",
+    "#14B8A6",
     "#F59E0B",
+    "#7C3AED",
+    "#EF4444",
     "#06B6D4",
 ];
 
@@ -48,135 +43,134 @@ export default function ApplicationChart({
 
     );
 
+    const max = Math.max(1, ...chartData.map((item) => item.value));
+
     return (
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div
+            className="
+                flex
+                h-full
+                flex-col
+                rounded-3xl
+                border
+                border-slate-200/70
+                bg-white
+                p-5
+                shadow-[0_2px_16px_rgba(15,23,42,0.04)]
+                transition-shadow
+                duration-300
+                hover:shadow-[0_16px_32px_-12px_rgba(15,61,46,0.14)]
+            "
+        >
 
-            <div className="mb-6">
+            <div className="mb-4 flex items-center gap-2.5">
 
-                <h3 className="text-xl font-semibold text-[#0D3B8E]">
+                <div
+                    className="
+                        flex
+                        h-8
+                        w-8
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-xl
+                        bg-gradient-to-br
+                        from-[#EEF4FF]
+                        to-[#DCE8FF]
+                    "
+                >
+                    <FileStack size={15} className="text-[#0D3B8E]" />
+                </div>
 
-                    Job Applications
+                <div className="min-w-0">
 
-                </h3>
+                    <h3 className="text-[15px] font-bold leading-snug tracking-tight text-slate-900">
 
-                <p className="mt-1 text-sm text-slate-500">
+                        Job Applications
 
-                    Status Wise Applications
+                    </h3>
 
-                </p>
+                    <p className="text-xs leading-snug text-slate-500">
 
-            </div>
+                        Status wise applications
 
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
-
-                {/* Left Chart */}
-
-                <div className="h-[300px] w-full lg:w-[45%]">
-
-                    <ResponsiveContainer
-                        width="100%"
-                        height="100%"
-                    >
-
-                        <PieChart>
-
-                            <Pie
-                                data={chartData}
-                                dataKey="value"
-                                nameKey="name"
-                                cx="50%"
-                                cy="50%"
-                                innerRadius={70}
-                                outerRadius={100}
-                                paddingAngle={2}
-                            >
-
-                                {
-
-                                    chartData.map((item, index) => (
-
-                                        <Cell
-                                            key={index}
-                                            fill={
-                                                COLORS[
-                                                index %
-                                                COLORS.length
-                                                ]
-                                            }
-                                        />
-
-                                    ))
-
-                                }
-
-                            </Pie>
-
-                        </PieChart>
-
-                    </ResponsiveContainer>
+                    </p>
 
                 </div>
 
-                {/* Right */}
+            </div>
 
-                <div className="w-full space-y-4 lg:w-[55%]">
+            {
+                chartData.length ? (
 
-                    {
+                    <div className="space-y-3">
 
-                        chartData.length ?
+                        {
 
-                            chartData.map((item, index) => (
+                            chartData.map((item, index) => {
 
-                                <div
-                                    key={item.name}
-                                    className="flex items-center justify-between px-5 py-4"
-                                >
+                                const color = COLORS[index % COLORS.length];
+                                const pct = Math.round((item.value / max) * 100);
 
-                                    <div className="flex items-center gap-3">
+                                return (
 
-                                        <span
-                                            className="h-3.5 w-3.5 rounded-full"
-                                            style={{
-                                                background:
-                                                    COLORS[
-                                                    index %
-                                                    COLORS.length
-                                                    ],
-                                            }}
-                                        />
+                                    <div key={item.name}>
 
-                                        <span className="font-medium text-slate-700">
+                                        <div className="mb-1 flex items-center justify-between gap-2 text-sm">
 
-                                            {item.name}
+                                            <div className="flex min-w-0 items-center gap-2">
+                                                <span
+                                                    className="h-2 w-2 shrink-0 rounded-full"
+                                                    style={{ background: color }}
+                                                />
+                                                <span className="truncate font-medium text-slate-600">
+                                                    {item.name}
+                                                </span>
+                                            </div>
 
-                                        </span>
+                                            <span className="shrink-0 font-bold text-slate-800">
+                                                {item.value}
+                                            </span>
+                                        </div>
+
+                                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                                            <div
+                                                className="h-full rounded-full transition-all duration-500"
+                                                style={{ width: `${pct}%`, background: color }}
+                                            />
+                                        </div>
 
                                     </div>
 
-                                    <span className="text-lg font-bold text-[#0D3B8E]">
+                                );
 
-                                        {item.value}
+                            })
 
-                                    </span>
+                        }
 
-                                </div>
+                    </div>
 
-                            ))
+                ) : (
 
-                            :
+                    <div className="flex flex-1 flex-col items-center justify-center text-center">
 
-                            <div className="py-20 text-center text-slate-400">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
+                            <Briefcase size={22} className="text-slate-400" />
+                        </div>
 
-                                No Applications Found
+                        <h4 className="mt-3 text-sm font-semibold text-slate-700">
+                            No Applications Yet
+                        </h4>
 
-                            </div>
+                        <p className="mt-1 text-xs text-slate-400">
+                            New applications will show up here.
+                        </p>
 
-                    }
+                    </div>
 
-                </div>
-
-            </div>
+                )
+            }
 
         </div>
 

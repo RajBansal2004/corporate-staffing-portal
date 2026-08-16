@@ -18,9 +18,9 @@ export default function PayrollReportHeader({
 
                     <div className="flex items-center gap-3">
 
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#EEF4FF] to-[#DCE8FF]">
 
-                            <Wallet className="h-6 w-6 text-blue-700"/>
+                            <Wallet className="h-6 w-6 text-[#0D3B8E]"/>
 
                         </div>
 
@@ -48,7 +48,7 @@ export default function PayrollReportHeader({
 
                     onClick={onExport}
 
-                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#0D3B8E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#082F74]"
 
                 >
 

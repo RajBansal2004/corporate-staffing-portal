@@ -188,7 +188,7 @@ export default function PrintActions({ payrollId }) {
                             transition-all
                             duration-300
                             hover:-translate-y-0.5
-                            hover:bg-[#0A3178]
+                            hover:bg-[#082F74]
                             hover:shadow-xl
                         "
                     >

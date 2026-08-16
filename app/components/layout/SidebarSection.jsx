@@ -6,6 +6,7 @@ export default function SidebarSection({
   section,
   onLogout,
   onNavigate,
+  collapsed = false,
 }) {
   return (
     <div className="mb-2">
@@ -22,7 +23,8 @@ export default function SidebarSection({
               <button
                 key={item.title}
                 onClick={onLogout}
-                className="
+                title={collapsed ? item.title : undefined}
+                className={`
                 w-full
 
                 flex
@@ -40,16 +42,20 @@ export default function SidebarSection({
                 hover:text-red-100
 
                 transition
-                "
+
+                ${collapsed ? "justify-center px-0" : ""}
+                `}
               >
 
                 <item.icon size={18} />
 
-                <span className="text-sm">
+                {!collapsed && (
+                  <span className="text-sm">
 
-                  {item.title}
+                    {item.title}
 
-                </span>
+                  </span>
+                )}
 
               </button>
 
@@ -61,6 +67,7 @@ export default function SidebarSection({
                 key={item.title}
                 item={item}
                 onNavigate={onNavigate}
+                collapsed={collapsed}
               />
 
             )

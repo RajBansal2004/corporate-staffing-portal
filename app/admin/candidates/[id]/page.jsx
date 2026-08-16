@@ -101,7 +101,7 @@ export default function CandidateDetailsPage() {
 
             {/* Hero */}
 
-            <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0D3B8E] via-[#1E5FD9] to-[#3B82F6] shadow-xl">
+            <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#2563EB] shadow-xl">
 
                 <div className="p-8">
 
@@ -517,7 +517,7 @@ export default function CandidateDetailsPage() {
 
                     <SocialCard
                         title="LinkedIn"
-                        icon={<FaLinkedin size={24} className="text-[#0A66C2]" />}
+                        icon={<FaLinkedin size={24} className="text-[#2563EB]" />}
                         value={candidate.linkedin}
                     />
 

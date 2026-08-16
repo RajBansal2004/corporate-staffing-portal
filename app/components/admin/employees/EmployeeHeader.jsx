@@ -25,7 +25,7 @@ export default function EmployeeHeader({ employee }) {
 
       {/* Top Blue Header */}
 
-      <div className="h-32 bg-gradient-to-r from-[#0D3B8E] via-[#1656c1] to-[#1b74e8]" />
+      <div className="h-32 bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#2563EB]" />
 
       {/* Content */}
 

@@ -23,7 +23,7 @@ export default function ClientHeader({ client }) {
 
       {/* Top */}
 
-      <div className="bg-gradient-to-r from-[#0D3B8E] via-[#1757c2] to-[#0D3B8E] px-8 py-8 text-white">
+      <div className="bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#0D3B8E] px-8 py-8 text-white">
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
 

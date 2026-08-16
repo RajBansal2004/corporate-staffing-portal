@@ -37,8 +37,10 @@ export default function Pagination({
     <div
       className="
       bg-white
-      border-t
-      border-[#EEF2F7]
+      rounded-3xl
+      border
+      border-slate-200/70
+      shadow-[0_2px_16px_rgba(15,23,42,0.04)]
       px-6
       py-5
       "

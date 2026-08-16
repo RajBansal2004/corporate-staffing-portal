@@ -304,7 +304,7 @@ export default function AttendancePage() {
               text-white
               shadow
               transition
-              hover:bg-[#0A2F70]
+              hover:bg-[#082F74]
             "
           >
             <Plus size={18} />
@@ -332,7 +332,7 @@ export default function AttendancePage() {
 
         {loading ? (
 
-          <div className="bg-white rounded-xl shadow p-16 text-center">
+          <div className="rounded-3xl border border-slate-200/70 bg-white p-16 text-center shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
 
             <div className="animate-pulse text-gray-500">
               Loading Attendance...

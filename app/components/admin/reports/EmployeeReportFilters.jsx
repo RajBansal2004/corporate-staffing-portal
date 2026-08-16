@@ -59,7 +59,7 @@ export default function EmployeeReportFilters({
                         text-sm
                         outline-none
                         transition
-                        focus:border-blue-500
+                        focus:border-[#2563EB]
                     "
 
                 />
@@ -82,7 +82,7 @@ export default function EmployeeReportFilters({
                         px-3
                         text-sm
                         outline-none
-                        focus:border-blue-500
+                        focus:border-[#2563EB]
                     "
 
                 >
@@ -127,7 +127,7 @@ export default function EmployeeReportFilters({
                         px-3
                         text-sm
                         outline-none
-                        focus:border-blue-500
+                        focus:border-[#2563EB]
                     "
 
                 >
@@ -172,7 +172,7 @@ export default function EmployeeReportFilters({
                         px-3
                         text-sm
                         outline-none
-                        focus:border-blue-500
+                        focus:border-[#2563EB]
                     "
 
                 >
@@ -217,7 +217,7 @@ export default function EmployeeReportFilters({
                         px-3
                         text-sm
                         outline-none
-                        focus:border-blue-500
+                        focus:border-[#2563EB]
                     "
 
                 >
@@ -255,14 +255,14 @@ export default function EmployeeReportFilters({
                         className="
                             flex-1
                             rounded-xl
-                            bg-blue-600
+                            bg-[#0D3B8E]
                             text-white
                             font-medium
                             flex
                             items-center
                             justify-center
                             gap-2
-                            hover:bg-blue-700
+                            hover:bg-[#082F74]
                             transition
                         "
 

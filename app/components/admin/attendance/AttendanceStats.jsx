@@ -54,7 +54,7 @@ export default function AttendanceStats({
         return (
           <div
             key={card.key}
-            className="bg-white rounded-xl shadow p-5 flex justify-between"
+            className="flex justify-between rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_2px_16px_rgba(15,23,42,0.04)]"
           >
 
             <div>

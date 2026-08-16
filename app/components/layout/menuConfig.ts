@@ -437,14 +437,6 @@ export const menus = {
 
           href: "/admin/change-password",
         },
-
-        {
-          title: "Logout",
-
-          icon: LogOut,
-
-          action: "logout",
-        },
       ],
     },
   ],

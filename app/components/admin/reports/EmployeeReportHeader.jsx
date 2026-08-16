@@ -24,13 +24,15 @@ export default function EmployeeReportHeader({
                             items-center
                             justify-center
                             rounded-2xl
-                            bg-blue-100
+                            bg-gradient-to-br
+                            from-[#EEF4FF]
+                            to-[#DCE8FF]
                         "
                     >
 
                         <Users
                             size={28}
-                            className="text-blue-600"
+                            className="text-[#0D3B8E]"
                         />
 
                     </div>

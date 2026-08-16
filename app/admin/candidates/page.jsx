@@ -313,7 +313,7 @@ export default function CandidatePage() {
                 loading ?
 
 
-                    <div className="rounded-2xl bg-white p-16 text-center">
+                    <div className="rounded-2xl border border-slate-200/70 bg-white p-16 text-center shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
 
                         Loading...
 
