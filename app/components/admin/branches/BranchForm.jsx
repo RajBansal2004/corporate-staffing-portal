@@ -69,9 +69,9 @@ export default function BranchForm({
             onSubmit={submit}
             className="space-y-6"
         >
-            <div className="rounded-3xl border border-[#EEF4FF] bg-gradient-to-r from-[#0D3B8E] via-[#2563EB] to-[#0D3B8E] p-8 text-white shadow-xl">
+            <div className="rounded-3xl border border-[#EEF4FF] bg-gradient-to-r from-[#071A45] via-[#123E91] to-[#1F5ED8] p-8 text-white shadow-xl shadow-indigo-900/30">
 
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
 
                     <div>
 
@@ -98,21 +98,29 @@ export default function BranchForm({
 
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="flex justify-end lg:self-start">
 
-                        <div className="rounded-2xl bg-white/10 p-4 backdrop-blur">
+                        <div className="inline-flex items-center gap-2.5 rounded-full bg-white/15 px-5 py-2.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/25 backdrop-blur">
 
-                            <div className="text-xs uppercase tracking-wide text-blue-100">
+                            <span className="relative flex h-2.5 w-2.5">
 
-                                Status
+                                {form.status === "Active" && (
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                                )}
 
-                            </div>
+                                <span
+                                    className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+                                        form.status === "Active"
+                                            ? "bg-emerald-400"
+                                            : form.status === "Inactive"
+                                                ? "bg-rose-400"
+                                                : "bg-slate-300"
+                                    }`}
+                                />
 
-                            <div className="mt-2 text-xl font-bold">
+                            </span>
 
-                                Active
-
-                            </div>
+                            {form.status || "Active"}
 
                         </div>
 

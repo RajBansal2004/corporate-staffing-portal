@@ -4,7 +4,7 @@ export default function JobSkeleton() {
 
     return (
 
-        <div className="animate-pulse rounded-3xl border bg-white p-6">
+        <div className="animate-pulse rounded-2xl border border-slate-200/60 bg-white p-6 shadow-xs">
 
             <div className="h-7 w-56 rounded bg-slate-200"/>
 

@@ -82,9 +82,7 @@ export default function ApplicationPage() {
             const res = await getApplications(page, 10);
 
 
-            setApplications(
-                res.data || []
-            );
+            setApplications(res.data || []);
 
 
             setPagination({

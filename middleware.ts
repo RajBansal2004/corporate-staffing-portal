@@ -10,9 +10,16 @@ export function middleware(req: NextRequest) {
         "/",
         "/login",
         "/admin/login",
+        "/admin/forgot-password",
+        "/admin/reset-password",
         "/employee/login",
+        "/employee/forgot-password",
+        "/employee/reset-password",
         "/candidate/login",
         "/candidate/register",
+        "/candidate/forgot-password",
+        "/candidate/reset-password",
+        "/reset-password",
     ];
 
     // Exact Match Only

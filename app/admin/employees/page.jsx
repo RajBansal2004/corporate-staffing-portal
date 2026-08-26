@@ -6,174 +6,325 @@ import EmployeeTable from "../../components/admin/employees/EmployeeTable";
 
 import useEmployees from "../../hooks/useEmployees";
 
+
 export default function EmployeesPage() {
 
-  const {
+    const {
 
-    employees,
+        employees,
 
-    loading,
+        loading,
 
-    page,
+        page,
 
-    limit,
+        limit,
 
-    total,
+        total,
 
-    totalPages,
+        totalPages,
 
-    keyword,
+        keyword,
 
-    department,
+        department,
 
-    branch,
+        branch,
 
-    status,
+        status,
 
-    setKeyword,
+        departments = [],
 
-    setDepartment,
+        branches = [],
 
-    setBranch,
+        departmentsLoading = false,
 
-    setStatus,
+        branchesLoading = false,
 
-    setPage,
+        setKeyword,
 
-    removeEmployee,
+        setDepartment,
 
-  } = useEmployees();
+        setBranch,
 
-  return (
+        setStatus,
 
-    <div className="space-y-6">
+        setPage,
 
-      <PageHeader
+        removeEmployee,
 
-        title="Employees"
+    } = useEmployees();
 
-        breadcrumb={[
 
-          {
+    // =====================================================
+    // DEPARTMENT OPTIONS
+    // =====================================================
 
-            label: "Dashboard",
+    const departmentOptions =
+        departments.map((item) => ({
 
-            href: "/admin/dashboard",
+            label:
+                item.departmentName ||
+                item.name ||
+                "-",
 
-          },
+            value:
+                item._id,
 
-          {
+        }));
 
-            label: "Employees",
 
-          },
+    // =====================================================
+    // BRANCH OPTIONS
+    // =====================================================
 
-        ]}
+    const branchOptions =
+        branches.map((item) => ({
 
-        buttonText="Add Employee"
+            label:
+                item.branchName ||
+                item.name ||
+                item.location ||
+                "-",
 
-        buttonLink="/admin/employees/create"
+            value:
+                item._id,
 
-      />
+        }));
 
-      <DataFilters
 
-        searchPlaceholder="Search Employee..."
+    // =====================================================
+    // RENDER
+    // =====================================================
 
-        searchValue={keyword}
+    return (
 
-        onSearch={setKeyword}
+        <div className="space-y-6">
 
-        filters={[
+            {/* =================================================
+                PAGE HEADER
+            ================================================= */}
 
-          {
+            <PageHeader
 
-            placeholder: "Department",
+                title="Employees"
 
-            value: department,
+                description="
+                    Manage employees, departments, branches and employee status.
+                "
 
-            onChange: setDepartment,
+                breadcrumb={[
 
-            options: [
+                    {
+                        label: "Dashboard",
+                        href: "/admin/dashboard",
+                    },
 
-              "HR",
+                    {
+                        label: "Employees",
+                    },
 
-              "Accounts",
+                ]}
 
-              "Administration",
+                buttonText="Add Employee"
 
-              "Security",
+                buttonLink="/admin/employees/create"
 
-            ],
+            />
 
-          },
 
-          {
+            {/* =================================================
+                FILTERS
+            ================================================= */}
 
-            placeholder: "Branch",
+            <DataFilters
 
-            value: branch,
+                searchPlaceholder="Search Employee..."
 
-            onChange: setBranch,
+                searchValue={
+                    keyword
+                }
 
-            options: [
+                onSearch={(
+                    value
+                ) => {
 
-              "Delhi",
+                    setKeyword(value);
 
-              "Noida",
+                    /*
+                     * Search change hone par
+                     * first page par jana chahiye.
+                     */
 
-              "Lucknow",
+                    setPage(1);
 
-              "Mumbai",
+                }}
 
-            ],
+                filters={[
 
-          },
+                    // =========================================
+                    // DEPARTMENT
+                    // =========================================
 
-          {
+                    {
 
-            placeholder: "Status",
+                        key: "department",
 
-            value: status,
+                        placeholder:
+                            "All Departments",
 
-            onChange: setStatus,
+                        value:
+                            department,
 
-            options: [
+                        loading:
+                            departmentsLoading,
 
-              "Active",
+                        loadingLabel:
+                            "Departments",
 
-              "Inactive",
+                        options:
+                            departmentOptions,
 
-            ],
+                        onChange: (
+                            value
+                        ) => {
 
-          },
+                            setDepartment(
+                                value
+                            );
 
-        ]}
+                            setPage(1);
 
-      />
+                        },
 
-      <EmployeeTable
+                    },
 
-        employees={employees}
 
-        loading={loading}
+                    // =========================================
+                    // BRANCH
+                    // =========================================
 
-        page={page}
+                    {
 
-        limit={limit}
+                        key: "branch",
 
-        total={total}
+                        placeholder:
+                            "All Branches",
 
-        totalPages={totalPages}
+                        value:
+                            branch,
 
-        onPageChange={setPage}
+                        loading:
+                            branchesLoading,
 
-        onDelete={removeEmployee}
+                        loadingLabel:
+                            "Branches",
 
-      />
+                        options:
+                            branchOptions,
 
-    </div>
+                        onChange: (
+                            value
+                        ) => {
 
-  );
+                            setBranch(
+                                value
+                            );
+
+                            setPage(1);
+
+                        },
+
+                    },
+
+
+                    // =========================================
+                    // STATUS
+                    // =========================================
+
+                    {
+
+                        key: "status",
+
+                        placeholder:
+                            "All Status",
+
+                        value:
+                            status,
+
+                        options: [
+
+                            {
+                                label: "Active",
+                                value: "Active",
+                            },
+
+                            {
+                                label: "Inactive",
+                                value: "Inactive",
+                            },
+
+                        ],
+
+                        onChange: (
+                            value
+                        ) => {
+
+                            setStatus(
+                                value
+                            );
+
+                            setPage(1);
+
+                        },
+
+                    },
+
+                ]}
+
+            />
+
+
+            {/* =================================================
+                EMPLOYEE TABLE
+            ================================================= */}
+
+            <EmployeeTable
+
+                employees={
+                    employees
+                }
+
+                loading={
+                    loading
+                }
+
+                page={
+                    page
+                }
+
+                limit={
+                    limit
+                }
+
+                total={
+                    total
+                }
+
+                totalPages={
+                    totalPages
+                }
+
+                onPageChange={
+                    setPage
+                }
+
+                onDelete={
+                    removeEmployee
+                }
+
+            />
+
+        </div>
+
+    );
 
 }

@@ -6,135 +6,274 @@ import validateGallery from "../utils/galleryValidation";
 
 import { createGallery } from "../services/gallery.service";
 
+
 const defaultForm = {
-
     title: "",
-
     category: "",
-
     mediaType: "Image",
-
     media: null,
-
     preview: "",
-
     description: "",
-
     isFeatured: false,
-
     status: "Active",
-
 };
+
 
 export default function useGalleryForm() {
 
-    const [form, setForm] = useState(defaultForm);
+    const [form, setForm] =
+        useState(defaultForm);
 
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] =
+        useState({});
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] =
+        useState(false);
 
-  const handleChange = (e) => {
 
-    const {
+    const handleChange = (e) => {
 
-        name,
+        const {
+            name,
+            value,
+            checked,
+            type,
+            files,
+        } = e.target;
 
-        value,
 
-        checked,
+        // FILE
+        if (type === "file") {
 
-        type,
+            const file =
+                files?.[0];
 
-        files,
+            if (!file) {
+                return;
+            }
 
-    } = e.target;
 
-    if (type === "file") {
+            const preview =
+                URL.createObjectURL(file);
 
-        const file = files[0];
 
+            setForm((prev) => ({
+                ...prev,
+
+                media: file,
+
+                preview,
+            }));
+
+
+            setErrors((prev) => ({
+                ...prev,
+
+                media: "",
+            }));
+
+
+            return;
+        }
+
+
+        // MEDIA TYPE
+        if (name === "mediaType") {
+
+            setForm((prev) => ({
+                ...prev,
+
+                mediaType: value,
+
+                media: null,
+
+                preview: "",
+            }));
+
+
+            setErrors((prev) => ({
+                ...prev,
+
+                media: "",
+            }));
+
+
+            return;
+        }
+
+
+        // NORMAL INPUT
         setForm((prev) => ({
-
             ...prev,
 
-            media: file,
-
-            preview: URL.createObjectURL(file),
-
+            [name]:
+                type === "checkbox"
+                    ? checked
+                    : value,
         }));
 
-        return;
+    };
 
-    }
 
-    setForm((prev) => ({
+    const handleSubmit = async () => {
 
-        ...prev,
+        const validation =
+            validateGallery(form);
 
-        [name]:
 
-            type === "checkbox"
+        setErrors(validation);
 
-                ? checked
 
-                : value,
+        if (
+            Object.keys(validation).length
+        ) {
 
-    }));
+            return {
+                success: false,
+            };
 
-};
+        }
 
-   const handleSubmit = async () => {
 
-    const validation = validateGallery(form);
+        if (!form.media) {
 
-    setErrors(validation);
+            setErrors({
+                media:
+                    `Please select a ${form.mediaType.toLowerCase()}.`,
+            });
 
-    if (Object.keys(validation).length) {
+            return {
+                success: false,
+            };
 
-        return {
-            success: false,
-        };
+        }
 
-    }
 
-    try {
+        try {
 
-        setLoading(true);
+            setLoading(true);
 
-        const formData = new FormData();
 
-        formData.append("title", form.title);
-        formData.append("category", form.category);
-        formData.append("mediaType", form.mediaType);
-        formData.append("galleryImage", form.media);
+            const formData =
+                new FormData();
 
-        formData.append(
-            "description",
-            form.description
-        );
 
-        formData.append(
-            "isFeatured",
-            form.isFeatured
-        );
+            formData.append(
+                "title",
+                form.title
+            );
 
-        formData.append(
-            "status",
-            form.status
-        );
+            formData.append(
+                "category",
+                form.category
+            );
 
-        const response = await createGallery(formData);
+            formData.append(
+                "mediaType",
+                form.mediaType
+            );
 
-        return response;
+            formData.append(
+                "description",
+                form.description || ""
+            );
 
-    } finally {
+            formData.append(
+                "isFeatured",
+                String(form.isFeatured)
+            );
 
-        setLoading(false);
+            formData.append(
+                "status",
+                form.status
+            );
 
-    }
 
-};
+            // =========================================
+            // VERY IMPORTANT
+            // =========================================
+
+            const fieldName =
+                form.mediaType === "Video"
+                    ? "galleryVideo"
+                    : "galleryImage";
+
+
+            console.log(
+                "Uploading field:",
+                fieldName
+            );
+
+            console.log(
+                "Uploading file:",
+                form.media
+            );
+
+            console.log(
+                "File name:",
+                form.media.name
+            );
+
+            console.log(
+                "File type:",
+                form.media.type
+            );
+
+            console.log(
+                "File size:",
+                form.media.size
+            );
+
+
+            formData.append(
+                fieldName,
+                form.media,
+                form.media.name
+            );
+
+
+            const response =
+                await createGallery(
+                    formData
+                );
+
+
+            return response;
+
+
+        } catch (error) {
+
+            console.error(
+                "CREATE GALLERY ERROR:",
+                error
+            );
+
+
+            const message =
+                error?.response?.data?.message ||
+                error?.message ||
+                "Unable to create gallery.";
+
+
+            setErrors({
+                submit: message,
+            });
+
+
+            return {
+                success: false,
+                message,
+            };
+
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
 
     return {
 

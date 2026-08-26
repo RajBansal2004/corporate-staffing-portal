@@ -94,7 +94,7 @@ export default function BranchPage() {
 
                 );
 
-            setBranches(res.data);
+            setBranches(res.data || []);
 
             setTotalPages(res.totalPages);
 

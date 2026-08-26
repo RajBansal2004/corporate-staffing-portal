@@ -24,25 +24,25 @@ export default function EmployeeInfo({ payroll }) {
         },
         {
             label: "Employee Name",
-            value: employee.fullName,
+            value: employee.name,
             icon: User,
         },
         {
             label: "Department",
             value:
-                employee.department?.departmentName || "-",
+                employee.department || "-",
             icon: Building2,
         },
         {
             label: "Designation",
             value:
-                employee.designation?.designationName || "-",
+                employee.designation || "-",
             icon: Briefcase,
         },
         {
             label: "Client",
             value:
-                payroll.client?.clientName || "-",
+                payroll.client?.companyName  || "-",
             icon: Building2,
         },
         {

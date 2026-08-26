@@ -6,18 +6,20 @@ import Section from "./Section";
 export default function PersonalInformation({
     employee
 }) {
+    if (!employee) return null;
 
     return (
-
         <Section title="Personal Information">
-
-            <div className="grid gap-4 sm:grid-cols-2">
-
+            <div className="grid gap-3.5 sm:grid-cols-2">
                 <InfoRow
                     label="Date of Birth"
                     value={
                         employee.dob
-                            ? new Date(employee.dob).toLocaleDateString()
+                            ? new Date(employee.dob).toLocaleDateString("en-IN", {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                              })
                             : "-"
                     }
                 />
@@ -48,27 +50,19 @@ export default function PersonalInformation({
                 />
 
                 <div className="sm:col-span-2">
-
                     <InfoRow
                         label="Current Address"
                         value={employee.currentAddress}
                     />
-
                 </div>
 
                 <div className="sm:col-span-2">
-
                     <InfoRow
                         label="Permanent Address"
                         value={employee.permanentAddress}
                     />
-
                 </div>
-
             </div>
-
         </Section>
-
     );
-
 }

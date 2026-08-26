@@ -44,7 +44,7 @@ export default function InterviewTimeline({
 
     return (
 
-        <div className="rounded-3xl border bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs">
 
             <div className="mb-8">
 

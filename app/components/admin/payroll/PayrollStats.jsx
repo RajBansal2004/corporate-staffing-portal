@@ -1,93 +1,58 @@
 "use client";
 
 import {
-
     IndianRupee,
-
     Wallet,
-
     CheckCircle2,
-
     Clock3,
-
     Users
-
 } from "lucide-react";
 
 const cardConfig = {
 
     total: {
-
         title: "Total Payroll",
-
         icon: IndianRupee,
-
         bg: "bg-blue-50",
-
         iconBg: "bg-blue-100",
-
         iconColor: "text-blue-600"
-
     },
 
     draft: {
-
         title: "Draft",
-
         icon: Clock3,
-
         bg: "bg-amber-50",
-
         iconBg: "bg-amber-100",
-
         iconColor: "text-amber-600"
-
     },
 
     approved: {
-
         title: "Approved",
-
         icon: CheckCircle2,
-
         bg: "bg-indigo-50",
-
         iconBg: "bg-indigo-100",
-
         iconColor: "text-indigo-600"
-
     },
 
     paid: {
-
         title: "Paid",
-
         icon: Wallet,
-
         bg: "bg-emerald-50",
-
         iconBg: "bg-emerald-100",
-
         iconColor: "text-emerald-600"
-
     }
 
 };
 
+
 function StatCard({
 
     title,
-
     icon: Icon,
-
     value,
-
     subtitle,
-
     bg,
-
     iconBg,
-
     iconColor
 
 }) {
@@ -124,23 +89,29 @@ function StatCard({
 
                     </h3>
 
-                    {
+                    {subtitle && (
 
-                        subtitle && (
+                        <div
+                            className="
+                                mt-2
+                                flex
+                                items-center
+                                gap-2
+                                text-sm
+                                text-slate-500
+                            "
+                        >
 
-                            <div className="mt-2 flex items-center gap-2 text-sm text-slate-500">
+                            <Users size={15} />
 
-                                <Users size={15} />
+                            {subtitle}
 
-                                {subtitle}
+                        </div>
 
-                            </div>
-
-                        )
-
-                    }
+                    )}
 
                 </div>
+
 
                 <div
                     className={`
@@ -169,39 +140,83 @@ function StatCard({
 
 }
 
+
 export default function PayrollStats({
 
     payrolls = []
 
 }) {
 
+    /*
+    |--------------------------------------------------------------------------
+    | Total Payroll
+    |--------------------------------------------------------------------------
+    |
+    | Never allow negative salary to appear in dashboard statistics.
+    |
+    | Example:
+    |
+    | netSalary = -15000
+    |
+    | Dashboard total = ₹0
+    |
+    */
+
     const totalPayroll = payrolls.reduce(
 
-        (sum, row) =>
+        (sum, row) => {
 
-            sum + Number(row.netSalary || 0),
+            const salary =
+                Number(row?.netSalary) || 0;
+
+            return sum + Math.max(salary, 0);
+
+        },
 
         0
 
     );
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Payroll Status
+    |--------------------------------------------------------------------------
+    */
+
     const draft = payrolls.filter(
 
-        row => row.paymentStatus === "Draft"
+        row =>
+            row?.paymentStatus === "Draft"
 
     ).length;
+
 
     const approved = payrolls.filter(
 
-        row => row.paymentStatus === "Approved"
+        row =>
+            row?.paymentStatus === "Approved"
 
     ).length;
+
 
     const paid = payrolls.filter(
 
-        row => row.paymentStatus === "Paid"
+        row =>
+            row?.paymentStatus === "Paid"
 
     ).length;
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Employees
+    |--------------------------------------------------------------------------
+    */
+
+    const employeeCount =
+        payrolls.length;
+
 
     return (
 
@@ -215,15 +230,24 @@ export default function PayrollStats({
             "
         >
 
+            {/* Total Payroll */}
+
             <StatCard
 
                 {...cardConfig.total}
 
-                value={`₹ ${totalPayroll.toLocaleString("en-IN")}`}
+                value={
 
-                subtitle={`${payrolls.length} Employees`}
+                    `₹ ${totalPayroll.toLocaleString("en-IN")}`
+
+                }
+
+                subtitle={`${employeeCount} Employees`}
 
             />
+
+
+            {/* Draft */}
 
             <StatCard
 
@@ -233,6 +257,9 @@ export default function PayrollStats({
 
             />
 
+
+            {/* Approved */}
+
             <StatCard
 
                 {...cardConfig.approved}
@@ -240,6 +267,9 @@ export default function PayrollStats({
                 value={approved}
 
             />
+
+
+            {/* Paid */}
 
             <StatCard
 

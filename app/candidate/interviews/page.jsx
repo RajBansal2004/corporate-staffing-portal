@@ -50,66 +50,30 @@ export default function CandidateInterviewPage() {
 
     );
 
-    return(
+    return (
+        <div className="space-y-8 sm:space-y-9">
+            <InterviewHero interviews={interviews} />
 
-        <div className="space-y-8">
+            {loading ? (
+                <InterviewSkeleton />
+            ) : interviews.length === 0 ? (
+                <EmptyInterview />
+            ) : (
+                <div className="space-y-6">
+                    {upcoming && (
+                        <NextInterviewCard interview={upcoming} />
+                    )}
 
-            <InterviewHero interviews={interviews}/>
-
-            {
-
-                loading ?
-
-                <InterviewSkeleton/>
-
-                :
-
-                interviews.length===0 ?
-
-                <EmptyInterview/>
-
-                :
-
-                <>
-
-                    {
-
-                        upcoming &&
-
-                        <NextInterviewCard
-
-                            interview={upcoming}
-
-                        />
-
-                    }
-
-                    <div className="space-y-6">
-
-                        {
-
-                            interviews.map(item=>(
-
-                                <InterviewCard
-
-                                    key={item._id}
-
-                                    interview={item}
-
-                                />
-
-                            ))
-
-                        }
-
+                    <div className="space-y-4 sm:space-y-5">
+                        {interviews.map((item) => (
+                            <InterviewCard
+                                key={item._id}
+                                interview={item}
+                            />
+                        ))}
                     </div>
-
-                </>
-
-            }
-
+                </div>
+            )}
         </div>
-
     );
-
 }

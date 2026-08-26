@@ -14,7 +14,6 @@ import {
     getSites,
     deleteSite,
 } from "../../services/clientSite.service";
-
 export default function ClientSitesPage() {
 
     const router = useRouter();

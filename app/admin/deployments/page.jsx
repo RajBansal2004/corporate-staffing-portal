@@ -59,9 +59,7 @@ export default function DeploymentPage() {
             );
 
 
-            setDeployments(
-                res.data || []
-            );
+            setDeployments(res.data || []);
 
 
             setPagination({

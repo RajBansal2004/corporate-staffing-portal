@@ -6,114 +6,158 @@ import {
     Clock3,
 } from "lucide-react";
 
-import InterviewStats from "./InterviewStats";
-
-export default function InterviewHero({
-
-    interviews
-
-}) {
-
+export default function InterviewHero({ interviews = [] }) {
     const upcoming = interviews.filter(
-
-        item =>
-
-            item.status === "Scheduled"
-
+        (item) => item.status === "Scheduled"
     ).length;
 
     const completed = interviews.filter(
-
-        item =>
-
-            item.status === "Completed"
-
+        (item) => item.status === "Completed"
     ).length;
 
     const selected = interviews.filter(
-
-        item =>
-
-            item.status === "Selected"
-
+        (item) => item.status === "Selected"
     ).length;
 
     return (
+        <div className="relative">
+            {/* Short, Wide Blue Banner */}
+            <div
+                className="
+                    relative
+                    overflow-hidden
+                    rounded-2xl
+                    sm:rounded-3xl
+                    bg-gradient-to-r
+                    from-[#072352]
+                    via-[#0D3B8E]
+                    to-[#1651B5]
+                    px-5
+                    pt-4.5
+                    pb-11
+                    sm:px-7
+                    sm:pt-5
+                    sm:pb-12
+                    lg:px-8
+                    lg:pt-5
+                    lg:pb-13
+                    text-white
+                    shadow-xl
+                "
+            >
+                {/* Subtle Ambient Decorative Glows */}
+                <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+                <div className="absolute right-48 -bottom-10 h-44 w-44 rounded-full bg-blue-300/15 blur-3xl pointer-events-none" />
 
-        <div
-            className="
-            relative
-            overflow-hidden
-            rounded-3xl
-            bg-gradient-to-r
-            from-[#0B2A66]
-            via-[#0D3B8E]
-            to-[#2563EB]
-            p-8
-            text-white
-            shadow-xl
-        "
-        >
-
-            <div className="absolute -top-16 -right-16 h-72 w-72 rounded-full bg-white/10 blur-3xl"/>
-
-            <div className="absolute bottom-0 left-0 h-48 w-48 rounded-full bg-blue-300/10 blur-3xl"/>
-
-            <div className="relative z-10">
-
-                <h1 className="text-4xl font-bold">
-
-                    My Interviews
-
-                </h1>
-
-                <p className="mt-3 max-w-2xl text-blue-100">
-
-                    Track your interview schedule,
-                    join meetings, monitor recruitment
-                    progress and stay updated with
-                    every interview round.
-
-                </p>
-
-                <div className="mt-8 grid gap-5 md:grid-cols-3">
-
-                    <InterviewStats
-
-                        icon={CalendarCheck2}
-
-                        title="Upcoming"
-
-                        value={upcoming}
-
-                    />
-
-                    <InterviewStats
-
-                        icon={Clock3}
-
-                        title="Completed"
-
-                        value={completed}
-
-                    />
-
-                    <InterviewStats
-
-                        icon={CheckCircle2}
-
-                        title="Selected"
-
-                        value={selected}
-
-                    />
-
+                {/* Subtle Wave Vector Trace */}
+                <div className="absolute right-0 top-0 bottom-0 w-1/2 pointer-events-none opacity-10 overflow-hidden">
+                    <svg viewBox="0 0 500 200" fill="none" className="w-full h-full object-cover">
+                        <path d="M0 120 C150 40 320 180 500 60 L500 200 L0 200 Z" fill="white" />
+                    </svg>
                 </div>
 
+                {/* Left: Banner Copy */}
+                <div className="relative z-10 max-w-2xl">
+                    <span
+                        className="
+                            inline-flex
+                            items-center
+                            gap-1.5
+                            rounded-full
+                            bg-white/15
+                            border
+                            border-white/20
+                            px-2.5
+                            py-0.5
+                            text-[11px]
+                            sm:text-xs
+                            font-medium
+                            text-white
+                            backdrop-blur-sm
+                            shadow-2xs
+                        "
+                    >
+                        🎯 Interview Portal
+                    </span>
+
+                    <h1 className="mt-1.5 text-xl sm:text-2xl lg:text-[26px] font-bold text-white tracking-tight leading-tight">
+                        My Interviews
+                    </h1>
+
+                    <p className="mt-1 text-blue-100/90 text-xs sm:text-[12.5px] leading-snug max-w-xl">
+                        Track your interview schedule, join meetings, monitor recruitment progress and stay updated with every interview round.
+                    </p>
+                </div>
             </div>
 
+            {/* 3 Small Floating Compact Statistic Cards Row (Overlapping Banner Edge) */}
+            <div className="relative z-20 -mt-7 sm:-mt-8 px-3 sm:px-5 lg:px-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4.5">
+                    <MiniCard
+                        title="Upcoming"
+                        value={upcoming}
+                        subtitle="Scheduled"
+                        icon={CalendarCheck2}
+                    />
+
+                    <MiniCard
+                        title="Completed"
+                        value={completed}
+                        subtitle="Rounds"
+                        icon={Clock3}
+                    />
+
+                    <MiniCard
+                        title="Selected"
+                        value={selected}
+                        subtitle="Cleared"
+                        icon={CheckCircle2}
+                    />
+                </div>
+            </div>
         </div>
-
     );
+}
 
+function MiniCard({ title, value, subtitle, icon: Icon }) {
+    return (
+        <div
+            className="
+                bg-white
+                rounded-2xl
+                p-3
+                sm:p-3.5
+                border
+                border-slate-100
+                shadow-[0_4px_20px_rgba(0,0,0,0.05)]
+                hover:shadow-[0_8px_30px_rgba(13,59,142,0.10)]
+                hover:-translate-y-0.5
+                transition-all
+                duration-200
+                flex
+                items-center
+                gap-3
+                min-h-[80px]
+                sm:min-h-[86px]
+            "
+        >
+            <div className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-[#EEF4FF] border border-[#0D3B8E]/15 text-[#0D3B8E] flex items-center justify-center shrink-0 shadow-2xs">
+                <Icon className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px] text-[#0D3B8E]" />
+            </div>
+
+            <div className="min-w-0 flex-1">
+                <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate leading-none">
+                    {title}
+                </p>
+
+                <h3 className="mt-1 text-base sm:text-lg font-bold text-slate-800 tracking-tight leading-tight">
+                    {value}
+                </h3>
+
+                <p className="text-[10.5px] sm:text-[11px] font-medium text-slate-400 truncate leading-none mt-0.5">
+                    {subtitle}
+                </p>
+            </div>
+        </div>
+    );
 }

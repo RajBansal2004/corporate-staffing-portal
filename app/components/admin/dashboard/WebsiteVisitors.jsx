@@ -1,44 +1,337 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Globe } from "lucide-react";
-import VisitorsChart from "./VisitorsChart";
-import { DEMO_VISITORS_TOTAL } from "./visitorsData";
+import {
+    useEffect,
+    useRef,
+    useState,
+} from "react";
 
-const RANGE_OPTIONS = ["This Week", "This Month", "This Quarter", "This Year"];
-const RANGE_POINT_COUNT = {
-    "This Week": 7,
-    "This Month": 30,
-    "This Quarter": 90,
-    "This Year": Infinity,
-};
+import {
+    ChevronDown,
+    Globe,
+    Loader2,
+} from "lucide-react";
 
-export default function WebsiteVisitors({
+import VisitorsChart
+    from "./VisitorsChart";
 
-    visitors = 0,
-    chartData = [],
+import {
+    getWebsiteVisitors,
+} from "../../../services/analytics.service";
 
-}) {
 
-    const [range, setRange] = useState("This Month");
-    const [rangeOpen, setRangeOpen] = useState(false);
-    const rangeRef = useRef(null);
+// =====================================================
+// RANGE OPTIONS
+// =====================================================
 
-    const visibleChartData = Number.isFinite(RANGE_POINT_COUNT[range])
-        ? chartData.slice(-RANGE_POINT_COUNT[range])
-        : chartData;
+const RANGE_OPTIONS = [
+    {
+        label: "This Week",
+        value: "week",
+    },
 
-    const visitorsTotal = visitors > 0 ? visitors : DEMO_VISITORS_TOTAL;
+    {
+        label: "This Month",
+        value: "month",
+    },
+
+    {
+        label: "This Quarter",
+        value: "quarter",
+    },
+
+    {
+        label: "This Year",
+        value: "year",
+    },
+];
+
+
+export default function WebsiteVisitors() {
+
+    // =====================================================
+    // RANGE
+    // =====================================================
+
+    const [
+        range,
+        setRange
+    ] = useState(
+        "month"
+    );
+
+
+    const [
+        rangeOpen,
+        setRangeOpen
+    ] = useState(false);
+
+
+    const rangeRef =
+        useRef(null);
+
+
+    // =====================================================
+    // DATA
+    // =====================================================
+
+    const [
+        visitors,
+        setVisitors
+    ] = useState(0);
+
+
+    const [
+        chartData,
+        setChartData
+    ] = useState([]);
+
+
+    const [
+        todayVisitors,
+        setTodayVisitors
+    ] = useState(0);
+
+
+    const [
+        activeVisitors,
+        setActiveVisitors
+    ] = useState(0);
+
+
+    const [
+        pageViews,
+        setPageViews
+    ] = useState(0);
+
+
+    // =====================================================
+    // LOADING
+    // =====================================================
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    // =====================================================
+    // FETCH ANALYTICS
+    // =====================================================
+
+    const fetchAnalytics =
+        async (
+            selectedRange = range,
+            showLoader = true
+        ) => {
+
+            try {
+
+                if (showLoader) {
+
+                    setLoading(true);
+
+                }
+
+
+                setError("");
+
+
+                const response =
+                    await getWebsiteVisitors(
+                        selectedRange
+                    );
+
+
+                const data =
+                    response?.data ||
+                    {};
+
+
+                setVisitors(
+                    Number(
+                        data.totalVisitors ||
+                        0
+                    )
+                );
+
+
+                setTodayVisitors(
+                    Number(
+                        data.todayVisitors ||
+                        0
+                    )
+                );
+
+
+                setActiveVisitors(
+                    Number(
+                        data.activeVisitors ||
+                        0
+                    )
+                );
+
+
+                setPageViews(
+                    Number(
+                        data.totalPageViews ||
+                        0
+                    )
+                );
+
+
+                setChartData(
+                    Array.isArray(
+                        data.chartData
+                    )
+                        ? data.chartData
+                        : []
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "WEBSITE VISITOR ANALYTICS ERROR:",
+                    error
+                );
+
+
+                setError(
+                    error?.response?.data?.message ||
+                    "Unable to load visitor analytics."
+                );
+
+
+                /*
+                 * Real production dashboard:
+                 * API fail hone par dummy data
+                 * nahi dikhayenge.
+                 */
+
+                setVisitors(0);
+
+                setTodayVisitors(0);
+
+                setActiveVisitors(0);
+
+                setPageViews(0);
+
+                setChartData([]);
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+
+    // =====================================================
+    // INITIAL LOAD
+    // =====================================================
 
     useEffect(() => {
-        function handleClickOutside(e) {
-            if (rangeRef.current && !rangeRef.current.contains(e.target)) {
-                setRangeOpen(false);
-            }
-        }
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+
+        fetchAnalytics(
+            range,
+            true
+        );
+
+    }, [range]);
+
+
+    // =====================================================
+    // LIVE REFRESH
+    // =====================================================
+
+    useEffect(() => {
+
+        const interval =
+            setInterval(() => {
+
+                fetchAnalytics(
+                    range,
+                    false
+                );
+
+            }, 60 * 1000);
+
+
+        return () => {
+
+            clearInterval(
+                interval
+            );
+
+        };
+
+    }, [range]);
+
+
+    // =====================================================
+    // CLOSE DROPDOWN
+    // =====================================================
+
+    useEffect(() => {
+
+        const handleClickOutside =
+            (event) => {
+
+                if (
+                    rangeRef.current &&
+                    !rangeRef.current.contains(
+                        event.target
+                    )
+                ) {
+
+                    setRangeOpen(
+                        false
+                    );
+
+                }
+
+            };
+
+
+        document.addEventListener(
+            "mousedown",
+            handleClickOutside
+        );
+
+
+        return () => {
+
+            document.removeEventListener(
+                "mousedown",
+                handleClickOutside
+            );
+
+        };
+
     }, []);
+
+
+    // =====================================================
+    // CURRENT RANGE LABEL
+    // =====================================================
+
+    const currentRange =
+        RANGE_OPTIONS.find(
+            (item) =>
+                item.value === range
+        );
+
+
+    // =====================================================
+    // RENDER
+    // =====================================================
 
     return (
 
@@ -57,11 +350,28 @@ export default function WebsiteVisitors({
             "
         >
 
-            {/* Header */}
+            {/* =================================================
+                HEADER
+            ================================================= */}
 
-            <div className="mb-6 flex items-start justify-between gap-3">
+            <div
+                className="
+                    mb-6
+                    flex
+                    items-start
+                    justify-between
+                    gap-3
+                "
+            >
 
-                <div className="flex min-w-0 items-start gap-3">
+                <div
+                    className="
+                        flex
+                        min-w-0
+                        items-start
+                        gap-3
+                    "
+                >
 
                     <div
                         className="
@@ -77,32 +387,72 @@ export default function WebsiteVisitors({
                             to-[#DCE8FF]
                         "
                     >
-                        <Globe size={20} className="text-[#0D3B8E]" />
+
+                        <Globe
+                            size={20}
+                            className="text-[#0D3B8E]"
+                        />
+
                     </div>
 
-                    <div className="min-w-0">
 
-                        <h3 className="truncate text-[15px] font-bold leading-snug tracking-tight text-slate-900">
+                    <div
+                        className="
+                            min-w-0
+                        "
+                    >
 
+                        <h3
+                            className="
+                                truncate
+                                text-[15px]
+                                font-bold
+                                leading-snug
+                                tracking-tight
+                                text-slate-900
+                            "
+                        >
                             Website Visitors
-
                         </h3>
 
-                        <p className="mt-0.5 truncate text-xs leading-snug text-slate-500">
 
+                        <p
+                            className="
+                                mt-0.5
+                                truncate
+                                text-xs
+                                leading-snug
+                                text-slate-500
+                            "
+                        >
                             Visitor analytics overview
-
                         </p>
 
                     </div>
 
                 </div>
 
-                <div className="relative shrink-0" ref={rangeRef}>
+
+                {/* =================================================
+                    RANGE DROPDOWN
+                ================================================= */}
+
+                <div
+                    className="
+                        relative
+                        shrink-0
+                    "
+                    ref={rangeRef}
+                >
 
                     <button
                         type="button"
-                        onClick={() => setRangeOpen((v) => !v)}
+                        onClick={() =>
+                            setRangeOpen(
+                                (value) =>
+                                    !value
+                            )
+                        }
                         className="
                             flex
                             h-8
@@ -124,11 +474,30 @@ export default function WebsiteVisitors({
                             hover:text-[#0D3B8E]
                         "
                     >
-                        {range}
-                        <ChevronDown size={14} className={`transition-transform ${rangeOpen ? "rotate-180" : ""}`} />
+
+                        {
+                            currentRange?.label ||
+                            "This Month"
+                        }
+
+
+                        <ChevronDown
+                            size={14}
+                            className={`
+                                transition-transform
+                                ${
+                                    rangeOpen
+                                        ? "rotate-180"
+                                        : ""
+                                }
+                            `}
+                        />
+
                     </button>
 
+
                     {rangeOpen && (
+
                         <div
                             className="
                                 absolute
@@ -147,49 +516,92 @@ export default function WebsiteVisitors({
                                 shadow-xl
                             "
                         >
-                            {RANGE_OPTIONS.map((option) => (
-                                <button
-                                    key={option}
-                                    type="button"
-                                    onClick={() => {
-                                        setRange(option);
-                                        setRangeOpen(false);
-                                    }}
-                                    className={`
-                                        block
-                                        w-full
-                                        px-3.5
-                                        py-2
-                                        text-left
-                                        text-xs
-                                        font-medium
-                                        transition
-                                        ${
-                                            option === range
-                                                ? "bg-[#EEF4FF] text-[#0D3B8E]"
-                                                : "text-slate-600 hover:bg-slate-50"
+
+                            {RANGE_OPTIONS.map(
+                                (option) => (
+
+                                    <button
+                                        key={
+                                            option.value
                                         }
-                                    `}
-                                >
-                                    {option}
-                                </button>
-                            ))}
+                                        type="button"
+                                        onClick={() => {
+
+                                            setRange(
+                                                option.value
+                                            );
+
+                                            setRangeOpen(
+                                                false
+                                            );
+
+                                        }}
+                                        className={`
+                                            block
+                                            w-full
+                                            px-3.5
+                                            py-2
+                                            text-left
+                                            text-xs
+                                            font-medium
+                                            transition
+                                            ${
+                                                option.value ===
+                                                range
+                                                    ? "bg-[#EEF4FF] text-[#0D3B8E]"
+                                                    : "text-slate-600 hover:bg-slate-50"
+                                            }
+                                        `}
+                                    >
+                                        {
+                                            option.label
+                                        }
+                                    </button>
+
+                                )
+                            )}
+
                         </div>
+
                     )}
 
                 </div>
 
             </div>
 
-            {/* Total */}
 
-            <div className="flex items-end gap-3">
+            {/* =================================================
+                TOTAL
+            ================================================= */}
 
-                <h2 className="text-[2rem] font-extrabold leading-none tracking-tight text-slate-900">
+            <div
+                className="
+                    flex
+                    flex-wrap
+                    items-end
+                    gap-3
+                "
+            >
 
-                    {Number(visitorsTotal).toLocaleString()}
+                <h2
+                    className="
+                        text-[2rem]
+                        font-extrabold
+                        leading-none
+                        tracking-tight
+                        text-slate-900
+                    "
+                >
+
+                    {loading
+                        ? "—"
+                        : Number(
+                            visitors
+                        ).toLocaleString()
+                    }
 
                 </h2>
+
 
                 <span
                     className="
@@ -206,15 +618,213 @@ export default function WebsiteVisitors({
                         text-[#0D3B8E]
                     "
                 >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+
+                    <span
+                        className="
+                            h-1.5
+                            w-1.5
+                            rounded-full
+                            bg-[#2563EB]
+                        "
+                    />
+
                     Total Visitors
+
                 </span>
 
             </div>
 
-            {/* Chart */}
 
-            <VisitorsChart data={visibleChartData} />
+            {/* =================================================
+                STATS
+            ================================================= */}
+
+            <div
+                className="
+                    mt-4
+                    grid
+                    grid-cols-3
+                    gap-2
+                "
+            >
+
+                <div
+                    className="
+                        rounded-xl
+                        bg-slate-50
+                        px-3
+                        py-2.5
+                    "
+                >
+
+                    <p
+                        className="
+                            text-[10px]
+                            font-medium
+                            uppercase
+                            tracking-wide
+                            text-slate-400
+                        "
+                    >
+                        Today
+                    </p>
+
+
+                    <p
+                        className="
+                            mt-0.5
+                            text-sm
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        {Number(
+                            todayVisitors
+                        ).toLocaleString()}
+                    </p>
+
+                </div>
+
+
+                <div
+                    className="
+                        rounded-xl
+                        bg-slate-50
+                        px-3
+                        py-2.5
+                    "
+                >
+
+                    <p
+                        className="
+                            text-[10px]
+                            font-medium
+                            uppercase
+                            tracking-wide
+                            text-slate-400
+                        "
+                    >
+                        Active
+                    </p>
+
+
+                    <p
+                        className="
+                            mt-0.5
+                            text-sm
+                            font-bold
+                            text-[#0D3B8E]
+                        "
+                    >
+                        {Number(
+                            activeVisitors
+                        ).toLocaleString()}
+                    </p>
+
+                </div>
+
+
+                <div
+                    className="
+                        rounded-xl
+                        bg-slate-50
+                        px-3
+                        py-2.5
+                    "
+                >
+
+                    <p
+                        className="
+                            text-[10px]
+                            font-medium
+                            uppercase
+                            tracking-wide
+                            text-slate-400
+                        "
+                    >
+                        Page Views
+                    </p>
+
+
+                    <p
+                        className="
+                            mt-0.5
+                            text-sm
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        {Number(
+                            pageViews
+                        ).toLocaleString()}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {/* =================================================
+                ERROR
+            ================================================= */}
+
+            {error && (
+
+                <div
+                    className="
+                        mt-4
+                        rounded-xl
+                        border
+                        border-red-100
+                        bg-red-50
+                        px-3
+                        py-2
+                        text-xs
+                        font-medium
+                        text-red-600
+                    "
+                >
+                    {error}
+                </div>
+
+            )}
+
+
+            {/* =================================================
+                LOADING
+            ================================================= */}
+
+            {loading ? (
+
+                <div
+                    className="
+                        mt-6
+                        flex
+                        h-[200px]
+                        items-center
+                        justify-center
+                        rounded-2xl
+                        bg-slate-50/50
+                    "
+                >
+
+                    <Loader2
+                        size={24}
+                        className="
+                            animate-spin
+                            text-[#0D3B8E]
+                        "
+                    />
+
+                </div>
+
+            ) : (
+
+                <VisitorsChart
+                    data={chartData}
+                />
+
+            )}
 
         </div>
 

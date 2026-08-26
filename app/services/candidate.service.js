@@ -284,3 +284,108 @@ export const registerCandidate = async (data) => {
     return res.data;
 
 };
+
+export const uploadCandidateDocument = async (
+    documentType,
+    file
+) => {
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "documentType",
+        documentType
+    );
+
+    formData.append(
+        "candidateDocument",
+        file
+    );
+
+
+    const res =
+        await api.post(
+            "/candidates/documents",
+            formData
+        );
+
+
+    return res.data;
+
+};
+
+
+export const deleteCandidateDocument = async (documentType) => {
+
+    const res =
+        await api.delete(
+            `/candidates/documents/${documentType}`
+        );
+
+    return res.data;
+
+};
+
+// =====================================================
+// ADMIN - CANDIDATE DOCUMENTS
+// =====================================================
+
+export const getCandidateDocuments = async (
+    page = 1,
+    limit = 10,
+    filters = {}
+) => {
+
+    const res = await api.get(
+        "/candidates/documents",
+        {
+            params: {
+
+                page,
+
+                limit,
+
+                search:
+                    filters.search || "",
+
+                status:
+                    filters.status || "",
+
+                type:
+                    filters.type || "",
+
+            },
+        }
+    );
+
+
+    return res.data;
+
+};
+
+
+// =====================================================
+// UPDATE DOCUMENT STATUS
+// =====================================================
+
+export const updateCandidateDocumentStatus =async (
+    candidateId,
+    type,
+    status
+) => {
+
+    const res = await api.put(
+
+        `/candidates/documents/${candidateId}/${type}/status`,
+
+        {
+            status,
+        }
+
+    );
+
+
+    return res.data;
+
+};

@@ -1,10 +1,14 @@
 import ForgotPasswordForm from "../../components/auth/ForgotPasswordForm";
 
+export const metadata = {
+    title: "Forgot Password",
+};
+
 export default function Page() {
 
     return (
         <ForgotPasswordForm
-            title="Employee Forgot Password"
+            title="Forgot Password"
             loginUrl="/employee/login"
         />
     );

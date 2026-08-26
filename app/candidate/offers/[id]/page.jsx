@@ -94,7 +94,7 @@ export default function OfferDetailsPage() {
 
         return (
 
-            <div className="rounded-3xl border bg-white p-10 text-center">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center shadow-xs">
 
                 <h2 className="text-2xl font-bold">
 
@@ -200,7 +200,7 @@ export default function OfferDetailsPage() {
 
                     href="/candidate/offers"
 
-                    className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 hover:bg-slate-50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-5 py-3 hover:bg-slate-50"
 
                 >
 
@@ -615,6 +615,7 @@ function SummaryRow({
                 justify-between
                 gap-4
                 border-b
+                border-slate-100
                 py-3
             "
         >

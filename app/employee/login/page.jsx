@@ -21,6 +21,7 @@ export default function EmployeeLoginPage() {
             ]}
 
             redirect="/employee/dashboard"
+            type="employee"
 
         />
 

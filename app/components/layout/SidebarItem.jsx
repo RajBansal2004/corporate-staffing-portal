@@ -291,9 +291,7 @@ focus-visible:ring-offset-0
 ${
   childActive
     ? `
-bg-gradient-to-br
-from-[#4338CA]
-to-[#7C3AED]
+bg-[#3157D5]
 text-white
 shadow-md
 shadow-indigo-900/30

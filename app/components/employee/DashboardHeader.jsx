@@ -16,6 +16,9 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { logout } from "../../redux/slices/authSlice";
 import { clearTokens } from "../../services/token.service";
+import {
+  fetchUnreadNotificationCount,
+} from "../../redux/slices/notificationSlice";
 
 export default function DashboardHeader({ onToggleSidebar }) {
   const user = useSelector((state) => state.auth.user);
@@ -36,6 +39,14 @@ export default function DashboardHeader({ onToggleSidebar }) {
   const notificationCount = useSelector(
     (state) => state.notification?.unreadCount || 0
   );
+
+  useEffect(() => {
+
+    dispatch(
+      fetchUnreadNotificationCount()
+    );
+
+  }, [dispatch]);
 
   useEffect(() => {
     if (!profileOpen) return;
@@ -66,6 +77,17 @@ export default function DashboardHeader({ onToggleSidebar }) {
     if (mobileSearchOpen) mobileSearchInputRef.current?.focus();
   }, [mobileSearchOpen]);
 
+  const handleProfileClick = () => {
+    setProfileOpen(false);
+    if (user?.role === "candidate") {
+      router.push("/candidate/profile");
+    } else if (user?.role === "employee") {
+      router.push("/employee/profile");
+    } else {
+      router.push("/candidate/profile");
+    }
+  };
+
   const handleLogout = () => {
     setProfileOpen(false);
     dispatch(logout());
@@ -73,6 +95,61 @@ export default function DashboardHeader({ onToggleSidebar }) {
     router.replace("/login");
     router.refresh();
   };
+  const handleNotificationClick = () => {
+
+    if (user?.role === "admin") {
+      router.push("/admin/notifications");
+      return;
+    }
+
+    if (user?.role === "employee") {
+      router.push("/employee/notifications");
+      return;
+    }
+
+    if (user?.role === "candidate") {
+      router.push("/candidate/notifications");
+      return;
+    }
+
+    router.push("/notifications");
+  };
+
+  const handleSearch = () => {
+    const query = searchQuery.trim();
+
+    if (!query) {
+        return;
+    }
+
+    const encodedQuery =
+        encodeURIComponent(query);
+
+    if (user?.role === "admin") {
+        router.push(
+            `/admin/search?q=${encodedQuery}`
+        );
+        return;
+    }
+
+    if (user?.role === "employee") {
+        router.push(
+            `/employee/search?q=${encodedQuery}`
+        );
+        return;
+    }
+
+    if (user?.role === "candidate") {
+        router.push(
+            `/candidate/search?q=${encodedQuery}`
+        );
+        return;
+    }
+
+    router.push(
+        `/search?q=${encodedQuery}`
+    );
+};
 
   const initial = (user?.name || "U")
     .charAt(0)
@@ -82,14 +159,29 @@ export default function DashboardHeader({ onToggleSidebar }) {
     return (
       <header className="sticky top-0 z-30 flex h-[74px] items-center gap-2 bg-transparent px-4 sm:hidden">
         <Search className="h-4 w-4 shrink-0 text-slate-400" />
-        <input
-          ref={mobileSearchInputRef}
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search employees, candidates, jobs..."
-          className="flex-1 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
-        />
+       <input
+    ref={mobileSearchInputRef}
+    type="text"
+    value={searchQuery}
+    onChange={(e) =>
+        setSearchQuery(e.target.value)
+    }
+    onKeyDown={(e) => {
+        if (e.key === "Enter") {
+            handleSearch();
+            setMobileSearchOpen(false);
+        }
+    }}
+    placeholder="Search anything..."
+    className="
+        flex-1
+        bg-transparent
+        text-sm
+        text-slate-700
+        outline-none
+        placeholder:text-slate-400
+    "
+/>
         <button
           type="button"
           onClick={() => {
@@ -146,14 +238,28 @@ export default function DashboardHeader({ onToggleSidebar }) {
 
         <Search className="h-4 w-4 shrink-0" />
 
-        <input
-          ref={searchInputRef}
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search anything..."
-          className="flex-1 truncate bg-transparent text-slate-700 outline-none placeholder:text-slate-400"
-        />
+      <input
+    ref={searchInputRef}
+    type="text"
+    value={searchQuery}
+    onChange={(e) =>
+        setSearchQuery(e.target.value)
+    }
+    onKeyDown={(e) => {
+        if (e.key === "Enter") {
+            handleSearch();
+        }
+    }}
+    placeholder="Search anything..."
+    className="
+        flex-1
+        truncate
+        bg-transparent
+        text-slate-700
+        outline-none
+        placeholder:text-slate-400
+    "
+/>
 
         {searchQuery ? (
           <button
@@ -183,19 +289,39 @@ export default function DashboardHeader({ onToggleSidebar }) {
           <Search size={18} />
         </button>
 
-        <button type="button" className="relative">
+        <button
+          type="button"
+          onClick={handleNotificationClick}
+          aria-label="Notifications"
+          title="Notifications"
+          className="
+        relative
+        flex
+        h-10
+        w-10
+        items-center
+        justify-center
+        rounded-xl
+        transition
+        hover:bg-[#EEF4FF]
+    "
+        >
 
           <Bell
             size={22}
-            className="text-[#082F74] transition hover:text-[#0D3B8E]"
+            className="
+            text-[#082F74]
+            transition
+            hover:text-[#0D3B8E]
+        "
           />
 
           {notificationCount > 0 && (
             <span
               className="
                 absolute
-                -top-1
-                -right-1
+                -right-0.5
+                -top-0.5
                 flex
                 h-5
                 min-w-[20px]
@@ -206,10 +332,15 @@ export default function DashboardHeader({ onToggleSidebar }) {
                 px-1
                 text-[10px]
                 font-semibold
+                leading-none
                 text-white
+                ring-2
+                ring-white
             "
             >
-              {notificationCount > 99 ? "99+" : notificationCount}
+              {notificationCount > 99
+                ? "99+"
+                : notificationCount}
             </span>
           )}
 
@@ -256,8 +387,8 @@ export default function DashboardHeader({ onToggleSidebar }) {
                 border-2
                 border-[#E5EAF3]
                 bg-gradient-to-br
-                from-[#0D3B8E]
-                to-[#2563EB]
+                from-[#1B2A5C]
+                to-[#0B1739]
                 text-lg
                 font-bold
                 text-white
@@ -299,9 +430,8 @@ export default function DashboardHeader({ onToggleSidebar }) {
 
             <ChevronDown
               size={18}
-              className={`hidden text-gray-500 transition-transform lg:block ${
-                profileOpen ? "rotate-180" : ""
-              }`}
+              className={`hidden text-gray-500 transition-transform lg:block ${profileOpen ? "rotate-180" : ""
+                }`}
             />
 
           </button>
@@ -323,7 +453,7 @@ export default function DashboardHeader({ onToggleSidebar }) {
               <button
                 type="button"
                 role="menuitem"
-                onClick={() => setProfileOpen(false)}
+                onClick={handleProfileClick}
                 className="flex w-full items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-slate-600 transition hover:bg-slate-50"
               >
                 <User className="h-4 w-4 text-slate-400" />

@@ -20,7 +20,6 @@ import {
     deleteCandidate,
 } from "../../services/candidate.service";
 
-
 export default function CandidatePage() {
 
     const router = useRouter();
@@ -66,9 +65,7 @@ export default function CandidatePage() {
             );
 
 
-            setCandidates(
-                res.data || []
-            );
+            setCandidates(res.data || []);
 
 
             setPagination({

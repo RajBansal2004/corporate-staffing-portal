@@ -177,381 +177,265 @@ export default function ChangePasswordForm() {
     }
 
     return (
-        <>
-    <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
-
-            {/* Header */}
-
-            <div className="border-b border-slate-200/70 px-8 py-6">
-
-                <div className="flex items-center gap-3">
-
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EEF4FF] to-[#DCE8FF]">
-
-                        <ShieldCheck size={20} className="text-[#0D3B8E]" />
-
+        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+            {/* Compact Header */}
+            <div className="border-b border-slate-100 px-4 py-2 sm:px-5 sm:py-2.5">
+                <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] border border-[#0D3B8E]/15 text-[#0D3B8E] shadow-2xs">
+                        <ShieldCheck size={16} className="text-[#0D3B8E]" />
                     </div>
 
                     <div>
-
-                        <h2 className="text-lg font-bold tracking-tight text-slate-900">
-
+                        <h2 className="text-sm sm:text-[15px] font-bold tracking-tight text-slate-900 leading-tight">
                             Change Password
-
                         </h2>
 
-                        <p className="mt-0.5 text-sm text-slate-500">
-
+                        <p className="text-[10.5px] sm:text-[11px] text-slate-500 font-medium leading-tight">
                             Create a strong password to keep your account secure.
-
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
 
-            {/* Body */}
-
+            {/* Form Body */}
             <form
-
                 onSubmit={handleSubmit(onSubmit)}
-
-                className="space-y-8 p-8"
-
+                className="space-y-2 sm:space-y-2.5 p-3 sm:p-4"
             >
-
+                {/* 1. Current Password */}
                 <PasswordInput
-
                     label="Current Password"
-
                     placeholder="Enter current password"
-
                     register={register("currentPassword")}
-
                     error={errors.currentPassword?.message}
-
                     show={showCurrent}
-
                     setShow={setShowCurrent}
-
                 />
 
+                {/* 2. New Password */}
                 <PasswordInput
-
                     label="New Password"
-
                     placeholder="Enter new password"
-
                     register={register("newPassword")}
-
                     error={errors.newPassword?.message}
-
                     show={showNew}
-
                     setShow={setShowNew}
-
                 />
 
+                {/* 3. Confirm Password */}
                 <PasswordInput
-
                     label="Confirm Password"
-
                     placeholder="Confirm new password"
-
                     register={register("confirmPassword")}
-
                     error={errors.confirmPassword?.message}
-
                     show={showConfirm}
-
                     setShow={setShowConfirm}
-
                 />
 
-                {/* Password Rules */}
+                {/* Compact Password Requirements (EXACTLY 2 ROWS: 3 on Row 1, 2 on Row 2) */}
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-2 sm:p-2.5">
+                    <div className="flex items-center gap-1.5">
+                        <Lock size={12} className="text-[#0D3B8E]" />
+                        <h3 className="text-[11px] sm:text-xs font-bold text-slate-800 tracking-tight leading-tight">
+                            Password Requirements
+                        </h3>
+                    </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                    <p className="mt-0.5 text-[10px] sm:text-[10.5px] text-slate-500 font-medium leading-tight">
+                        Your password must meet all of the following requirements.
+                    </p>
 
-                    <h3 className="mb-5 text-lg font-semibold text-slate-800">
-
-                        Password Requirements
-
-                    </h3>
-
-                    <div className="grid gap-3 sm:grid-cols-2">
-
-                        <RuleItem
+                    {/* Row 1: 3 requirements, Row 2: 2 requirements */}
+                    <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1 sm:gap-1.5">
+                        {/* Row 1 */}
+                        <RequirementItem
                             valid={rules.length}
                             text="Minimum 8 characters"
                         />
 
-                        <RuleItem
+                        <RequirementItem
                             valid={rules.upper}
                             text="One uppercase letter"
                         />
 
-                        <RuleItem
+                        <RequirementItem
                             valid={rules.lower}
                             text="One lowercase letter"
                         />
 
-                        <RuleItem
+                        {/* Row 2 */}
+                        <RequirementItem
                             valid={rules.number}
                             text="One number"
                         />
 
-                        <RuleItem
+                        <RequirementItem
                             valid={rules.special}
                             text="One special character"
                         />
-
                     </div>
-
                 </div>
 
+                {/* Submit Button */}
                 <button
-
                     type="submit"
-
                     disabled={loading}
-
                     className="
-                    flex
-                    h-14
-                    w-full
-                    items-center
-                    justify-center
-                    gap-3
-                    rounded-xl
-                    bg-[#0D3B8E]
-                    text-lg
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:bg-[#082F74]
-                    hover:shadow-lg
-                    disabled:cursor-not-allowed
-                    disabled:opacity-60
+                        flex
+                        h-9.5
+                        sm:h-10
+                        w-full
+                        items-center
+                        justify-center
+                        gap-2
+                        rounded-xl
+                        bg-[#0D3B8E]
+                        hover:bg-[#092B6B]
+                        text-xs
+                        sm:text-sm
+                        font-semibold
+                        text-white
+                        shadow-2xs
+                        transition-all
+                        duration-150
+                        disabled:cursor-not-allowed
+                        disabled:opacity-60
                     "
-
                 >
-
-                    {
-
-                        loading &&
-
+                    {loading && (
                         <Loader2
-
-                            size={20}
-
+                            size={15}
                             className="animate-spin"
-
                         />
+                    )}
 
+                    {loading
+                        ? "Changing Password..."
+                        : "Change Password"
                     }
-
-                    {
-
-                        loading
-
-                            ?
-
-                            "Changing Password..."
-
-                            :
-
-                            "Change Password"
-
-                    }
-
                 </button>
-
             </form>
-
-    </div>
-
-</>
-
-);
+        </div>
+    );
 }
+
 function PasswordInput({
-
     label,
-
     placeholder,
-
     register,
-
     error,
-
     show,
-
-    setShow
-
+    setShow,
 }) {
-
     return (
-
         <div>
-
-            <label className="mb-2 block text-sm font-semibold text-slate-700">
-
+            <label className="mb-0.5 block text-[11px] sm:text-xs font-semibold text-slate-700 leading-tight">
                 {label}
-
             </label>
 
             <div className="relative">
-
                 <Lock
-                    size={18}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={14}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
                 />
 
                 <input
-
                     {...register}
-
                     autoComplete={
                         label === "Current Password"
                             ? "current-password"
                             : "new-password"
                     }
-
                     type={show ? "text" : "password"}
-
                     placeholder={placeholder}
-
                     className={`
-                        h-12
+                        h-9.5
+                        sm:h-10
                         w-full
                         rounded-xl
                         border
                         bg-white
-                        pl-11
-                        pr-12
+                        pl-8.5
+                        pr-9
+                        text-xs
+                        sm:text-sm
+                        text-slate-800
+                        placeholder-slate-400
                         outline-none
                         transition-all
-                        duration-200
                         ${
                             error
-                                ? "border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-100"
-                                : "border-slate-300 focus:border-[#0D3B8E] focus:ring-4 focus:ring-[#0D3B8E]/10"
+                                ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                                : "border-slate-300 focus:border-[#0D3B8E] focus:ring-2 focus:ring-[#0D3B8E]/10"
                         }
                     `}
-
                 />
 
                 <button
-
                     type="button"
-
                     onClick={() => setShow(!show)}
-
                     className="
                         absolute
-                        right-4
+                        right-2.5
                         top-1/2
                         -translate-y-1/2
-                        text-slate-500
-                        transition
+                        text-slate-400
                         hover:text-[#0D3B8E]
+                        p-1
+                        transition-colors
                     "
-
                 >
-
-                    {
-
-                        show
-
-                            ?
-
-                            <EyeOff size={18} />
-
-                            :
-
-                            <Eye size={18} />
-
-                    }
-
+                    {show ? (
+                        <EyeOff size={14} />
+                    ) : (
+                        <Eye size={14} />
+                    )}
                 </button>
-
             </div>
 
-            {
-
-                error && (
-
-                    <p className="mt-2 text-sm text-red-500">
-
-                        {error}
-
-                    </p>
-
-                )
-
-            }
-
+            {error && (
+                <p className="mt-0.5 text-[10.5px] font-medium text-red-500 leading-tight">
+                    {error}
+                </p>
+            )}
         </div>
-
     );
-
 }
 
-function RuleItem({
-
-    valid,
-
-    text
-
-}) {
-
+function RequirementItem({ valid, text }) {
     return (
-
         <div
-
             className={`
                 flex
+                h-7.5
+                sm:h-8
                 items-center
-                gap-2
-                rounded-lg
+                gap-1.5
+                rounded-md
                 border
-                px-3
-                py-2
+                px-2
+                text-[10.5px]
+                sm:text-[11px]
+                font-medium
                 transition-all
+                duration-150
                 ${
                     valid
-                        ? "border-green-200 bg-green-50 text-green-700"
-                        : "border-slate-200 bg-white text-slate-500"
+                        ? "border-emerald-200 bg-emerald-50/80 text-emerald-800 shadow-2xs"
+                        : "border-slate-200/80 bg-white text-slate-500"
                 }
             `}
-
         >
+            <CheckCircle2
+                size={12}
+                className={`shrink-0 transition-colors ${
+                    valid ? "text-emerald-600" : "text-slate-300"
+                }`}
+            />
 
-            {
-
-                valid
-
-                    ?
-
-                    <CheckCircle2 size={18} />
-
-                    :
-
-                    <XCircle size={18} />
-
-            }
-
-            <span className="text-sm font-medium">
-
+            <span className="truncate">
                 {text}
-
             </span>
-
         </div>
-
     );
-
 }

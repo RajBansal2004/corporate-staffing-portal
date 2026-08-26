@@ -1,456 +1,1008 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+
 import PageBanner from "@/app/components/PageBanner";
-
-const galleryData = {
-  images: [
-    { id: 1, image: "/about-image.jpg", title: "Office Workspace" },
-    { id: 2, image: "/team.jpg", title: "Team Meeting" },
-    { id: 3, image: "/about-image.jpg", title: "Corporate Event" },
-    { id: 4, image: "/team.jpg", title: "Office Interior" },
-    { id: 5, image: "/about-image.jpg", title: "Conference Hall" },
-    { id: 6, image: "/team.jpg", title: "Business Meeting" },
-    { id: 7, image: "/about-image.jpg", title: "Staff Activity" },
-    { id: 8, image: "/team.jpg", title: "Training Session" },
-    { id: 9, image: "/about-image.jpg", title: "Reception Area" },
-    { id: 10, image: "/team.jpg", title: "Employee Discussion" },
-    { id: 11, image: "/about-image.jpg", title: "Client Visit" },
-    { id: 12, image: "/team.jpg", title: "Annual Function" },
-  ],
-
-  videos: [
-    {
-      id: 1,
-      thumbnail: "/about-image.jpg",
-      title: "Corporate Office Tour",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_1",
-    },
-    {
-      id: 2,
-      thumbnail: "/team.jpg",
-      title: "Recruitment Drive",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_2",
-    },
-    {
-      id: 3,
-      thumbnail: "/about-image.jpg",
-      title: "Training Program",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_3",
-    },
-    {
-      id: 4,
-      thumbnail: "/team.jpg",
-      title: "Client Meeting",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_4",
-    },
-    {
-      id: 5,
-      thumbnail: "/about-image.jpg",
-      title: "Company Event",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_5",
-    },
-    {
-      id: 6,
-      thumbnail: "/team.jpg",
-      title: "Annual Function",
-      url: "https://www.youtube.com/watch?v=VIDEO_ID_6",
-    },
-  ],
-
-  events: [
-    {
-      id: 1,
-      image: "/about-image.jpg",
-      title: "Corporate Annual Meeting",
-      date: "15 July 2026",
-    },
-    {
-      id: 2,
-      image: "/team.jpg",
-      title: "Recruitment Drive",
-      date: "20 July 2026",
-    },
-    {
-      id: 3,
-      image: "/about-image.jpg",
-      title: "Employee Training",
-      date: "28 July 2026",
-    },
-    {
-      id: 4,
-      image: "/team.jpg",
-      title: "Client Conference",
-      date: "04 August 2026",
-    },
-    {
-      id: 5,
-      image: "/about-image.jpg",
-      title: "CSR Activity",
-      date: "15 August 2026",
-    },
-    {
-      id: 6,
-      image: "/team.jpg",
-      title: "Team Building",
-      date: "28 August 2026",
-    },
-  ],
-};
+import { getGallery } from "@/app/services/gallery.service";
 
 export default function GalleryPage() {
-  const [activeTab, setActiveTab] = useState("images");
 
-  // Lightbox
-  const [selectedImage, setSelectedImage] = useState(null);
+    const [gallery, setGallery] = useState([]);
 
-  // Show only first 2 rows
-  const [visibleItems, setVisibleItems] = useState(6);
+    const [loading, setLoading] = useState(true);
 
-  const currentData = useMemo(() => {
-    return galleryData[activeTab];
-  }, [activeTab]);
+    const [activeTab, setActiveTab] = useState("images");
 
-  const handleTabChange = (tab) => {
-    setActiveTab(tab);
+    const [selectedImage, setSelectedImage] =
+        useState(null);
 
-    // Every tab starts with only 2 rows
-    setVisibleItems(6);
-  };
+    const [visibleItems, setVisibleItems] =
+        useState(6);
 
-  const handleLoadMore = () => {
-    setVisibleItems((prev) => prev + 6);
-  };
 
-  return (
-    <div className="min-h-screen bg-white">
+    // =====================================================
+    // FETCH REAL GALLERY DATA
+    // =====================================================
 
-      <PageBanner
-        title="Gallery"
-        image="/about-image.jpg"
-        description="Explore moments that reflect our commitment, workforce excellence, successful projects, client partnerships and professional service delivery across multiple industries."
-        breadcrumbs={[
-          {
-            label: "Home",
-            href: "/",
-          },
-          {
-            label: "Gallery",
-          },
-        ]}
-      />
+    useEffect(() => {
 
-      <div className="max-w-7xl mx-auto px-5 py-4">
-        <div className="mb-12 flex justify-center">
+        fetchGallery();
 
-          <div className="flex gap-3 rounded-2xl border border-[#E5EAF3] bg-white p-2 shadow-sm">
+    }, []);
 
-            {[
-              { key: "images", label: "Images" },
-              { key: "videos", label: "Videos" },
-              { key: "events", label: "Events" },
-            ].map((tab) => (
 
-              <button
-                key={tab.key}
-                onClick={() => handleTabChange(tab.key)}
-                className={`
-          min-w-[140px]
-          rounded-xl
-          px-8
-          py-3
-          text-base
-          font-semibold
-          transition-all
-          duration-300
+    const fetchGallery = async () => {
 
-          ${activeTab === tab.key
-                    ? "bg-[#0D3B8E] text-white shadow-lg"
-                    : "text-gray-600 hover:bg-[#EEF4FF]"
-                  }
-        `}
-              >
-                {tab.label}
-              </button>
+        try {
 
-            ))}
+            setLoading(true);
 
-          </div>
+            const response =
+                await getGallery();
 
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            const data =
+                Array.isArray(response?.data)
+                    ? response.data
+                    : [];
 
-          {currentData.slice(0, visibleItems).map((item) => {
 
-            if (activeTab === "images") {
+            // Public website par sirf Active items
+            const activeGallery =
+                data.filter(
+                    (item) =>
+                        item?.status === "Active"
+                );
 
-              return (
+
+            setGallery(activeGallery);
+
+        } catch (error) {
+
+            console.error(
+                "PUBLIC GALLERY ERROR:",
+                error
+            );
+
+            setGallery([]);
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    };
+
+
+    // =====================================================
+    // TAB DATA
+    // =====================================================
+
+    const currentData = useMemo(() => {
+
+        if (activeTab === "images") {
+
+            return gallery.filter(
+                (item) =>
+                    item?.mediaType === "Image"
+            );
+
+        }
+
+
+        if (activeTab === "videos") {
+
+            return gallery.filter(
+                (item) =>
+                    item?.mediaType === "Video"
+            );
+
+        }
+
+
+        // Events:
+        // Gallery me category/event based records
+        // ko event tab me show karenge.
+        if (activeTab === "events") {
+
+            return gallery.filter((item) => {
+
+                const category =
+                    String(
+                        item?.category || ""
+                    ).toLowerCase();
+
+
+                return (
+                    category.includes("event") ||
+                    category.includes("award") ||
+                    category.includes("training") ||
+                    category.includes("recruitment")
+                );
+
+            });
+
+        }
+
+
+        return [];
+
+    }, [
+        gallery,
+        activeTab,
+    ]);
+
+
+    // =====================================================
+    // TAB CHANGE
+    // =====================================================
+
+    const handleTabChange = (tab) => {
+
+        setActiveTab(tab);
+
+        setVisibleItems(6);
+
+        setSelectedImage(null);
+
+    };
+
+
+    // =====================================================
+    // LOAD MORE
+    // =====================================================
+
+    const handleLoadMore = () => {
+
+        setVisibleItems(
+            (prev) => prev + 6
+        );
+
+    };
+
+
+    // =====================================================
+    // IMAGE URL
+    // =====================================================
+
+    const getImageUrl = (item) => {
+
+        return (
+            item?.thumbnail ||
+            item?.mediaUrl ||
+            "/about-image.jpg"
+        );
+
+    };
+
+
+    // =====================================================
+    // DATE FORMAT
+    // =====================================================
+
+    const formatDate = (date) => {
+
+        if (!date) {
+            return "";
+        }
+
+
+        const parsedDate =
+            new Date(date);
+
+
+        if (Number.isNaN(
+            parsedDate.getTime()
+        )) {
+
+            return "";
+
+        }
+
+
+        return parsedDate.toLocaleDateString(
+            "en-IN",
+            {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+            }
+        );
+
+    };
+
+
+    // =====================================================
+    // LOADING
+    // =====================================================
+
+    if (loading) {
+
+        return (
+
+            <div className="min-h-screen bg-white">
+
+                <PageBanner
+                    title="Gallery"
+                    image="/about-image.jpg"
+                    description="Explore moments that reflect our commitment, workforce excellence, successful projects, client partnerships and professional service delivery across multiple industries."
+                    breadcrumbs={[
+                        {
+                            label: "Home",
+                            href: "/",
+                        },
+                        {
+                            label: "Gallery",
+                        },
+                    ]}
+                />
+
 
                 <div
-                  key={item.id}
-                  onClick={() => setSelectedImage(item.image)}
-                  className="
-                    group
-                    cursor-pointer
-                    overflow-hidden
-                    rounded-2xl
-                    border
-                    border-[#E5EAF3]
-                    bg-white
-                    shadow-sm
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:shadow-xl
-                  "
+                    className="
+                        mx-auto
+                        max-w-7xl
+                        px-5
+                        py-12
+                    "
                 >
 
-                  <div className="relative h-64 overflow-hidden">
-
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="
-                        object-cover
-                        transition-transform
-                        duration-500
-                        group-hover:scale-110
-                      "
-                    />
-
-                  </div>
-
-                  <div className="p-4">
-
-                    <h3 className="font-semibold text-[#0D3B8E]">
-                      {item.title}
-                    </h3>
-
-                  </div>
-
-                </div>
-
-              );
-
-            }
-
-            if (activeTab === "videos") {
-
-              return (
-
-                <a
-                  key={item.id}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    group
-                    overflow-hidden
-                    rounded-2xl
-                    border
-                    border-[#E5EAF3]
-                    bg-white
-                    shadow-sm
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:shadow-xl
-                  "
-                >
-
-                  <div className="relative h-64 overflow-hidden">
-
-                    <Image
-                      src={item.thumbnail}
-                      alt={item.title}
-                      fill
-                      className="
-                        object-cover
-                        transition-transform
-                        duration-500
-                        group-hover:scale-110
-                      "
-                    />
-
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-
-                      <div
+                    <div
                         className="
-                          flex
-                          h-16
-                          w-16
-                          items-center
-                          justify-center
-                          rounded-full
-                          bg-white
-                          text-2xl
-                          text-[#0D3B8E]
-                          shadow-lg
+                            grid
+                            grid-cols-1
+                            gap-6
+                            sm:grid-cols-2
+                            lg:grid-cols-3
                         "
-                      >
-                        ▶
-                      </div>
+                    >
+
+                        {Array.from({
+                            length: 6,
+                        }).map((_, index) => (
+
+                            <div
+                                key={index}
+                                className="
+                                    overflow-hidden
+                                    rounded-2xl
+                                    border
+                                    border-[#E5EAF3]
+                                    bg-white
+                                "
+                            >
+
+                                <div
+                                    className="
+                                        h-64
+                                        animate-pulse
+                                        bg-slate-200
+                                    "
+                                />
+
+                                <div className="p-4">
+
+                                    <div
+                                        className="
+                                            h-5
+                                            w-2/3
+                                            animate-pulse
+                                            rounded
+                                            bg-slate-200
+                                        "
+                                    />
+
+                                </div>
+
+                            </div>
+
+                        ))}
 
                     </div>
 
-                  </div>
-
-                  <div className="p-4">
-
-                    <h3 className="font-semibold text-[#0D3B8E]">
-                      {item.title}
-                    </h3>
-
-                  </div>
-
-                </a>
-
-              );
-
-            }
-
-
-            return (
-
-              <div
-                key={item.id}
-                className="
-                  group
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-[#E5EAF3]
-                  bg-white
-                  shadow-sm
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:shadow-xl
-                "
-              >
-
-                <div className="relative h-64 overflow-hidden">
-
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="
-                      object-cover
-                      transition-transform
-                      duration-500
-                      group-hover:scale-110
-                    "
-                  />
-
                 </div>
 
-                <div className="p-5">
+            </div>
 
-                  <h3 className="font-semibold text-[#0D3B8E]">
-                    {item.title}
-                  </h3>
+        );
 
-                  <p className="mt-2 text-sm text-gray-500">
-                    {item.date}
-                  </p>
+    }
 
-                </div>
 
-              </div>
+    return (
 
-            );
+        <div className="min-h-screen bg-white">
 
-          })}
+            {/* =================================================
+                PAGE BANNER
+            ================================================= */}
 
-        </div>
-
-        {currentData.length === 0 && (
-          <div className="py-16 text-center">
-
-            <h3 className="text-2xl font-bold text-gray-700">
-              No Gallery Found
-            </h3>
-
-            <p className="mt-3 text-gray-500">
-              There are no items available in this category.
-            </p>
-
-          </div>
-        )}
-
-        {visibleItems < currentData.length && (
-
-          <div className="mt-12 flex justify-center">
-
-            <button
-              onClick={handleLoadMore}
-              className="
-                rounded-xl
-                bg-[#0D3B8E]
-                px-8
-                py-3
-                font-semibold
-                text-white
-                transition-all
-                duration-300
-                hover:bg-[#0A2F75]
-                hover:-translate-y-1
-                hover:shadow-xl
-              "
-            >
-              Load More
-            </button>
-
-          </div>
-
-        )}
-
-      </div>
-
-      {selectedImage && (
-
-        <div
-          className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-5"
-          onClick={() => setSelectedImage(null)}
-        >
-
-          <button
-            className="
-              absolute
-              right-6
-              top-6
-              text-5xl
-              text-white
-              transition
-              hover:text-red-400
-            "
-          >
-            ×
-          </button>
-
-          <div
-            className="relative w-full max-w-5xl h-[80vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-
-            <Image
-              src={selectedImage}
-              alt="Gallery Image"
-              fill
-              className="object-contain"
-              priority
+            <PageBanner
+                title="Gallery"
+                image="/about-image.jpg"
+                description="Explore moments that reflect our commitment, workforce excellence, successful projects, client partnerships and professional service delivery across multiple industries."
+                breadcrumbs={[
+                    {
+                        label: "Home",
+                        href: "/",
+                    },
+                    {
+                        label: "Gallery",
+                    },
+                ]}
             />
 
-          </div>
+
+            {/* =================================================
+                CONTENT
+            ================================================= */}
+
+            <div
+                className="
+                    mx-auto
+                    max-w-7xl
+                    px-5
+                    py-4
+                "
+            >
+
+                {/* =================================================
+                    TABS
+                ================================================= */}
+
+                <div className="mb-12 flex justify-center">
+
+                    <div
+                        className="
+                            flex
+                            flex-wrap
+                            justify-center
+                            gap-2
+                            rounded-2xl
+                            border
+                            border-[#E5EAF3]
+                            bg-white
+                            p-2
+                            shadow-sm
+                        "
+                    >
+
+                        {[
+                            {
+                                key: "images",
+                                label: "Images",
+                            },
+                            {
+                                key: "videos",
+                                label: "Videos",
+                            },
+                            {
+                                key: "events",
+                                label: "Events",
+                            },
+                        ].map((tab) => (
+
+                            <button
+                                key={tab.key}
+                                type="button"
+                                onClick={() =>
+                                    handleTabChange(
+                                        tab.key
+                                    )
+                                }
+                                className={`
+                                    min-w-[140px]
+                                    rounded-xl
+                                    px-8
+                                    py-3
+                                    text-base
+                                    font-semibold
+                                    transition-all
+                                    duration-300
+
+                                    ${
+                                        activeTab ===
+                                        tab.key
+
+                                            ? "bg-[#0D3B8E] text-white shadow-lg"
+
+                                            : "text-gray-600 hover:bg-[#EEF4FF]"
+                                    }
+                                `}
+                            >
+
+                                {tab.label}
+
+                            </button>
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+
+                {/* =================================================
+                    GALLERY GRID
+                ================================================= */}
+
+                {currentData.length > 0 ? (
+
+                    <div
+                        className="
+                            grid
+                            grid-cols-1
+                            gap-6
+                            sm:grid-cols-2
+                            lg:grid-cols-3
+                        "
+                    >
+
+                        {currentData
+                            .slice(
+                                0,
+                                visibleItems
+                            )
+                            .map((item) => {
+
+
+                                // =================================================
+                                // IMAGE
+                                // =================================================
+
+                                if (
+                                    activeTab ===
+                                    "images"
+                                ) {
+
+                                    const imageUrl =
+                                        getImageUrl(
+                                            item
+                                        );
+
+
+                                    return (
+
+                                        <div
+                                            key={
+                                                item._id
+                                            }
+                                            onClick={() =>
+                                                setSelectedImage(
+                                                    imageUrl
+                                                )
+                                            }
+                                            className="
+                                                group
+                                                cursor-pointer
+                                                overflow-hidden
+                                                rounded-2xl
+                                                border
+                                                border-[#E5EAF3]
+                                                bg-white
+                                                shadow-sm
+                                                transition-all
+                                                duration-300
+                                                hover:-translate-y-1
+                                                hover:shadow-xl
+                                            "
+                                        >
+
+                                            <div
+                                                className="
+                                                    relative
+                                                    h-64
+                                                    overflow-hidden
+                                                "
+                                            >
+
+                                                <Image
+                                                    src={
+                                                        imageUrl
+                                                    }
+                                                    alt={
+                                                        item?.title ||
+                                                        "Gallery Image"
+                                                    }
+                                                    fill
+                                                    unoptimized
+                                                    className="
+                                                        object-cover
+                                                        transition-transform
+                                                        duration-500
+                                                        group-hover:scale-110
+                                                    "
+                                                />
+
+                                            </div>
+
+
+                                            <div className="p-4">
+
+                                                <h3
+                                                    className="
+                                                        font-semibold
+                                                        text-[#0D3B8E]
+                                                    "
+                                                >
+                                                    {item?.title ||
+                                                        "Gallery Image"}
+                                                </h3>
+
+
+                                                {item?.category && (
+
+                                                    <p
+                                                        className="
+                                                            mt-1
+                                                            text-xs
+                                                            text-gray-500
+                                                        "
+                                                    >
+                                                        {
+                                                            item.category
+                                                        }
+                                                    </p>
+
+                                                )}
+
+                                            </div>
+
+                                        </div>
+
+                                    );
+
+                                }
+
+
+                                // =================================================
+                                // VIDEO
+                                // =================================================
+
+                                if (
+                                    activeTab ===
+                                    "videos"
+                                ) {
+
+                                    const thumbnail =
+                                        getImageUrl(
+                                            item
+                                        );
+
+
+                                    return (
+
+                                        <a
+                                            key={
+                                                item._id
+                                            }
+                                            href={
+                                                item?.mediaUrl ||
+                                                "#"
+                                            }
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="
+                                                group
+                                                overflow-hidden
+                                                rounded-2xl
+                                                border
+                                                border-[#E5EAF3]
+                                                bg-white
+                                                shadow-sm
+                                                transition-all
+                                                duration-300
+                                                hover:-translate-y-1
+                                                hover:shadow-xl
+                                            "
+                                        >
+
+                                            <div
+                                                className="
+                                                    relative
+                                                    h-64
+                                                    overflow-hidden
+                                                    bg-black
+                                                "
+                                            >
+
+                                                <Image
+                                                    src={
+                                                        thumbnail
+                                                    }
+                                                    alt={
+                                                        item?.title ||
+                                                        "Gallery Video"
+                                                    }
+                                                    fill
+                                                    unoptimized
+                                                    className="
+                                                        object-cover
+                                                        transition-transform
+                                                        duration-500
+                                                        group-hover:scale-110
+                                                    "
+                                                />
+
+
+                                                <div
+                                                    className="
+                                                        absolute
+                                                        inset-0
+                                                        flex
+                                                        items-center
+                                                        justify-center
+                                                        bg-black/30
+                                                    "
+                                                >
+
+                                                    <div
+                                                        className="
+                                                            flex
+                                                            h-16
+                                                            w-16
+                                                            items-center
+                                                            justify-center
+                                                            rounded-full
+                                                            bg-white
+                                                            text-2xl
+                                                            text-[#0D3B8E]
+                                                            shadow-lg
+                                                            transition
+                                                            group-hover:scale-110
+                                                        "
+                                                    >
+                                                        ▶
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div className="p-4">
+
+                                                <h3
+                                                    className="
+                                                        font-semibold
+                                                        text-[#0D3B8E]
+                                                    "
+                                                >
+                                                    {item?.title ||
+                                                        "Gallery Video"}
+                                                </h3>
+
+
+                                                {item?.category && (
+
+                                                    <p
+                                                        className="
+                                                            mt-1
+                                                            text-xs
+                                                            text-gray-500
+                                                        "
+                                                    >
+                                                        {
+                                                            item.category
+                                                        }
+                                                    </p>
+
+                                                )}
+
+                                            </div>
+
+                                        </a>
+
+                                    );
+
+                                }
+
+
+                                // =================================================
+                                // EVENTS
+                                // =================================================
+
+                                return (
+
+                                    <div
+                                        key={
+                                            item._id
+                                        }
+                                        className="
+                                            group
+                                            overflow-hidden
+                                            rounded-2xl
+                                            border
+                                            border-[#E5EAF3]
+                                            bg-white
+                                            shadow-sm
+                                            transition-all
+                                            duration-300
+                                            hover:-translate-y-1
+                                            hover:shadow-xl
+                                        "
+                                    >
+
+                                        <div
+                                            className="
+                                                relative
+                                                h-64
+                                                overflow-hidden
+                                            "
+                                        >
+
+                                            <Image
+                                                src={
+                                                    getImageUrl(
+                                                        item
+                                                    )
+                                                }
+                                                alt={
+                                                    item?.title ||
+                                                    "Gallery Event"
+                                                }
+                                                fill
+                                                unoptimized
+                                                className="
+                                                    object-cover
+                                                    transition-transform
+                                                    duration-500
+                                                    group-hover:scale-110
+                                                "
+                                            />
+
+                                        </div>
+
+
+                                        <div className="p-5">
+
+                                            <h3
+                                                className="
+                                                    font-semibold
+                                                    text-[#0D3B8E]
+                                                "
+                                            >
+                                                {item?.title ||
+                                                    "Company Event"}
+                                            </h3>
+
+
+                                            {item?.category && (
+
+                                                <p
+                                                    className="
+                                                        mt-1
+                                                        text-xs
+                                                        font-medium
+                                                        text-[#2563EB]
+                                                    "
+                                                >
+                                                    {
+                                                        item.category
+                                                    }
+                                                </p>
+
+                                            )}
+
+
+                                            {item?.createdAt && (
+
+                                                <p
+                                                    className="
+                                                        mt-2
+                                                        text-sm
+                                                        text-gray-500
+                                                    "
+                                                >
+                                                    {formatDate(
+                                                        item.createdAt
+                                                    )}
+                                                </p>
+
+                                            )}
+
+
+                                            {item?.description && (
+
+                                                <p
+                                                    className="
+                                                        mt-3
+                                                        line-clamp-2
+                                                        text-sm
+                                                        leading-6
+                                                        text-gray-500
+                                                    "
+                                                >
+                                                    {
+                                                        item.description
+                                                    }
+                                                </p>
+
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+                                );
+
+                            })}
+
+                    </div>
+
+                ) : (
+
+                    /* =================================================
+                       EMPTY STATE
+                    ================================================= */
+
+                    <div className="py-16 text-center">
+
+                        <div
+                            className="
+                                mx-auto
+                                flex
+                                h-16
+                                w-16
+                                items-center
+                                justify-center
+                                rounded-2xl
+                                bg-[#EEF4FF]
+                                text-2xl
+                            "
+                        >
+                            📷
+                        </div>
+
+
+                        <h3
+                            className="
+                                mt-5
+                                text-2xl
+                                font-bold
+                                text-gray-700
+                            "
+                        >
+                            No Gallery Found
+                        </h3>
+
+
+                        <p
+                            className="
+                                mt-3
+                                text-gray-500
+                            "
+                        >
+                            There are no items available
+                            in this category.
+                        </p>
+
+                    </div>
+
+                )}
+
+
+                {/* =================================================
+                    LOAD MORE
+                ================================================= */}
+
+                {visibleItems <
+                    currentData.length && (
+
+                    <div
+                        className="
+                            mt-12
+                            flex
+                            justify-center
+                        "
+                    >
+
+                        <button
+                            type="button"
+                            onClick={
+                                handleLoadMore
+                            }
+                            className="
+                                rounded-xl
+                                bg-[#0D3B8E]
+                                px-8
+                                py-3
+                                font-semibold
+                                text-white
+                                transition-all
+                                duration-300
+                                hover:-translate-y-1
+                                hover:bg-[#0A2F75]
+                                hover:shadow-xl
+                            "
+                        >
+                            Load More
+                        </button>
+
+                    </div>
+
+                )}
+
+            </div>
+
+
+            {/* =================================================
+                IMAGE LIGHTBOX
+            ================================================= */}
+
+            {selectedImage && (
+
+                <div
+                    className="
+                        fixed
+                        inset-0
+                        z-[9999]
+                        flex
+                        items-center
+                        justify-center
+                        bg-black/90
+                        p-5
+                    "
+                    onClick={() =>
+                        setSelectedImage(null)
+                    }
+                >
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            setSelectedImage(null)
+                        }
+                        className="
+                            absolute
+                            right-6
+                            top-6
+                            text-5xl
+                            leading-none
+                            text-white
+                            transition
+                            hover:text-red-400
+                        "
+                    >
+                        ×
+                    </button>
+
+
+                    <div
+                        className="
+                            relative
+                            h-[80vh]
+                            w-full
+                            max-w-5xl
+                        "
+                        onClick={(e) =>
+                            e.stopPropagation()
+                        }
+                    >
+
+                        <Image
+                            src={
+                                selectedImage
+                            }
+                            alt="Gallery Image"
+                            fill
+                            unoptimized
+                            className="
+                                object-contain
+                            "
+                            priority
+                        />
+
+                    </div>
+
+                </div>
+
+            )}
 
         </div>
 
-      )}
+    );
 
-    </div>
-  );
 }

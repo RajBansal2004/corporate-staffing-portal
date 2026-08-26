@@ -67,9 +67,7 @@ export default function RequirementPage() {
             );
 
 
-            setRequirements(
-                res.data || []
-            );
+            setRequirements(res.data || []);
 
 
             setPagination({

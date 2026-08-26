@@ -52,176 +52,133 @@ export default function OfferCard({ offer }) {
                 group
                 relative
                 overflow-hidden
-                rounded-3xl
+                rounded-2xl
                 border
-                border-slate-200
+                border-slate-200/80
                 bg-white
+                shadow-xs
                 transition-all
-                duration-300
-                hover:-translate-y-1
-                hover:border-blue-300
-                hover:shadow-xl
+                duration-200
+                hover:border-[#0D3B8E]/30
+                hover:shadow-md
             "
         >
             {/* Top Accent */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#072352] via-[#0D3B8E] to-[#1651B5]" />
 
-            <div className="h-1 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500" />
-
-            <div className="p-6">
-
+            <div className="p-5 sm:p-6">
                 {/* Header */}
-
                 <div className="flex items-start justify-between gap-4">
-
                     <div className="flex-1 min-w-0">
-
-                        <div className="mb-3 flex items-center gap-2">
-
-                            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
-
+                        <div className="mb-2 flex items-center gap-3">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] border border-[#0D3B8E]/15 text-[#0D3B8E] shrink-0">
                                 <Building2 size={20} />
-
                             </div>
 
                             <div className="min-w-0">
-
-                                <h2 className="truncate text-lg font-bold text-slate-900">
+                                <h2 className="truncate text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0D3B8E] transition-colors">
                                     {designation}
                                 </h2>
 
-                                <p className="truncate text-sm text-slate-500">
+                                <p className="truncate text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
                                     {company}
                                 </p>
-
                             </div>
-
                         </div>
-
                     </div>
 
                     <OfferStatusBadge status={offer.status} />
-
                 </div>
 
                 {/* Salary */}
-
-                <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
-
-                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-
+                <div className="mt-5 rounded-xl border border-[#0D3B8E]/15 bg-[#EEF4FF]/70 p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0D3B8E]">
                         Offered CTC
-
                     </p>
 
-                    <div className="mt-3 flex items-end gap-2">
-
+                    <div className="mt-1.5 flex items-center gap-1.5">
                         <IndianRupee
-                            size={24}
-                            className="text-blue-600"
+                            size={20}
+                            className="text-[#0D3B8E]"
                         />
 
-                        <span className="text-3xl font-bold text-slate-900">
-
+                        <span className="text-2xl font-bold text-slate-900">
                             {salary.toLocaleString()}
-
                         </span>
-
                     </div>
-
                 </div>
 
                 {/* Info */}
-
-                <div className="mt-6 grid gap-3">
-
+                <div className="mt-5 grid gap-2.5">
                     <InfoRow
-                        icon={<CalendarDays size={17} />}
+                        icon={<CalendarDays size={15} />}
                         label="Joining"
                         value={joiningDate}
                     />
 
                     <InfoRow
-                        icon={<MapPin size={17} />}
+                        icon={<MapPin size={15} />}
                         label="Location"
                         value={offer.workLocation || "-"}
                     />
 
                     <InfoRow
-                        icon={<BriefcaseBusiness size={17} />}
+                        icon={<BriefcaseBusiness size={15} />}
                         label="Employment"
                         value={offer.employmentType || "-"}
                     />
 
                     <InfoRow
-                        icon={<BadgeCheck size={17} />}
+                        icon={<BadgeCheck size={15} />}
                         label="Status"
                         value={offer.status}
                     />
-
                 </div>
 
                 {/* Footer */}
-
-                <div className="mt-6 border-t border-slate-100 pt-5">
-
-                    <div className="flex items-center justify-between">
-
+                <div className="mt-5 border-t border-slate-100 pt-4">
+                    <div className="flex items-center justify-between text-xs">
                         <div>
-
-                            <p className="text-xs text-slate-400">
-                                Offer No.
-                            </p>
-
-                            <p className="mt-1 font-semibold text-slate-700">
-                                {offer.offerNo}
-                            </p>
-
+                            <span className="text-slate-400">Offer No. </span>
+                            <span className="font-semibold text-slate-700">{offer.offerNo}</span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-sm text-slate-500">
-
-                            <Clock3 size={15} />
-
-                            Updated Recently
-
+                        <div className="flex items-center gap-1.5 text-slate-400">
+                            <Clock3 size={13} />
+                            <span>Updated Recently</span>
                         </div>
-
                     </div>
 
                     <Link
                         href={`/candidate/offers/${offer._id}`}
                         className="
-                            mt-5
+                            mt-4
                             flex
                             items-center
                             justify-center
                             gap-2
-                            rounded-2xl
-                            border
-                            border-blue-200
-                            bg-blue-50
-                            px-5
-                            py-3
+                            rounded-xl
+                            bg-[#0D3B8E]
+                            hover:bg-[#092B6B]
+                            px-4.5
+                            py-2.5
+                            text-xs
+                            sm:text-sm
                             font-semibold
-                            text-blue-700
+                            text-white
+                            shadow-2xs
                             transition-all
-                            duration-300
-                            hover:bg-blue-600
-                            hover:text-white
+                            duration-150
                         "
                     >
                         View Offer
-
                         <ArrowRight
-                            size={18}
-                            className="transition-transform duration-300 group-hover:translate-x-1"
+                            size={16}
+                            className="transition-transform duration-200 group-hover:translate-x-0.5"
                         />
                     </Link>
-
                 </div>
-
             </div>
-
         </div>
     );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Toaster } from "sonner";
 import AuthGuard from "../components/AuthGuard";
@@ -11,7 +12,7 @@ import MobileSidebar from "../components/layout/MobileSidebar";
 export default function CandidateLayout({
     children,
 }) {
-
+    const [collapsed, setCollapsed] = useState(false);
     const pathname = usePathname();
 
     const authPages = [
@@ -25,7 +26,6 @@ export default function CandidateLayout({
 
     // Login/Register Pages
     if (isAuthPage) {
-
         return (
             <>
                 {children}
@@ -38,37 +38,38 @@ export default function CandidateLayout({
                 />
             </>
         );
-
     }
 
     // Dashboard Pages
     return (
-
         <AuthGuard>
-
             <RoleGuard role="candidate">
-
                 <div className="h-screen flex overflow-hidden bg-[#F5F7FB]">
-
                     {/* Desktop Sidebar */}
-                    <Sidebar/>
+                    <Sidebar
+                        collapsed={collapsed}
+                        onToggleCollapse={() => setCollapsed((v) => !v)}
+                    />
 
                     {/* Main Area */}
-                    <div className="flex-1 lg:ml-[230px] flex flex-col min-w-0">
-
+                    <div
+                        className={`flex-1 flex flex-col min-w-0 transition-[margin] duration-300 ${
+                            collapsed ? "lg:ml-[84px]" : "lg:ml-[230px]"
+                        }`}
+                    >
                         {/* Desktop Header */}
                         <div className="hidden lg:block">
-                            <DashboardHeader/>
+                            <DashboardHeader
+                                onToggleSidebar={() => setCollapsed((v) => !v)}
+                            />
                         </div>
 
                         {/* Mobile Header */}
-                        <MobileSidebar/>
+                        <MobileSidebar />
 
                         {/* Page Content */}
                         <main className="flex-1 overflow-y-auto p-5 pt-20 lg:pt-5">
-
                             {children}
-
                         </main>
 
                         <Toaster
@@ -77,15 +78,9 @@ export default function CandidateLayout({
                             duration={3000}
                             closeButton
                         />
-
                     </div>
-
                 </div>
-
             </RoleGuard>
-
         </AuthGuard>
-
     );
-
 }

@@ -152,3 +152,646 @@ select::-ms-expand {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* =====================================================
+   SV INFRATECH PREMIUM LOADER
+===================================================== */
+
+.sv-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  color: #092f66;
+}
+
+
+/* =====================================================
+   BACKGROUND GRID
+===================================================== */
+
+.sv-grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.45;
+
+  background-image:
+    linear-gradient(
+      rgba(9, 47, 102, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 47, 102, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 0%,
+    transparent 70%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 0%,
+    transparent 70%
+  );
+}
+
+
+/* =====================================================
+   BACKGROUND SHAPES
+===================================================== */
+
+.sv-background-shape {
+  position: absolute;
+
+  pointer-events: none;
+
+  border-radius: 50%;
+
+  filter: blur(70px);
+
+  opacity: 0.13;
+}
+
+.sv-shape-one {
+  width: 320px;
+  height: 320px;
+
+  top: -170px;
+  left: -120px;
+
+  background: #0b3d78;
+
+  animation: svShapeOne 7s ease-in-out infinite;
+}
+
+.sv-shape-two {
+  width: 300px;
+  height: 300px;
+
+  right: -150px;
+  bottom: -150px;
+
+  background: #f58220;
+
+  animation: svShapeTwo 8s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.sv-loader-main {
+  position: relative;
+  z-index: 5;
+
+  width: 420px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  animation: svMainEnter 0.9s cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.sv-logo-container {
+  position: relative;
+
+  width: 185px;
+  height: 185px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: #fff;
+}
+
+.sv-loader-logo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  display: block;
+}
+
+
+/* Soft glow behind logo */
+
+.sv-logo-glow {
+  position: absolute;
+
+  width: 145px;
+  height: 145px;
+
+  border-radius: 50%;
+
+  background: rgba(9, 47, 102, 0.08);
+
+  filter: blur(25px);
+
+  animation: svLogoGlow 2.8s ease-in-out infinite;
+}
+
+
+/* Actual logo */
+
+.sv-loader-logo {
+  position: relative;
+  z-index: 2;
+
+  width: 170px;
+  height: 170px;
+
+  object-fit: contain;
+
+  display: block;
+
+ 
+
+  animation: svLogoFloat 3.5s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.sv-brand {
+  animation: svBrandEnter 0.9s ease 0.15s both;
+}
+
+.sv-brand h1 {
+  margin: 0;
+
+  display: flex;
+  align-items: baseline;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 28px;
+
+  line-height: 1;
+
+  font-weight: 800;
+
+  letter-spacing: 5px;
+}
+
+
+/* SV */
+
+.sv-brand-sv {
+  color: #092f66;
+
+  font-weight: 900;
+}
+
+
+/* INFRATECH */
+
+.sv-brand-infra {
+  color: #f58220;
+
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   BRAND DIVIDER
+===================================================== */
+
+.sv-brand-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 13px;
+}
+
+.sv-brand-divider span {
+  display: block;
+
+  height: 2px;
+
+  border-radius: 20px;
+
+  background: #092f66;
+
+  animation: svDivider 2s ease-in-out infinite;
+}
+
+.sv-brand-divider span:nth-child(1) {
+  width: 18px;
+}
+
+.sv-brand-divider span:nth-child(2) {
+  width: 42px;
+
+  background: #f58220;
+
+  animation-delay: 0.15s;
+}
+
+.sv-brand-divider span:nth-child(3) {
+  width: 18px;
+
+  animation-delay: 0.3s;
+}
+
+
+/* =====================================================
+   LOADING AREA
+===================================================== */
+
+.sv-loading-area {
+  width: 270px;
+
+  margin-top: 38px;
+
+  animation: svLoadingEnter 1s ease 0.35s both;
+}
+
+
+/* Loading header */
+
+.sv-loading-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 11px;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  color: #8a96a8;
+}
+
+
+/* Dots */
+
+.sv-loading-dots {
+  display: flex;
+
+  gap: 4px;
+
+  margin-left: 7px;
+}
+
+.sv-loading-dots i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #f58220;
+
+  animation: svDot 1.4s ease-in-out infinite;
+}
+
+.sv-loading-dots i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.sv-loading-dots i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.sv-progress {
+  position: relative;
+
+  width: 100%;
+  height: 3px;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+}
+
+
+/* Background */
+
+.sv-progress-background {
+  position: absolute;
+  inset: 0;
+
+  background: #e8edf3;
+}
+
+
+/* Active */
+
+.sv-progress-active {
+  position: absolute;
+
+  top: 0;
+  left: -40%;
+
+  width: 40%;
+  height: 100%;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    90deg,
+    #092f66,
+    #175c9f,
+    #f58220
+  );
+
+  animation: svProgress 1.8s
+    cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+}
+
+
+/* Moving shine */
+
+.sv-progress-active span {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 30px;
+  height: 100%;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  filter: blur(5px);
+}
+
+
+/* =====================================================
+   CAPTION
+===================================================== */
+
+.sv-loader-caption {
+  margin: 25px 0 0;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  color: #a5afbd;
+
+  animation: svCaption 1s ease 0.5s both;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes svMainEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes svBrandEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes svLoadingEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes svCaption {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes svLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+
+@keyframes svLogoGlow {
+  0%,
+  100% {
+    transform: scale(0.9);
+
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.12);
+
+    opacity: 0.8;
+  }
+}
+
+
+@keyframes svProgress {
+  0% {
+    left: -40%;
+  }
+
+  100% {
+    left: 110%;
+  }
+}
+
+
+@keyframes svDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+
+    transform: translateY(-3px);
+  }
+}
+
+
+@keyframes svDivider {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(1.25);
+  }
+}
+
+
+@keyframes svShapeOne {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(40px, 30px);
+  }
+}
+
+
+@keyframes svShapeTwo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-35px, -25px);
+  }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .sv-loader-main {
+    width: 100%;
+
+    padding: 0 25px;
+  }
+
+  .sv-logo-container {
+    width: 155px;
+    height: 155px;
+
+    margin-bottom: 18px;
+  }
+
+  .sv-loader-logo {
+    width: 145px;
+    height: 145px;
+  }
+
+  .sv-logo-glow {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sv-brand h1 {
+    font-size: 22px;
+
+    letter-spacing: 3px;
+  }
+
+  .sv-brand-infra {
+    letter-spacing: 2px;
+  }
+
+  .sv-loading-area {
+    width: min(270px, 80vw);
+
+    margin-top: 32px;
+  }
+
+  .sv-loader-caption {
+    font-size: 7px;
+
+    letter-spacing: 2px;
+  }
+}

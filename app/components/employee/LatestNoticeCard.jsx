@@ -1,52 +1,99 @@
 "use client";
 
 import {
+    Megaphone,
     Calendar,
-    ShieldAlert,
-    HeartPulse,
-    Briefcase,
+    FileText,
     ChevronRight,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
-const icons = [
-    Calendar,
-    ShieldAlert,
-    HeartPulse,
-    Briefcase,
+const noticeColors = [
+    {
+        icon: Megaphone,
+        bg: "bg-purple-50",
+        border: "border-purple-100",
+        color: "text-purple-600",
+    },
+    {
+        icon: Calendar,
+        bg: "bg-emerald-50",
+        border: "border-emerald-100",
+        color: "text-emerald-600",
+    },
+    {
+        icon: FileText,
+        bg: "bg-orange-50",
+        border: "border-orange-100",
+        color: "text-orange-500",
+    },
 ];
 
 export default function LatestNoticeCard({
-
     notices = [],
-
-    loading
-
+    loading,
 }) {
+    const router = useRouter();
+    // =====================================================
+    // Support New Dashboard Structure
+    // =====================================================
+
+    const noticeList = Array.isArray(notices)
+        ? notices
+        : Array.isArray(notices?.latest)
+            ? notices.latest
+            : [];
+
+
+    // =====================================================
+    // Loading
+    // =====================================================
 
     if (loading) {
 
         return (
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs animate-pulse h-full">
 
-            <div className="bg-white border border-[#E6EBF5] rounded-2xl p-5 animate-pulse">
+                <div className="flex items-center justify-between mb-5">
 
-                <div className="h-6 w-52 bg-gray-200 rounded"></div>
+                    <div>
 
-                <div className="space-y-4 mt-6">
+                        <div className="h-5 w-44 bg-slate-200 rounded" />
 
-                    {[1, 2, 3, 4].map((item) => (
+                        <div className="h-3 w-56 bg-slate-100 rounded mt-2" />
+
+                    </div>
+
+                    <div className="h-4 w-16 bg-slate-200 rounded" />
+
+                </div>
+
+
+                <div className="space-y-3 mt-4">
+
+                    {[1, 2, 3].map((item) => (
 
                         <div
                             key={item}
-                            className="flex items-center gap-3"
+                            className="
+                                flex
+                                items-center
+                                gap-3.5
+                                p-3
+                                rounded-xl
+                                border
+                                border-slate-100
+                                bg-slate-50/50
+                            "
                         >
 
-                            <div className="h-11 w-11 rounded-xl bg-gray-200"></div>
+                            <div className="h-10 w-10 rounded-xl bg-slate-200 shrink-0" />
 
-                            <div className="flex-1">
+                            <div className="flex-1 min-w-0">
 
-                                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                                <div className="h-4 bg-slate-200 rounded w-2/3" />
 
-                                <div className="h-3 bg-gray-100 rounded w-1/3 mt-2"></div>
+                                <div className="h-3 bg-slate-100 rounded w-1/3 mt-2" />
 
                             </div>
 
@@ -57,181 +104,314 @@ export default function LatestNoticeCard({
                 </div>
 
             </div>
-
         );
 
     }
+
+
+    // =====================================================
+    // Render
+    // =====================================================
 
     return (
 
         <div
             className="
-            bg-white
-            border
-            border-[#E6EBF5]
-            rounded-2xl
-            p-5
-            shadow-[0_8px_30px_rgb(0,0,0,0.04)]
-            h-full
+                rounded-2xl
+                border
+                border-slate-200/80
+                bg-white
+                p-5
+                sm:p-6
+                shadow-xs
+                h-full
+                flex
+                flex-col
+                justify-between
             "
         >
 
-            <div className="flex items-center justify-between mb-5">
+            <div>
 
-                <div>
+                {/* =================================================
+                    Header
+                ================================================= */}
 
-                    <h3 className="text-[18px] font-bold text-[#0B2A66]">
+                <div className="flex items-center justify-between mb-5">
 
-                        Latest HR Notices
+                    <div className="flex items-center gap-3">
 
-                    </h3>
+                        <div
+                            className="
+                                flex
+                                h-10
+                                w-10
+                                items-center
+                                justify-center
+                                rounded-xl
+                                bg-[#EEF4FF]
+                                border
+                                border-[#0D3B8E]/15
+                                text-[#0D3B8E]
+                                shrink-0
+                                shadow-2xs
+                            "
+                        >
 
-                    <p className="text-xs text-gray-500 mt-1">
-
-                        Recent company announcements
-
-                    </p>
-
-                </div>
-
-                <button
-                    className="
-                    text-[#0A4BAF]
-                    text-sm
-                    font-semibold
-                    hover:text-[#083B89]
-                    transition
-                    "
-                >
-
-                    View All
-
-                </button>
-
-            </div>
-
-            <div className="space-y-3">
-
-                {
-
-                    notices.length === 0 ? (
-
-                        <div className="text-center py-10 text-gray-500">
-
-                            No notices available.
+                            <Megaphone
+                                size={20}
+                                className="text-[#0D3B8E]"
+                            />
 
                         </div>
 
-                    ) :
 
-                        notices.map((notice, index) => {
+                        <div>
 
-                            const Icon = icons[index % icons.length];
+                            <h2
+                                className="
+                                    text-lg
+                                    font-bold
+                                    text-slate-900
+                                    tracking-tight
+                                    leading-tight
+                                "
+                            >
+                                Latest HR Notices
+                            </h2>
 
-                            return (
+                            <p
+                                className="
+                                    text-xs
+                                    text-slate-500
+                                    font-medium
+                                    mt-0.5
+                                "
+                            >
+                                Recent company announcements
+                            </p>
 
-                                <div
+                        </div>
 
-                                    key={notice._id || index}
+                    </div>
 
-                                    className="
-                                    group
-                                    flex
-                                    items-center
-                                    justify-between
-                                    p-3
-                                    rounded-xl
-                                    border
-                                    border-transparent
-                                    hover:border-[#DCE5F5]
-                                    hover:bg-[#F8FAFF]
-                                    transition-all
-                                    duration-300
-                                    cursor-pointer
-                                    "
 
-                                >
+                    <button
+                        type="button"
+                        onClick={() => router.push("/employee/notifications")}
+                        className="
+        text-xs
+        sm:text-sm
+        font-semibold
+        text-[#0D3B8E]
+        hover:text-[#092B6B]
+        hover:underline
+        transition-colors
+    "
+                    >
+                        View All
+                    </button>
 
-                                    <div className="flex items-center gap-3">
+                </div>
+
+
+                {/* =================================================
+                    Notices
+                ================================================= */}
+
+                <div className="space-y-3">
+
+                    {noticeList.length === 0 ? (
+
+                        <div
+                            className="
+                                text-center
+                                py-10
+                                text-slate-500
+                                text-sm
+                                font-medium
+                            "
+                        >
+                            No notices available.
+                        </div>
+
+                    ) : (
+
+                        noticeList.map(
+                            (notice, index) => {
+
+                                const style =
+                                    noticeColors[
+                                    index %
+                                    noticeColors.length
+                                    ];
+
+                                const Icon =
+                                    style.icon;
+
+
+                                const subtitle =
+                                    notice.publishDate
+
+                                        ? `HR Department • ${new Date(
+                                            notice.publishDate
+                                        ).toLocaleDateString(
+                                            "en-IN",
+                                            {
+                                                day: "2-digit",
+                                                month: "short",
+                                                year: "numeric",
+                                            }
+                                        )}`
+
+                                        : "HR Department";
+
+
+                                return (
+
+                                    <div
+                                        key={notice._id || index}
+                                        onClick={() => {
+                                            if (!notice._id) return;
+
+                                            router.push(
+                                                `/employee/notifications?noticeId=${notice._id}`
+                                            );
+                                        }}
+                                        role="button"
+                                        tabIndex={0}
+                                        onKeyDown={(e) => {
+                                            if (
+                                                e.key === "Enter" ||
+                                                e.key === " "
+                                            ) {
+                                                e.preventDefault();
+
+                                                if (!notice._id) return;
+
+                                                router.push(
+                                                    `/employee/notifications?noticeId=${notice._id}`
+                                                );
+                                            }
+                                        }}
+                                        className="
+        group
+        flex
+        items-center
+        justify-between
+        p-3.5
+        rounded-xl
+        border
+        border-slate-100
+        bg-slate-50/40
+        hover:bg-[#EEF4FF]/50
+        hover:border-blue-200
+        transition-all
+        duration-200
+        cursor-pointer
+    "
+                                    >
 
                                         <div
                                             className="
-                                            h-11
-                                            w-11
-                                            rounded-xl
-                                            bg-[#EEF4FF]
-                                            flex
-                                            items-center
-                                            justify-center
-                                            shadow-sm
+                                                flex
+                                                items-center
+                                                gap-3.5
+                                                min-w-0
                                             "
                                         >
 
-                                            <Icon
-                                                size={18}
-                                                className="text-[#0A4BAF]"
-                                            />
+                                            <div
+                                                className={`
+                                                    flex
+                                                    h-10
+                                                    w-10
+                                                    items-center
+                                                    justify-center
+                                                    rounded-xl
+                                                    border
+                                                    ${style.bg}
+                                                    ${style.border}
+                                                    ${style.color}
+                                                    shrink-0
+                                                    shadow-2xs
+                                                    group-hover:scale-105
+                                                    transition-transform
+                                                    duration-200
+                                                `}
+                                            >
+
+                                                <Icon
+                                                    size={19}
+                                                />
+
+                                            </div>
+
+
+                                            <div
+                                                className="
+                                                    min-w-0
+                                                    flex-1
+                                                "
+                                            >
+
+                                                <h3
+                                                    className="
+                                                        text-sm
+                                                        font-bold
+                                                        text-slate-800
+                                                        group-hover:text-[#0D3B8E]
+                                                        transition-colors
+                                                        truncate
+                                                    "
+                                                >
+                                                    {
+                                                        notice.title
+                                                    }
+                                                </h3>
+
+
+                                                <p
+                                                    className="
+                                                        text-xs
+                                                        text-slate-500
+                                                        font-medium
+                                                        mt-0.5
+                                                        truncate
+                                                    "
+                                                >
+                                                    {
+                                                        subtitle
+                                                    }
+                                                </p>
+
+                                            </div>
 
                                         </div>
 
-                                        <div>
 
-                                            <h4 className="text-sm font-semibold text-[#111827]">
-
-                                                {notice.title}
-
-                                            </h4>
-
-                                            <p className="text-xs text-gray-500 mt-1">
-
-                                                {
-
-                                                    new Date(
-
-                                                        notice.publishDate
-
-                                                    ).toLocaleDateString(
-
-                                                        "en-IN",
-
-                                                        {
-
-                                                            day: "2-digit",
-
-                                                            month: "short",
-
-                                                            year: "numeric"
-
-                                                        }
-
-                                                    )
-
-                                                }
-
-                                            </p>
-
-                                        </div>
+                                        <ChevronRight
+                                            size={18}
+                                            className="
+                                                text-slate-400
+                                                group-hover:text-[#0D3B8E]
+                                                group-hover:translate-x-1
+                                                transition-all
+                                                shrink-0
+                                                ml-2
+                                            "
+                                        />
 
                                     </div>
 
-                                    <ChevronRight
-                                        size={18}
-                                        className="
-                                        text-gray-400
-                                        opacity-0
-                                        group-hover:opacity-100
-                                        group-hover:translate-x-1
-                                        transition-all
-                                        "
-                                    />
+                                );
 
-                                </div>
+                            }
+                        )
 
-                            );
+                    )}
 
-                        })
-
-                }
+                </div>
 
             </div>
 

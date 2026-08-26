@@ -13,147 +13,95 @@ const statsConfig = [
         key: "pending",
         title: "Pending",
         icon: Clock3,
-        iconBg: "bg-amber-100",
-        iconColor: "text-amber-600",
-        valueColor: "text-amber-700",
-        border: "border-amber-200",
-        gradient: "from-amber-500 to-orange-500",
+        iconBg: "bg-amber-50 text-amber-600 border border-amber-100",
+        valueColor: "text-[#0B2A66]",
+        accentColor: "from-amber-500 to-amber-600",
         description: "Waiting for approval",
     },
     {
         key: "approved",
         title: "Approved",
         icon: CheckCircle2,
-        iconBg: "bg-emerald-100",
-        iconColor: "text-emerald-600",
-        valueColor: "text-emerald-700",
-        border: "border-emerald-200",
-        gradient: "from-emerald-500 to-green-500",
+        iconBg: "bg-emerald-50 text-emerald-600 border border-emerald-100",
+        valueColor: "text-[#0B2A66]",
+        accentColor: "from-emerald-500 to-emerald-600",
         description: "Successfully approved",
     },
     {
         key: "rejected",
         title: "Rejected",
         icon: XCircle,
-        iconBg: "bg-rose-100",
-        iconColor: "text-rose-600",
-        valueColor: "text-rose-700",
-        border: "border-rose-200",
-        gradient: "from-rose-500 to-red-500",
+        iconBg: "bg-rose-50 text-rose-600 border border-rose-100",
+        valueColor: "text-[#0B2A66]",
+        accentColor: "from-rose-500 to-rose-600",
         description: "Rejected requests",
     },
     {
         key: "cancelled",
         title: "Cancelled",
         icon: Ban,
-        iconBg: "bg-slate-100",
-        iconColor: "text-slate-600",
-        valueColor: "text-slate-700",
-        border: "border-slate-200",
-        gradient: "from-slate-500 to-slate-700",
+        iconBg: "bg-slate-100 text-slate-600 border border-slate-200",
+        valueColor: "text-[#0B2A66]",
+        accentColor: "from-slate-400 to-slate-600",
         description: "Cancelled leaves",
     },
 ];
 
 export default function LeaveStats({ stats }) {
-
     return (
-
-        <section>
-
-            <div className="mb-6 flex items-center justify-between">
-
-                <div>
-
-                    <h2 className="text-2xl font-bold text-slate-900">
-
-                        Leave Overview
-
-                    </h2>
-
-                    <p className="mt-1 text-slate-500">
-
-                        Quick summary of your leave requests.
-
-                    </p>
-
-                </div>
-
+        <section className="space-y-4">
+            <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#072352] tracking-tight">
+                    Leave Overview
+                </h2>
+                <p className="mt-0.5 text-xs sm:text-sm text-slate-500 font-medium">
+                    Quick summary of your leave requests.
+                </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-
+            <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {statsConfig.map((item) => {
-
                     const Icon = item.icon;
 
                     return (
-
                         <div
                             key={item.key}
-                            className={`group relative overflow-hidden rounded-3xl border ${item.border} bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
+                            className="relative overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                         >
-
-                            {/* Gradient Top Border */}
-
+                            {/* Subtle Colored Top Accent Line */}
                             <div
-                                className={`absolute left-0 top-0 h-1 w-full bg-gradient-to-r ${item.gradient}`}
+                                className={`absolute left-0 top-0 h-[3px] w-full bg-gradient-to-r ${item.accentColor}`}
                             />
 
-                            {/* Decorative Circle */}
-
-                            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-slate-100/50 transition-all duration-500 group-hover:scale-150" />
-
-                            <div className="relative flex items-start justify-between">
-
+                            <div className="flex items-start justify-between">
                                 <div>
-
-                                    <p className="text-sm font-medium text-slate-500">
-
+                                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                                         {item.title}
-
                                     </p>
 
                                     <h3
-                                        className={`mt-3 text-4xl font-bold ${item.valueColor}`}
+                                        className={`mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight ${item.valueColor}`}
                                     >
                                         {stats?.[item.key] ?? 0}
                                     </h3>
-
                                 </div>
 
-                                <div
-                                    className={`rounded-2xl p-4 ${item.iconBg}`}
-                                >
-                                    <Icon
-                                        className={item.iconColor}
-                                        size={24}
-                                    />
+                                <div className={`flex h-11 w-11 items-center justify-center rounded-xl shrink-0 ${item.iconBg} shadow-2xs`}>
+                                    <Icon size={20} />
                                 </div>
-
                             </div>
 
-                            <div className="mt-8 flex items-center gap-2 text-sm text-slate-500">
-
+                            <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-slate-500 border-t border-slate-100 pt-3">
                                 <TrendingUp
-                                    size={16}
-                                    className="text-emerald-500"
+                                    size={14}
+                                    className="text-emerald-500 shrink-0"
                                 />
-
-                                {item.description}
-
+                                <span className="truncate">{item.description}</span>
                             </div>
-
                         </div>
-
                     );
-
                 })}
-
             </div>
-
         </section>
-
     );
-
 }

@@ -65,7 +65,7 @@ export default function TestimonialPage() {
             const res = await getTestimonials(filters);
 
             if (res.success) {
-                setTestimonials(res.data);
+                setTestimonials(res.data || []);
                 setPagination(res.pagination);
             }
 

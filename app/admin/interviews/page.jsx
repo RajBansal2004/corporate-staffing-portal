@@ -86,9 +86,7 @@ export default function InterviewPage() {
             );
 
 
-            setInterviews(
-                res.data || []
-            );
+            setInterviews(res.data || []);
 
 
             setPagination({

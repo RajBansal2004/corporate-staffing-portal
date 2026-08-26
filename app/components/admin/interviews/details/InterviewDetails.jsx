@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import CandidateCard from "./CandidateCard";
@@ -25,14 +25,14 @@ import {
 } from "../../../../services/interview.service";
 
 export default function InterviewDetails({
-
     interview,
     refresh,
-
 }) {
 
     const [selected, setSelected] = useState(interview);
+
     const [selectOpen, setSelectOpen] = useState(false);
+
     const [loading, setLoading] = useState(false);
 
     const [rescheduleOpen, setRescheduleOpen] = useState(false);
@@ -43,34 +43,87 @@ export default function InterviewDetails({
 
     const [rejectOpen, setRejectOpen] = useState(false);
 
+
+    // =====================================================
+    // KEEP LOCAL STATE IN SYNC WITH API DATA
+    // =====================================================
+
+    useEffect(() => {
+
+        setSelected(interview);
+
+    }, [interview]);
+
+
+    // =====================================================
+    // REFRESH HELPER
+    // =====================================================
+
+    async function refreshInterview() {
+
+        try {
+
+            const updated = await refresh();
+
+            /*
+             * If parent returns latest interview,
+             * update local selected state as well.
+             */
+
+            if (updated) {
+
+                setSelected(updated);
+
+            }
+
+        }
+        catch (err) {
+
+            console.error(
+                "Interview refresh error:",
+                err
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // RESCHEDULE
+    // =====================================================
+
     async function handleReschedule(data) {
 
         try {
 
             setLoading(true);
 
-            await rescheduleInterview(selected._id, data);
+            await rescheduleInterview(
+                selected._id,
+                data
+            );
 
-            toast.success("Interview Rescheduled");
+            toast.success(
+                "Interview Rescheduled"
+            );
 
             setRescheduleOpen(false);
 
-            refresh();
+            await refreshInterview();
 
         }
-
         catch (err) {
 
             toast.error(
 
-                err.response?.data?.message ||
+                err?.response?.data?.message ||
 
                 "Unable to reschedule interview"
 
             );
 
         }
-
         finally {
 
             setLoading(false);
@@ -78,6 +131,11 @@ export default function InterviewDetails({
         }
 
     }
+
+
+    // =====================================================
+    // COMPLETE
+    // =====================================================
 
     async function handleComplete(data) {
 
@@ -85,28 +143,31 @@ export default function InterviewDetails({
 
             setLoading(true);
 
-            await completeInterview(selected._id, data);
+            await completeInterview(
+                selected._id,
+                data
+            );
 
-            toast.success("Interview Completed");
+            toast.success(
+                "Interview Completed"
+            );
 
             setCompleteOpen(false);
 
-            refresh();
+            await refreshInterview();
 
         }
-
         catch (err) {
 
             toast.error(
 
-                err.response?.data?.message ||
+                err?.response?.data?.message ||
 
                 "Unable to complete interview"
 
             );
 
         }
-
         finally {
 
             setLoading(false);
@@ -114,6 +175,11 @@ export default function InterviewDetails({
         }
 
     }
+
+
+    // =====================================================
+    // NEXT ROUND
+    // =====================================================
 
     async function handleNextRound(data) {
 
@@ -121,28 +187,31 @@ export default function InterviewDetails({
 
             setLoading(true);
 
-            await scheduleNextRound(selected._id, data);
+            await scheduleNextRound(
+                selected._id,
+                data
+            );
 
-            toast.success("Next Round Scheduled");
+            toast.success(
+                "Next Round Scheduled"
+            );
 
             setNextRoundOpen(false);
 
-            refresh();
+            await refreshInterview();
 
         }
-
         catch (err) {
 
             toast.error(
 
-                err.response?.data?.message ||
+                err?.response?.data?.message ||
 
                 "Unable to schedule next round"
 
             );
 
         }
-
         finally {
 
             setLoading(false);
@@ -150,6 +219,11 @@ export default function InterviewDetails({
         }
 
     }
+
+
+    // =====================================================
+    // SELECT
+    // =====================================================
 
     async function handleSelect(data) {
 
@@ -158,33 +232,30 @@ export default function InterviewDetails({
             setLoading(true);
 
             await selectCandidate(
-
                 selected._id,
-
                 data
-
             );
 
-            toast.success("Candidate Selected");
+            toast.success(
+                "Candidate Selected"
+            );
 
             setSelectOpen(false);
 
-            refresh();
+            await refreshInterview();
 
         }
-
         catch (err) {
 
             toast.error(
 
-                err.response?.data?.message ||
+                err?.response?.data?.message ||
 
                 "Unable to select candidate"
 
             );
 
         }
-
         finally {
 
             setLoading(false);
@@ -192,6 +263,11 @@ export default function InterviewDetails({
         }
 
     }
+
+
+    // =====================================================
+    // REJECT
+    // =====================================================
 
     async function handleReject(data) {
 
@@ -199,28 +275,31 @@ export default function InterviewDetails({
 
             setLoading(true);
 
-            await rejectCandidate(selected._id, data);
+            await rejectCandidate(
+                selected._id,
+                data
+            );
 
-            toast.success("Candidate Rejected");
+            toast.success(
+                "Candidate Rejected"
+            );
 
             setRejectOpen(false);
 
-            refresh();
+            await refreshInterview();
 
         }
-
         catch (err) {
 
             toast.error(
 
-                err.response?.data?.message ||
+                err?.response?.data?.message ||
 
                 "Unable to reject candidate"
 
             );
 
         }
-
         finally {
 
             setLoading(false);
@@ -229,29 +308,66 @@ export default function InterviewDetails({
 
     }
 
+
+    // =====================================================
+    // SAFETY
+    // =====================================================
+
+    if (!selected) {
+
+        return null;
+
+    }
+
+
     return (
 
         <>
 
+            {/* =====================================================
+                MAIN CONTENT
+            ===================================================== */}
+
             <div className="grid gap-6 xl:grid-cols-12">
+
+
+                {/* =================================================
+                    LEFT
+                ================================================= */}
 
                 <div className="space-y-6 xl:col-span-8">
 
-                    <CandidateCard interview={interview} />
+                    <CandidateCard
+                        interview={selected}
+                    />
 
-                    <JobCard interview={interview} />
 
-                    <InterviewCard interview={interview} />
+                    <JobCard
+                        interview={selected}
+                    />
 
-                    <FeedbackCard interview={interview} />
+
+                    <InterviewCard
+                        interview={selected}
+                    />
+
+
+                    <FeedbackCard
+                        interview={selected}
+                    />
 
                 </div>
+
+
+                {/* =================================================
+                    RIGHT
+                ================================================= */}
 
                 <div className="space-y-6 xl:col-span-4">
 
                     <ActionCard
 
-                        interview={interview}
+                        interview={selected}
 
                         onReschedule={() => {
 
@@ -295,11 +411,19 @@ export default function InterviewDetails({
 
                     />
 
-                    <TimelineCard interview={interview} />
+
+                    <TimelineCard
+                        interview={selected}
+                    />
 
                 </div>
 
             </div>
+
+
+            {/* =====================================================
+                RESCHEDULE MODAL
+            ===================================================== */}
 
             <InterviewModal
 
@@ -309,11 +433,18 @@ export default function InterviewDetails({
 
                 loading={loading}
 
-                onClose={() => setRescheduleOpen(false)}
+                onClose={() =>
+                    setRescheduleOpen(false)
+                }
 
                 onSubmit={handleReschedule}
 
             />
+
+
+            {/* =====================================================
+                COMPLETE MODAL
+            ===================================================== */}
 
             <InterviewFeedbackModal
 
@@ -323,11 +454,18 @@ export default function InterviewDetails({
 
                 loading={loading}
 
-                onClose={() => setCompleteOpen(false)}
+                onClose={() =>
+                    setCompleteOpen(false)
+                }
 
                 onSubmit={handleComplete}
 
             />
+
+
+            {/* =====================================================
+                NEXT ROUND
+            ===================================================== */}
 
             <NextRoundModal
 
@@ -337,11 +475,19 @@ export default function InterviewDetails({
 
                 loading={loading}
 
-                onClose={() => setNextRoundOpen(false)}
+                onClose={() =>
+                    setNextRoundOpen(false)
+                }
 
                 onSubmit={handleNextRound}
 
             />
+
+
+            {/* =====================================================
+                SELECT
+            ===================================================== */}
+
             <SelectCandidateModal
 
                 open={selectOpen}
@@ -350,11 +496,19 @@ export default function InterviewDetails({
 
                 loading={loading}
 
-                onClose={() => setSelectOpen(false)}
+                onClose={() =>
+                    setSelectOpen(false)
+                }
 
                 onSubmit={handleSelect}
 
             />
+
+
+            {/* =====================================================
+                REJECT
+            ===================================================== */}
+
             <RejectModal
 
                 open={rejectOpen}
@@ -363,7 +517,9 @@ export default function InterviewDetails({
 
                 loading={loading}
 
-                onClose={() => setRejectOpen(false)}
+                onClose={() =>
+                    setRejectOpen(false)
+                }
 
                 onSubmit={handleReject}
 

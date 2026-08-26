@@ -23,26 +23,23 @@ import MeetingButton from "./MeetingButton";
 import InterviewTimeline from "./InterviewTimeline";
 
 export default function InterviewCard({
-
     interview
-
 }) {
-
     return (
-
         <div
             className="
-            rounded-3xl
-            border
-            border-slate-200
-            bg-white
-            p-7
-            shadow-sm
-            transition-all
-            duration-300
-            hover:-translate-y-1
-            hover:shadow-xl
-        "
+                rounded-2xl
+                border
+                border-slate-200/80
+                bg-white
+                p-5
+                sm:p-6
+                shadow-xs
+                transition-all
+                duration-200
+                hover:border-[#0D3B8E]/30
+                hover:shadow-md
+            "
         >
 
             <div className="flex flex-wrap items-start justify-between gap-6">
@@ -167,6 +164,7 @@ export default function InterviewCard({
                     gap-2
                     rounded-xl
                     border
+                    border-slate-200
                     px-5
                     py-3
                     font-semibold

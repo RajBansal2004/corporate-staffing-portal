@@ -149,11 +149,12 @@ export default function OfferTimeline({ offer }) {
 
         <div
             className="
-                rounded-3xl
+                rounded-2xl
                 border
+                border-slate-200/80
                 bg-white
                 p-6
-                shadow-sm
+                shadow-xs
             "
         >
 

@@ -78,7 +78,7 @@ export default function CreateJobPage() {
 
             />
 
-            <div className="rounded-2xl border bg-white shadow-sm">
+            <div className="rounded-2xl bg-white shadow-sm">
 
                 <JobForm
                     loading={loading}

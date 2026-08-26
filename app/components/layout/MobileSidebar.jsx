@@ -81,6 +81,17 @@ export default function MobileSidebar() {
 
   const initial = (user?.name || "U").charAt(0).toUpperCase();
 
+  const handleProfileClick = () => {
+    setProfileOpen(false);
+    if (user?.role === "candidate") {
+      router.push("/candidate/profile");
+    } else if (user?.role === "employee") {
+      router.push("/employee/profile");
+    } else {
+      router.push("/candidate/profile");
+    }
+  };
+
   const handleLogout = () => {
 
     setProfileOpen(false);
@@ -239,7 +250,7 @@ export default function MobileSidebar() {
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={() => setProfileOpen(false)}
+                  onClick={handleProfileClick}
                   className="flex w-full items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-slate-600 transition hover:bg-slate-50"
                 >
                   <User className="h-4 w-4 text-slate-400" />

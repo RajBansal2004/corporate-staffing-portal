@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { useParams } from "next/navigation";
-
 import { toast } from "sonner";
 
 import PageHeader from "../../../components/admin/common/PageHeader";
@@ -16,21 +14,29 @@ import { getInterview } from "../../../services/interview.service";
 
 export default function InterviewDetailsPage() {
 
-    const { id } = useParams();
+    const params = useParams();
+
+    const id = params?.id;
 
     const [loading, setLoading] = useState(true);
 
     const [interview, setInterview] = useState(null);
 
+
+    // =====================================================
+    // LOAD INTERVIEW
+    // =====================================================
+
     useEffect(() => {
 
-        if (id) {
-
-            loadInterview();
-
+        if (!id) {
+            return;
         }
 
+        loadInterview();
+
     }, [id]);
+
 
     async function loadInterview() {
 
@@ -38,25 +44,127 @@ export default function InterviewDetailsPage() {
 
             setLoading(true);
 
-            const res = await getInterview(id);
 
-            setInterview(res.data);
+            const response =
+                await getInterview(id);
 
-        }
 
-        catch (err) {
+            console.log(
+                "================================="
+            );
+
+            console.log(
+                "INTERVIEW API RESPONSE:",
+                response
+            );
+
+            console.log(
+                "INTERVIEW DATA:",
+                response?.data
+            );
+
+            console.log(
+                "MEETING LINK:",
+                response?.data?.meetingLink
+            );
+
+            console.log(
+                "LOCATION:",
+                response?.data?.location
+            );
+
+            console.log(
+                "CANDIDATE:",
+                response?.data?.candidate
+            );
+
+            console.log(
+                "RESUME:",
+                response?.data?.candidate?.resume
+            );
+
+            console.log(
+                "================================="
+            );
+
+
+            if (!response?.success || !response?.data) {
+
+                throw new Error(
+                    response?.message ||
+                    "Interview not found."
+                );
+
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Normalize API data
+            |--------------------------------------------------------------------------
+            |
+            | Backend already returns:
+            |
+            | meetingLink
+            | location
+            | candidate
+            | job
+            | application
+            |
+            | We are NOT changing the design/data structure.
+            |
+            */
+
+            const interviewData = {
+
+                ...response.data,
+
+                meetingLink:
+                    response.data.meetingLink || "",
+
+                location:
+                    response.data.location || "",
+
+                candidate:
+                    response.data.candidate || null,
+
+                job:
+                    response.data.job || null,
+
+                application:
+                    response.data.application || null,
+
+                interviewer:
+                    response.data.interviewer || null,
+
+            };
+
+
+            setInterview(interviewData);
+
+
+        } catch (error) {
+
+            console.error(
+                "INTERVIEW DETAILS ERROR:",
+                error
+            );
+
 
             toast.error(
 
-                err.response?.data?.message ||
+                error?.response?.data?.message ||
+
+                error?.message ||
 
                 "Unable to load interview."
 
             );
 
-        }
 
-        finally {
+            setInterview(null);
+
+        } finally {
 
             setLoading(false);
 
@@ -64,11 +172,21 @@ export default function InterviewDetailsPage() {
 
     }
 
+
+    // =====================================================
+    // LOADING
+    // =====================================================
+
     if (loading) {
 
         return <Loader />;
 
     }
+
+
+    // =====================================================
+    // NOT FOUND
+    // =====================================================
 
     if (!interview) {
 
@@ -78,13 +196,18 @@ export default function InterviewDetailsPage() {
 
                 title="Interview Not Found"
 
-                description="Interview does not exist."
+                description="Interview does not exist or could not be loaded."
 
             />
 
         );
 
     }
+
+
+    // =====================================================
+    // PAGE
+    // =====================================================
 
     return (
 
@@ -97,7 +220,6 @@ export default function InterviewDetailsPage() {
                 breadcrumb={[
 
                     {
-
                         label: "Interviews",
 
                         href: "/admin/interviews",
@@ -105,7 +227,6 @@ export default function InterviewDetailsPage() {
                     },
 
                     {
-
                         label: "Interview Details",
 
                     },
@@ -116,6 +237,7 @@ export default function InterviewDetailsPage() {
 
             />
 
+
             <InterviewDetails
 
                 interview={interview}
@@ -123,7 +245,6 @@ export default function InterviewDetailsPage() {
                 refresh={loadInterview}
 
             />
-            
 
         </div>
 

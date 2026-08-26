@@ -38,6 +38,8 @@ import {
 
   LucideIcon,
   User,
+  FileText,
+  Landmark,
 } from "lucide-react";
 
 export interface SidebarChild {
@@ -101,6 +103,14 @@ export const menus = {
               href: "/admin/branches",
 
               icon: Building2,
+            },
+
+            {
+              title: "Departments",
+
+              href: "/admin/departments",
+
+              icon: Layers,
             },
 
             {
@@ -262,10 +272,33 @@ export const menus = {
 
               icon: Wallet,
             },
+              {
+              title: "Notice",
+              href: "/admin/notices",
+              icon: BadgeCheck,
+            },
+              {
+              title: "Notifications",
+              href: "/admin/notifications",
+              icon: BadgeCheck,
+            },
           ],
         },
       ],
     },
+    // ==============================
+// Document Management
+// ==============================
+
+{
+  items: [
+    {
+      title: "All Documents",
+      href: "/admin/documents",
+      icon: FileText,
+    },
+  ],
+},
     // ==============================
     // Salary Management
     // ==============================
@@ -352,6 +385,22 @@ export const menus = {
               href: "/admin/testimonials",
 
               icon: MessageSquareQuote,
+            },
+            {
+              title: "Services",
+              href: "/admin/services",
+              icon: BriefcaseBusiness,
+            },
+
+            {
+              title: "Industries",
+              href: "/admin/industries",
+              icon: Building2,
+            },
+            {
+              title: "Certifications",
+              href: "/admin/certifications",
+              icon: BadgeCheck,
             },
           ],
         },
@@ -474,6 +523,11 @@ export const menus = {
 
           href: "/employee/leaves",
         },
+         {
+              title: "Notifications",
+              href: "/employee/notifications",
+              icon: BadgeCheck,
+            },
 
         {
           title: "Payroll",
@@ -558,10 +612,15 @@ export const menus = {
         {
           title: "Documents",
 
-          icon: Layers,
+          icon: FileText,
 
           href: "/candidate/documents",
         },
+         {
+              title: "Notifications",
+              href: "/candidate/notifications",
+              icon: BadgeCheck,
+            },
 
         {
           title: "Change Password",

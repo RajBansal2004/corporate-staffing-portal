@@ -1,51 +1,80 @@
 "use client";
 
 export default function VisitorsTooltip({
+    active,
+    payload,
+    label,
+}) {
 
-active,
+    if (
+        !active ||
+        !payload?.length
+    ) {
+        return null;
+    }
 
-payload,
 
-label,
+    return (
 
-}){
+        <div
+            className="
+                rounded-xl
+                border
+                border-[#EDF2F8]
+                bg-white
+                px-3
+                py-2
+                shadow-lg
+            "
+        >
 
-if(!active || !payload?.length) return null;
+            <p
+                className="
+                    text-[11px]
+                    font-medium
+                    text-slate-400
+                "
+            >
+                {label}
+            </p>
 
-return(
 
-<div
-className="
-rounded-xl
-border
-border-[#EDF2F8]
-bg-white
-px-3
-py-2
-shadow-lg
-"
->
+            <div
+                className="
+                    mt-1
+                    flex
+                    items-center
+                    gap-1.5
+                "
+            >
 
-<p className="text-[11px] font-medium text-slate-400">
+                <span
+                    className="
+                        h-2
+                        w-2
+                        rounded-full
+                        bg-[#2563EB]
+                    "
+                />
 
-{label}
 
-</p>
+                <span
+                    className="
+                        text-xs
+                        font-semibold
+                        text-[#082F74]
+                    "
+                >
+                    Visitors:{" "}
+                    {Number(
+                        payload[0]?.value || 0
+                    ).toLocaleString()}
+                </span>
 
-<div className="mt-1 flex items-center gap-1.5">
+            </div>
 
-<span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+        </div>
 
-<span className="text-xs font-semibold text-[#082F74]">
-
-Visitors: {Number(payload[0].value).toLocaleString()}
-
-</span>
-
-</div>
-
-</div>
-
-);
+    );
 
 }

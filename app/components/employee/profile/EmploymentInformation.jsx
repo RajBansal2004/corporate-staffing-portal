@@ -6,13 +6,11 @@ import Section from "./Section";
 export default function EmploymentInformation({
     employee
 }) {
+    if (!employee) return null;
 
     return (
-
         <Section title="Employment Information">
-
-            <div className="grid gap-4 sm:grid-cols-2">
-
+            <div className="grid gap-3.5 sm:grid-cols-2">
                 <InfoRow
                     label="Employee Code"
                     value={employee.employeeCode}
@@ -53,19 +51,21 @@ export default function EmploymentInformation({
                     value={employee.workLocation}
                 />
 
-                <InfoRow
-                    label="Joining Date"
-                    value={
-                        employee.joiningDate
-                            ? new Date(employee.joiningDate).toLocaleDateString()
-                            : "-"
-                    }
-                />
-
+                <div className="sm:col-span-2">
+                    <InfoRow
+                        label="Joining Date"
+                        value={
+                            employee.joiningDate
+                                ? new Date(employee.joiningDate).toLocaleDateString("en-IN", {
+                                      day: "2-digit",
+                                      month: "short",
+                                      year: "numeric",
+                                  })
+                                : "-"
+                        }
+                    />
+                </div>
             </div>
-
         </Section>
-
     );
-
 }

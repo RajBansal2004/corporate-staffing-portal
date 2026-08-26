@@ -4,6 +4,7 @@ import {
 } from "@reduxjs/toolkit";
 
 import authReducer from "./slices/authSlice";
+import notificationReducer from "./slices/notificationSlice";
 
 import storage from "redux-persist/lib/storage";
 
@@ -14,6 +15,8 @@ import {
 
 const rootReducer = combineReducers({
   auth: authReducer,
+     notification:
+            notificationReducer,
 });
 
 const persistConfig = {

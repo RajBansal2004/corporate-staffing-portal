@@ -23,37 +23,40 @@ export default function EmployeeDashboardPage() {
     return (
 
         <div className="space-y-6">
-
+            {/* Welcome Banner + 4 Stat Cards */}
             <WelcomeCard
                 employee={employee}
                 dashboard={dashboard}
                 loading={loading}
             />
 
+            {/* Middle Row: Latest HR Notices + Quick Links */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
                 <div className="lg:col-span-2">
-
                     <LatestNoticeCard
                         notices={dashboard?.notices || []}
                         loading={loading}
                     />
-
                 </div>
 
-                <QuickLinks />
-
+                <div>
+                    <QuickLinks />
+                </div>
             </div>
 
-            <LeaveBalance
-                leave={dashboard?.leave}
-                loading={loading}
-            />
+            {/* Bottom Row: Leave Balance + Need Help */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <div className="lg:col-span-2">
+                    <LeaveBalance
+                        leave={dashboard?.leave}
+                        loading={loading}
+                    />
+                </div>
 
-            <HelpCard
-                employee={employee}
-            />
-
+                <div>
+                    <HelpCard employee={employee} />
+                </div>
+            </div>
         </div>
 
     );

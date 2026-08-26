@@ -102,30 +102,6 @@ export default function ClientsPage() {
 
           },
 
-          {
-
-            placeholder: "City",
-
-            value: city,
-
-            onChange: setCity,
-
-            options: [
-
-              "Bhopal",
-
-              "Indore",
-
-              "Delhi",
-
-              "Noida",
-
-              "Mumbai",
-
-            ],
-
-          },
-
         ]}
 
       />

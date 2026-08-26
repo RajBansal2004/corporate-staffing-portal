@@ -34,7 +34,7 @@ export default function OfferSummary({ offers = [] }) {
 
     return (
 
-        <div className="rounded-3xl border bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
 
             <h2 className="text-xl font-bold">
 

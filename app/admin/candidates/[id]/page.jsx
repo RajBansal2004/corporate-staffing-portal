@@ -158,12 +158,12 @@ export default function CandidateDetailsPage() {
 
                                 <span
                                     className={`rounded-full px-5 py-2 text-sm font-bold uppercase tracking-wide ${candidate.status === "Selected"
-                                            ? "bg-green-500"
-                                            : candidate.status === "Rejected"
-                                                ? "bg-red-500"
-                                                : candidate.status === "Interview"
-                                                    ? "bg-yellow-500"
-                                                    : "bg-white text-[#0D3B8E]"
+                                        ? "bg-green-500"
+                                        : candidate.status === "Rejected"
+                                            ? "bg-red-500"
+                                            : candidate.status === "Interview"
+                                                ? "bg-yellow-500"
+                                                : "bg-white text-[#0D3B8E]"
                                         }`}
                                 >
                                     {candidate.status}
@@ -304,125 +304,125 @@ export default function CandidateDetailsPage() {
                 />
 
             </div>
-              {/* Professional Information */}
+            {/* Professional Information */}
 
-                <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2">
 
-                    <div className="rounded-3xl border bg-white p-7 shadow-sm">
+                <div className="rounded-3xl bg-white p-7 shadow-sm">
 
-                        <h2 className="mb-6 text-xl font-bold">
-                            Professional Information
-                        </h2>
+                    <h2 className="mb-6 text-xl font-bold">
+                        Professional Information
+                    </h2>
 
-                        <div className="space-y-4">
+                    <div className="space-y-4">
 
-                            <InfoCard
-                                icon={<GraduationCap size={18} />}
-                                label="Qualification"
-                                value={candidate.qualification}
-                            />
+                        <InfoCard
+                            icon={<GraduationCap size={18} />}
+                            label="Qualification"
+                            value={candidate.qualification}
+                        />
 
-                            <InfoCard
-                                icon={<Briefcase size={18} />}
-                                label="Experience"
-                                value={`${candidate.experience} Years`}
-                            />
+                        <InfoCard
+                            icon={<Briefcase size={18} />}
+                            label="Experience"
+                            value={`${candidate.experience} Years`}
+                        />
 
-                            <InfoCard
-                                icon={<MapPin size={18} />}
-                                label="Current Location"
-                                value={candidate.currentLocation}
-                            />
+                        <InfoCard
+                            icon={<MapPin size={18} />}
+                            label="Current Location"
+                            value={candidate.currentLocation}
+                        />
 
-                            <InfoCard
-                                icon={<IndianRupee size={18} />}
-                                label="Expected Salary"
-                                value={`₹ ${candidate.expectedSalary?.toLocaleString()}`}
-                            />
+                        <InfoCard
+                            icon={<IndianRupee size={18} />}
+                            label="Expected Salary"
+                            value={`₹ ${candidate.expectedSalary?.toLocaleString()}`}
+                        />
 
-                            <InfoCard
-                                icon={<IndianRupee size={18} />}
-                                label="Current Salary"
-                                value={`₹ ${candidate.currentSalary?.toLocaleString()}`}
-                            />
-
-                        </div>
-
-                    </div>
-
-                    <div className="rounded-3xl border bg-white p-7 shadow-sm">
-
-                        <h2 className="mb-6 text-xl font-bold">
-                            Contact Information
-                        </h2>
-
-                        <div className="space-y-4">
-
-                            <InfoCard
-                                icon={<Mail size={18} />}
-                                label="Email"
-                                value={candidate.user?.email}
-                            />
-
-                            <InfoCard
-                                icon={<Phone size={18} />}
-                                label="Mobile"
-                                value={candidate.user?.mobile}
-                            />
-
-                            <InfoCard
-                                icon={<User size={18} />}
-                                label="Status"
-                                value={candidate.status}
-                            />
-
-                        </div>
+                        <InfoCard
+                            icon={<IndianRupee size={18} />}
+                            label="Current Salary"
+                            value={`₹ ${candidate.currentSalary?.toLocaleString()}`}
+                        />
 
                     </div>
 
                 </div>
 
-                {/* Skills */}
+                <div className="rounded-3xl border bg-white p-7 shadow-sm">
 
-                {/* Skills */}
+                    <h2 className="mb-6 text-xl font-bold">
+                        Contact Information
+                    </h2>
 
-<div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+                    <div className="space-y-4">
 
-    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <InfoCard
+                            icon={<Mail size={18} />}
+                            label="Email"
+                            value={candidate.user?.email}
+                        />
 
-        <div>
+                        <InfoCard
+                            icon={<Phone size={18} />}
+                            label="Mobile"
+                            value={candidate.user?.mobile}
+                        />
 
-            <h2 className="text-2xl font-bold text-slate-800">
+                        <InfoCard
+                            icon={<User size={18} />}
+                            label="Status"
+                            value={candidate.status}
+                        />
 
-                Professional Skills
+                    </div>
 
-            </h2>
+                </div>
 
-            <p className="mt-1 text-sm text-slate-500">
+            </div>
 
-                Technical and professional expertise of the candidate.
+            {/* Skills */}
 
-            </p>
+            {/* Skills */}
 
-        </div>
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
 
-        <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow">
+                <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-            {candidate.skills?.length || 0} Skills
+                    <div>
 
-        </span>
+                        <h2 className="text-2xl font-bold text-slate-800">
 
-    </div>
+                            Professional Skills
 
-    {candidate.skills?.length ? (
+                        </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <p className="mt-1 text-sm text-slate-500">
 
-            {candidate.skills.map((skill, index) => (
+                            Technical and professional expertise of the candidate.
 
-                <div
-                    key={index}
-                    className="
+                        </p>
+
+                    </div>
+
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow">
+
+                        {candidate.skills?.length || 0} Skills
+
+                    </span>
+
+                </div>
+
+                {candidate.skills?.length ? (
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                        {candidate.skills.map((skill, index) => (
+
+                            <div
+                                key={index}
+                                className="
                         group
                         flex
                         items-center
@@ -439,9 +439,9 @@ export default function CandidateDetailsPage() {
                         hover:bg-blue-50
                         hover:shadow-md
                     "
-                >
+                            >
 
-                    <div className="
+                                <div className="
                         flex
                         h-10
                         w-10
@@ -457,133 +457,133 @@ export default function CandidateDetailsPage() {
                         group-hover:text-white
                     ">
 
-                        {skill.charAt(0).toUpperCase()}
+                                    {skill.charAt(0).toUpperCase()}
+
+                                </div>
+
+                                <div>
+
+                                    <h4 className="font-semibold text-slate-800">
+
+                                        {skill}
+
+                                    </h4>
+
+                                    <p className="text-xs text-slate-500">
+
+                                        Professional Skill
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        ))}
 
                     </div>
 
-                    <div>
+                ) : (
 
-                        <h4 className="font-semibold text-slate-800">
+                    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 py-16">
 
-                            {skill}
+                        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-3xl">
 
-                        </h4>
+                            💼
 
-                        <p className="text-xs text-slate-500">
+                        </div>
 
-                            Professional Skill
+                        <h3 className="text-lg font-semibold text-slate-700">
+
+                            No Skills Added
+
+                        </h3>
+
+                        <p className="mt-2 text-sm text-slate-500">
+
+                            This candidate has not added any professional skills yet.
 
                         </p>
 
                     </div>
 
-                </div>
-
-            ))}
-
-        </div>
-
-    ) : (
-
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 py-16">
-
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-slate-100 text-3xl">
-
-                💼
+                )}
 
             </div>
 
-            <h3 className="text-lg font-semibold text-slate-700">
+            {/* Social */}
 
-                No Skills Added
+            <div className="grid gap-6 md:grid-cols-3">
 
-            </h3>
+                <SocialCard
+                    title="LinkedIn"
+                    icon={<FaLinkedin size={24} className="text-[#2563EB]" />}
+                    value={candidate.linkedin}
+                />
 
-            <p className="mt-2 text-sm text-slate-500">
+                <SocialCard
+                    title="GitHub"
+                    icon={<FaGithub size={24} />}
+                    value={candidate.github}
+                />
 
-                This candidate has not added any professional skills yet.
+                <SocialCard
+                    title="Portfolio"
+                    icon={<FaGlobe size={24} className="text-green-600" />}
+                    value={candidate.portfolio}
+                />
 
-            </p>
+            </div>
 
-        </div>
+            {/* Resume */}
 
-    )}
+            <div className="rounded-3xl border bg-white p-7 shadow-sm">
 
-</div>
+                <div className="flex items-center justify-between">
 
-                {/* Social */}
+                    <div>
 
-                <div className="grid gap-6 md:grid-cols-3">
+                        <h2 className="text-xl font-bold">
 
-                    <SocialCard
-                        title="LinkedIn"
-                        icon={<FaLinkedin size={24} className="text-[#2563EB]" />}
-                        value={candidate.linkedin}
-                    />
+                            Resume
 
-                    <SocialCard
-                        title="GitHub"
-                        icon={<FaGithub size={24} />}
-                        value={candidate.github}
-                    />
+                        </h2>
 
-                    <SocialCard
-                        title="Portfolio"
-                        icon={<FaGlobe size={24} className="text-green-600" />}
-                        value={candidate.portfolio}
-                    />
+                        <p className="text-sm text-slate-500">
 
-                </div>
+                            Candidate Resume
 
-                {/* Resume */}
-
-                <div className="rounded-3xl border bg-white p-7 shadow-sm">
-
-                    <div className="flex items-center justify-between">
-
-                        <div>
-
-                            <h2 className="text-xl font-bold">
-
-                                Resume
-
-                            </h2>
-
-                            <p className="text-sm text-slate-500">
-
-                                Candidate Resume
-
-                            </p>
-
-                        </div>
-
-                        {
-
-                            candidate.resume?.url && (
-
-                                <a
-
-                                    href={candidate.resume.url}
-
-                                    target="_blank"
-
-                                    rel="noopener noreferrer"
-
-                                    className="rounded-xl bg-[#0D3B8E] px-6 py-3 text-white"
-
-                                >
-
-                                    View Resume
-
-                                </a>
-
-                            )
-
-                        }
+                        </p>
 
                     </div>
 
+                    {
+
+                        candidate.resume?.url && (
+
+                            <a
+
+                                href={candidate.resume.url}
+
+                                target="_blank"
+
+                                rel="noopener noreferrer"
+
+                                className="rounded-xl bg-[#0D3B8E] px-6 py-3 text-white"
+
+                            >
+
+                                View Resume
+
+                            </a>
+
+                        )
+
+                    }
+
                 </div>
+
+            </div>
 
         </div>
 

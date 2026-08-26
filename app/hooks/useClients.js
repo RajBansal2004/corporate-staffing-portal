@@ -7,7 +7,6 @@ import {
   getClients,
   deleteClient,
 } from "../services/client.service";
-
 export default function useClients() {
 
   const [clients, setClients] = useState([]);

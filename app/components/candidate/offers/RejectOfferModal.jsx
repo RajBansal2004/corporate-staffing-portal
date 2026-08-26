@@ -150,6 +150,7 @@ export default function RejectOfferModal({
                         items-center
                         justify-between
                         border-b
+                        border-slate-100
                         p-6
                     "
 
@@ -276,6 +277,7 @@ export default function RejectOfferModal({
                         justify-end
                         gap-3
                         border-t
+                        border-slate-100
                         p-6
                     "
 
@@ -290,6 +292,7 @@ export default function RejectOfferModal({
                         className="
                             rounded-xl
                             border
+                            border-slate-200
                             px-5
                             py-3
                             font-semibold

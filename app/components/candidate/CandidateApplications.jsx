@@ -38,9 +38,9 @@ applications=[]
 
 return(
 
-<div className="rounded-3xl border border-slate-200 bg-white shadow-sm">
+<div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs">
 
-<div className="flex items-center justify-between p-6 border-b">
+<div className="flex items-center justify-between p-6 border-b border-slate-100">
 
 <h2 className="text-xl font-bold">
 
@@ -91,6 +91,7 @@ key={item._id}
 className="
 group
 border-b
+border-slate-100
 last:border-none
 p-6
 transition

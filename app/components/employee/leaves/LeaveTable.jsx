@@ -123,26 +123,22 @@ export default function LeaveTable({
     }
 
     if (loading) {
-
         return <LeaveSkeleton />;
-
     }
 
     if (!loading && !data.length) {
-
-        return <LeaveEmptyState />;
-
+        return (
+            <div className="overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200/80 bg-white shadow-xs">
+                <LeaveEmptyState />
+            </div>
+        );
     }
 
     return (
-
-        <div className="overflow-hidden rounded-b-3xl">
-
-            <div className="hidden xl:block overflow-x-auto border border-slate-400 rounded-xl">
-
-                <table className="min-w-full overflow-hidden rounded-xl border border-slate-200">
-
-                    <thead className="border-y border-slate-200 bg-slate-50">
+        <div className="overflow-hidden rounded-2xl sm:rounded-[20px] border border-slate-200/80 bg-white shadow-xs">
+            <div className="hidden xl:block overflow-x-auto">
+                <table className="min-w-full border-collapse">
+                    <thead className="border-b border-slate-200/80 bg-slate-50/80">
 
                         <tr>
                             {/* Select */}

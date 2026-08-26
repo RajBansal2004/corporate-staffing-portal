@@ -19,6 +19,7 @@ import PayrollReportFilters from "../../../components/admin/reports/PayrollRepor
 import PayrollReportTable from "../../../components/admin/reports/PayrollReportTable";
 
 import Pagination from "../../../components/admin/common/Pagination";
+
 export default function PayrollReportPage() {
     const [payrolls, setPayrolls] = useState([]);
 

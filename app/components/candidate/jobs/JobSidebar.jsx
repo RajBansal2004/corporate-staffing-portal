@@ -4,7 +4,7 @@ export default function JobSidebar({ job }) {
 
     return (
 
-        <div className="rounded-2xl border bg-white p-6">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
 
             <h2 className="mb-6 text-lg font-semibold">
 

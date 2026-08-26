@@ -48,7 +48,7 @@ function Section({ title, text }) {
 
     return (
 
-        <div className="rounded-2xl border bg-white p-6">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
 
             <h2 className="mb-4 text-xl font-semibold">
 

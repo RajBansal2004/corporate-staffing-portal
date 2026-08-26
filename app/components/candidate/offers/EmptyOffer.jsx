@@ -14,71 +14,67 @@ export default function EmptyOffer() {
 
         <div
             className="
-                rounded-3xl
+                rounded-2xl
                 border
+                border-slate-200/80
                 bg-white
-                py-20
+                p-12
+                sm:p-16
                 text-center
-                shadow-sm
+                shadow-xs
             "
         >
-
             <div
                 className="
                     mx-auto
                     flex
-                    h-20
-                    w-20
+                    h-16
+                    w-16
                     items-center
                     justify-center
-                    rounded-full
-                    bg-blue-100
+                    rounded-2xl
+                    bg-[#EEF4FF]
+                    border
+                    border-[#0D3B8E]/15
+                    text-[#0D3B8E]
+                    shadow-2xs
                 "
             >
-
                 <BriefcaseBusiness
-                    size={40}
-                    className="text-blue-600"
+                    size={32}
+                    className="text-[#0D3B8E]"
                 />
-
             </div>
 
-            <h2 className="mt-6 text-3xl font-bold">
-
+            <h2 className="mt-5 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 No Offers Found
-
             </h2>
 
-            <p className="mx-auto mt-4 max-w-lg text-slate-500">
-
-                You don't have any offers at the moment.
-                Once HR sends an offer, it will appear here.
-
+            <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm text-slate-500 font-medium">
+                You don't have any offers at the moment. Once HR sends an offer, it will appear here.
             </p>
 
             <Link
-
                 href="/candidate/jobs"
-
                 className="
-                    mt-8
+                    mt-6
                     inline-flex
+                    items-center
                     rounded-xl
-                    bg-blue-600
-                    px-6
-                    py-3
+                    bg-[#0D3B8E]
+                    hover:bg-[#092B6B]
+                    px-5
+                    py-2.5
+                    text-xs
+                    sm:text-sm
                     font-semibold
                     text-white
-                    transition
-                    hover:bg-blue-700
+                    shadow-2xs
+                    transition-all
                 "
-
             >
-
                 Browse Jobs
-
             </Link>
-
         </div>
 
     );

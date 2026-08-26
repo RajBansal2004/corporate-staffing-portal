@@ -13,24 +13,83 @@ import {
 import PayrollStatusBadge from "./PayrollStatusBadge";
 
 export default function PayrollTableRow({
-
     payroll,
-
     onApprove,
-
     onPay,
-
     onDelete
-
 }) {
 
-    const employee = payroll.employee || {};
+    /*
+    |--------------------------------------------------------------------------
+    | Employee
+    |--------------------------------------------------------------------------
+    |
+    | Backend response:
+    |
+    | employee: {
+    |     name: "Harsh sharma",
+    |     employeeCode: "EMP-2026-000001",
+    |     ...
+    | }
+    |
+    | Old frontend was looking for:
+    | employee.fullName
+    | employee.employeeId
+    | employee.code
+    |
+    | That's why N/A was appearing.
+    |
+    */
 
-    const grossSalary = Number(payroll.grossSalary || 0);
+    const employee = payroll?.employee || {};
 
-    const deduction = Number(payroll.totalDeduction || payroll.deduction || 0);
+    const employeeName =
+        employee?.name ||
+        employee?.fullName ||
+        employee?.user?.name ||
+        "N/A";
 
-    const netSalary = Number(payroll.netSalary || 0);
+    const employeeCode =
+        employee?.employeeCode ||
+        employee?.employeeId ||
+        employee?.code ||
+        "--";
+
+    /*
+    |--------------------------------------------------------------------------
+    | Salary
+    |--------------------------------------------------------------------------
+    */
+
+    const grossSalary = Number(
+        payroll?.grossSalary || 0
+    );
+
+    const deduction = Number(
+        payroll?.totalDeductions ??
+        payroll?.totalDeduction ??
+        payroll?.deduction ??
+        0
+    );
+
+    const netSalary = Number(
+        payroll?.netSalary || 0
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Initial
+    |--------------------------------------------------------------------------
+    */
+
+    const employeeInitial =
+        employeeName !== "N/A"
+            ? employeeName
+                .trim()
+                .charAt(0)
+                .toUpperCase()
+            : "E";
+
 
     return (
 
@@ -43,19 +102,25 @@ export default function PayrollTableRow({
             "
         >
 
-            {/* Employee */}
+            {/* =====================================================
+                Employee
+            ====================================================== */}
 
             <td className="px-6 py-4">
 
                 <div className="flex items-center gap-4">
+
+                    {/* Avatar */}
 
                     <div
                         className="
                             flex
                             h-11
                             w-11
+                            shrink-0
                             items-center
                             justify-center
+                            overflow-hidden
                             rounded-full
                             bg-blue-100
                             font-semibold
@@ -63,45 +128,51 @@ export default function PayrollTableRow({
                         "
                     >
 
-                        {
+                        {employee?.profileImage ? (
 
-                            employee.fullName
+                            <img
+                                src={employee.profileImage}
+                                alt={employeeName}
+                                className="
+                                    h-full
+                                    w-full
+                                    object-cover
+                                "
+                            />
 
-                                ?.charAt(0)
+                        ) : (
 
-                                ?.toUpperCase()
+                            employeeInitial
 
-                                || "E"
-
-                        }
+                        )}
 
                     </div>
 
-                    <div>
 
-                        <h4 className="font-semibold text-slate-900">
+                    {/* Employee Info */}
 
-                            {
+                    <div className="min-w-0">
 
-                                employee.fullName ||
+                        <h4
+                            className="
+                                truncate
+                                font-semibold
+                                text-slate-900
+                            "
+                        >
 
-                                "N/A"
-
-                            }
+                            {employeeName}
 
                         </h4>
 
-                        <p className="text-sm text-slate-500">
+                        <p
+                            className="
+                                text-sm
+                                text-slate-500
+                            "
+                        >
 
-                            {
-
-                                employee.employeeId ||
-
-                                employee.code ||
-
-                                "--"
-
-                            }
+                            {employeeCode}
 
                         </p>
 
@@ -111,21 +182,34 @@ export default function PayrollTableRow({
 
             </td>
 
-            {/* Month */}
+
+            {/* =====================================================
+                Month
+            ====================================================== */}
 
             <td className="px-6 py-4">
 
                 <div>
 
-                    <p className="font-medium text-slate-800">
+                    <p
+                        className="
+                            font-medium
+                            text-slate-800
+                        "
+                    >
 
-                        {payroll.month}
+                        {payroll?.month || "--"}
 
                     </p>
 
-                    <p className="text-sm text-slate-500">
+                    <p
+                        className="
+                            text-sm
+                            text-slate-500
+                        "
+                    >
 
-                        {payroll.year}
+                        {payroll?.year || "--"}
 
                     </p>
 
@@ -133,27 +217,55 @@ export default function PayrollTableRow({
 
             </td>
 
-            {/* Gross */}
 
-            <td className="px-6 py-4 font-semibold text-slate-900">
+            {/* =====================================================
+                Gross Salary
+            ====================================================== */}
+
+            <td
+                className="
+                    px-6
+                    py-4
+                    font-semibold
+                    text-slate-900
+                "
+            >
 
                 ₹ {grossSalary.toLocaleString("en-IN")}
 
             </td>
 
-            {/* Deduction */}
 
-            <td className="px-6 py-4 font-medium text-red-600">
+            {/* =====================================================
+                Deduction
+            ====================================================== */}
+
+            <td
+                className="
+                    px-6
+                    py-4
+                    font-medium
+                    text-red-600
+                "
+            >
 
                 ₹ {deduction.toLocaleString("en-IN")}
 
             </td>
 
-            {/* Net */}
+
+            {/* =====================================================
+                Net Salary
+            ====================================================== */}
 
             <td className="px-6 py-4">
 
-                <span className="font-bold text-emerald-700">
+                <span
+                    className="
+                        font-bold
+                        text-emerald-700
+                    "
+                >
 
                     ₹ {netSalary.toLocaleString("en-IN")}
 
@@ -161,28 +273,32 @@ export default function PayrollTableRow({
 
             </td>
 
-            {/* Status */}
+
+            {/* =====================================================
+                Status
+            ====================================================== */}
 
             <td className="px-6 py-4">
 
                 <PayrollStatusBadge
-
-                    status={payroll.paymentStatus}
-
+                    status={payroll?.paymentStatus}
                 />
 
             </td>
 
-            {/* Actions */}
+
+            {/* =====================================================
+                Actions
+            ====================================================== */}
 
             <td className="px-6 py-4">
 
                 <div className="flex items-center gap-2">
 
+                    {/* View */}
+
                     <Link
-
                         href={`/admin/payroll/${payroll._id}`}
-
                         className="
                             rounded-lg
                             border
@@ -191,19 +307,18 @@ export default function PayrollTableRow({
                             transition
                             hover:bg-slate-100
                         "
-
                         title="View"
-
                     >
 
                         <Eye size={17} />
 
                     </Link>
 
+
+                    {/* Salary Slip */}
+
                     <Link
-
                         href={`/admin/payroll/${payroll._id}/salary-slip`}
-
                         className="
                             rounded-lg
                             border
@@ -212,85 +327,72 @@ export default function PayrollTableRow({
                             transition
                             hover:bg-slate-100
                         "
-
                         title="Salary Slip"
-
                     >
 
                         <FileText size={17} />
 
                     </Link>
 
-                    {
 
-                        payroll.paymentStatus === "Draft" && (
+                    {/* Approve */}
 
-                            <button
+                    {payroll?.paymentStatus === "Draft" && (
 
-                                onClick={() =>
+                        <button
+                            onClick={() =>
+                                onApprove(payroll._id)
+                            }
+                            className="
+                                rounded-lg
+                                bg-blue-600
+                                p-2
+                                text-white
+                                transition
+                                hover:bg-blue-700
+                            "
+                            title="Approve"
+                        >
 
-                                    onApprove(payroll._id)
+                            <CheckCircle2 size={17} />
 
-                                }
+                        </button>
 
-                                className="
-                                    rounded-lg
-                                    bg-blue-600
-                                    p-2
-                                    text-white
-                                    transition
-                                    hover:bg-blue-700
-                                "
+                    )}
 
-                                title="Approve"
 
-                            >
+                    {/* Mark Paid */}
 
-                                <CheckCircle2 size={17} />
+                    {payroll?.paymentStatus === "Approved" && (
 
-                            </button>
+                        <button
+                            onClick={() =>
+                                onPay(payroll)
+                            }
+                            className="
+                                rounded-lg
+                                bg-emerald-600
+                                p-2
+                                text-white
+                                transition
+                                hover:bg-emerald-700
+                            "
+                            title="Mark Paid"
+                        >
 
-                        )
+                            <Wallet size={17} />
 
-                    }
+                        </button>
 
-                    {
+                    )}
 
-                        payroll.paymentStatus === "Approved" && (
 
-                            <button
-
-                             onClick={() => onPay(payroll)}
-
-                                className="
-                                    rounded-lg
-                                    bg-emerald-600
-                                    p-2
-                                    text-white
-                                    transition
-                                    hover:bg-emerald-700
-                                "
-
-                                title="Mark Paid"
-
-                            >
-
-                                <Wallet size={17} />
-
-                            </button>
-
-                        )
-
-                    }
+                    {/* Delete */}
 
                     <button
-
                         onClick={() =>
-
                             onDelete(payroll._id)
-
                         }
-
                         className="
                             rounded-lg
                             bg-red-50
@@ -299,9 +401,7 @@ export default function PayrollTableRow({
                             transition
                             hover:bg-red-100
                         "
-
                         title="Delete"
-
                     >
 
                         <Trash2 size={17} />

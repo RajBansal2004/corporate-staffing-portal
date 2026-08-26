@@ -6,13 +6,11 @@ import Section from "./Section";
 export default function BankInformation({
     employee
 }) {
+    if (!employee) return null;
 
     return (
-
         <Section title="Bank Information">
-
-            <div className="grid gap-4">
-
+            <div className="grid gap-3.5 sm:grid-cols-2">
                 <InfoRow
                     label="Bank Name"
                     value={employee.bankName}
@@ -42,11 +40,7 @@ export default function BankInformation({
                     label="Salary Cycle"
                     value={employee.salaryCycle}
                 />
-
             </div>
-
         </Section>
-
     );
-
 }

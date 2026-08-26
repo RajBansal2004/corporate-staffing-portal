@@ -18,7 +18,7 @@ export default function OfferSkeleton() {
 
                             key={i}
 
-                            className="rounded-3xl border p-6"
+                            className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-xs"
 
                         >
 

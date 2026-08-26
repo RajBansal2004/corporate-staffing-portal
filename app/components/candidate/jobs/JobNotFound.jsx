@@ -9,13 +9,13 @@ export default function JobNotFound() {
 
         <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
 
-            <div className="max-w-lg w-full rounded-3xl bg-white shadow-xl border p-10 text-center">
+            <div className="max-w-lg w-full rounded-2xl bg-white shadow-xl border border-slate-200/80 p-10 text-center">
 
-                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-blue-50">
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#EEF4FF]">
 
                     <SearchX
                         size={48}
-                        className="text-blue-600"
+                        className="text-[#0D3B8E]"
                     />
 
                 </div>
@@ -39,7 +39,7 @@ export default function JobNotFound() {
 
                         onClick={() => history.back()}
 
-                        className="flex-1 rounded-xl border px-5 py-3 font-semibold hover:bg-slate-100 transition"
+                        className="flex-1 rounded-xl border border-slate-200 px-5 py-3 font-semibold hover:bg-slate-50 transition"
 
                     >
 
@@ -57,7 +57,7 @@ export default function JobNotFound() {
 
                         href="/candidate/jobs"
 
-                        className="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-700 transition"
+                        className="flex-1 rounded-xl bg-[#0D3B8E] px-5 py-3 text-center font-semibold text-white hover:bg-[#092B6B] transition"
 
                     >
 

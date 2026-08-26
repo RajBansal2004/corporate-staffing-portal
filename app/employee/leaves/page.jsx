@@ -56,9 +56,7 @@ export default function EmployeeLeaveDashboard() {
     }
 
     return (
-
-        <div className="space-y-8">
-
+        <div className="space-y-6">
             <LeaveHero
                 employee={employee}
                 balance={balance.casual}
@@ -82,9 +80,7 @@ export default function EmployeeLeaveDashboard() {
                     limit: history.length
                 }}
             />
-
         </div>
-
     );
 
 }

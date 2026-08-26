@@ -84,9 +84,7 @@ export default function JoiningPage() {
             );
 
 
-            setJoinings(
-                res.data || []
-            );
+            setJoinings(res.data || []);
 
 
             setPagination({

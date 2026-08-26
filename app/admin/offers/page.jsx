@@ -76,9 +76,7 @@ export default function OfferPage() {
                 limit
             );
 
-            setOffers(
-                res.data || []
-            );
+            setOffers(res.data || []);
 
 
             setPagination({

@@ -241,7 +241,7 @@ export default function RequirementForm({
 
             onSubmit={handleSubmit}
 
-            className="space-y-8 p-6"
+            className="space-y-8 p-6 bg-white rounded-lg"
 
         >
 
