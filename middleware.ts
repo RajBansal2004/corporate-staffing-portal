@@ -61,7 +61,7 @@ export function middleware(req: NextRequest) {
         !token
     ) {
         return NextResponse.redirect(
-            new URL("/login", req.url)
+            new URL("/admin/login", req.url)
         );
     }
 

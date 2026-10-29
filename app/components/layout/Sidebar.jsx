@@ -31,7 +31,7 @@ export default function Sidebar({ collapsed = false, onToggleCollapse }) {
 
     clearTokens();
 
-    router.replace("/login");
+    router.replace("/");
 
     router.refresh();
 
@@ -144,7 +144,7 @@ export default function Sidebar({ collapsed = false, onToggleCollapse }) {
               "
             >
 
-              SV INFRATECH
+              HRMS
 
             </h6>
 

@@ -100,7 +100,7 @@ export default function MobileSidebar() {
 
     clearTokens();
 
-    router.replace("/login");
+    router.replace("/");
 
     router.refresh();
 
@@ -390,7 +390,7 @@ export default function MobileSidebar() {
             <div>
 
               <h2 className="text-sm font-bold">
-                SV INFRATECH
+                HRMS
               </h2>
 
               <p className="text-[9px] uppercase tracking-wider text-white/70">

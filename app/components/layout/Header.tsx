@@ -92,7 +92,7 @@ export default function Header() {
               <div>
 
                 <h2 className="text-[21px] font-bold tracking-tight text-[#0D3B8E] leading-none">
-                  SV INFRATECH
+                  HRMS
                 </h2>
 
                 <p className="text-[11px] uppercase tracking-[2px] text-slate-500 mt-1">

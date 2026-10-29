@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, PhoneCall } from "lucide-react";
+import Link from "next/link";
 
 export default function ContactCTA() {
   return (
@@ -152,39 +153,30 @@ export default function ContactCTA() {
               <ArrowRight size={18} />
             </button>
 
-            <button
+            <Link
+              href="/contact-us"
               className="
-              inline-flex
-              items-center
-              gap-3
-
-              rounded-xl
-
-              border
-              border-white/30
-
-              bg-white/10
-
-              px-8
-              py-4
-
-              font-semibold
-
-              text-white
-
-              backdrop-blur
-
-              transition-all
-              duration-300
-
-              hover:bg-white
-              hover:text-[#0D3B8E]
-              "
+    inline-flex
+    items-center
+    gap-3
+    rounded-xl
+    border
+    border-white/30
+    bg-white/10
+    px-8
+    py-4
+    font-semibold
+    text-white
+    backdrop-blur
+    transition-all
+    duration-300
+    hover:bg-white
+    hover:text-[#0D3B8E]
+  "
             >
               <PhoneCall size={18} />
-
               Contact Us
-            </button>
+            </Link>
 
           </div>
 

@@ -41,7 +41,7 @@ export default function MobileSidebar() {
 
     setOpen(false);
 
-    router.replace("/login");
+    router.replace("/");
 
     router.refresh();
   };

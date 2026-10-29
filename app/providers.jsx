@@ -57,9 +57,9 @@ function SVInfratechLoader() {
         <div className="sv-brand">
 
           <h1>
-            <span className="sv-brand-sv">SV</span>{" "}
+            <span className="sv-brand-sv">HR</span>{" "}
             <span className="sv-brand-infra">
-              INFRATECH
+              MS
             </span>
           </h1>
 

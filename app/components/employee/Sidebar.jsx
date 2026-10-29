@@ -36,7 +36,7 @@ export default function Sidebar() {
 
     clearTokens();
 
-    router.replace("/login");
+    router.replace("/");
 
     router.refresh();
 

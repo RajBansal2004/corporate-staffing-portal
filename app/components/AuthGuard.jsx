@@ -16,7 +16,6 @@ export default function AuthGuard({ children }) {
 
     // Public auth pages
     const publicPages = [
-        "/login",
         "/admin/login",
         "/admin/forgot-password",
         "/admin/reset-password",
@@ -28,6 +27,7 @@ export default function AuthGuard({ children }) {
         "/candidate/forgot-password",
         "/candidate/reset-password",
         "/reset-password",
+        "/certifications",
     ];
 
     const isPublicPage = publicPages.includes(pathname);
@@ -52,7 +52,7 @@ export default function AuthGuard({ children }) {
 
             } else {
 
-                router.replace("/login");
+                return;
 
             }
 

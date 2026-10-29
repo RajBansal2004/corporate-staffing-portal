@@ -132,10 +132,28 @@ api.interceptors.response.use(
 
         processQueue(err);
 
+        // clearTokens();
+
+        // window.location.href =
+        //   "/login";
+
+        // return Promise.reject(err);
+
         clearTokens();
 
-        window.location.href =
-          "/login";
+        const pathname = window.location.pathname;
+
+        if (pathname.startsWith("/admin")) {
+          window.location.href = "/admin/login";
+        } else if (pathname.startsWith("/employee")) {
+          window.location.href = "/employee/login";
+        } else if (pathname.startsWith("/candidate")) {
+          window.location.href = "/candidate/login";
+        } else {
+          // Public pages ko login par redirect mat karo.
+          // Protected non-role routes ke liye redirect yahan
+          // tabhi add karo jab unka correct login route decide ho.
+        }
 
         return Promise.reject(err);
 

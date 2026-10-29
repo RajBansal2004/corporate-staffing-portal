@@ -31,11 +31,16 @@ export default function RoleGuard({
     useEffect(() => {
 
         if (!isAuthenticated) {
-
-            router.replace("/login");
-
+            router.replace(
+                role === "admin"
+                    ? "/admin/login"
+                    : role === "employee"
+                        ? "/employee/login"
+                        : role === "candidate"
+                            ? "/candidate/login"
+                            : "/"
+            );
             return;
-
         }
 
         if (

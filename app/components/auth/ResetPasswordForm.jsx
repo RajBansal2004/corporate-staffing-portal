@@ -53,7 +53,7 @@ export default function ResetPasswordForm() {
 
             toast.success("Password updated successfully.");
 
-            router.push("/login");
+            router.push("/");
 
         }
 

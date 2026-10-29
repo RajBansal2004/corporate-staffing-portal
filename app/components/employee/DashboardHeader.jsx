@@ -92,7 +92,7 @@ export default function DashboardHeader({ onToggleSidebar }) {
     setProfileOpen(false);
     dispatch(logout());
     clearTokens();
-    router.replace("/login");
+    router.replace("/");
     router.refresh();
   };
   const handleNotificationClick = () => {

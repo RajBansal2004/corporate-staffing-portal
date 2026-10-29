@@ -221,7 +221,7 @@ export default function LoginForm({
               </div>
               <div className="text-left">
                 <h2 className="text-[17px] font-bold tracking-tight text-[#0D3B8E] leading-none">
-                  SV INFRATECH
+                  HRMS
                 </h2>
                 <p className="text-[9px] font-semibold uppercase tracking-[1.6px] text-slate-500 mt-0.5">
                   SERVICES PRIVATE LIMITED
@@ -365,7 +365,7 @@ export default function LoginForm({
               </div>
               <div className="text-left">
                 <h2 className="text-[14px] sm:text-[14.5px] font-bold tracking-tight text-[#0D3B8E] leading-none">
-                  SV INFRATECH
+                  HRMS
                 </h2>
                 <p className="text-[8px] font-semibold uppercase tracking-[1.4px] text-slate-500 mt-0.5">
                   SERVICES PRIVATE LIMITED

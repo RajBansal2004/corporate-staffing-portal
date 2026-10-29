@@ -103,7 +103,7 @@ export default function SalarySlipCard({ data }) {
                 text-[#0D3B8E]
             "
         >
-            SV INFRATECH
+            HRMS
         </h1>
 
         <p className="mt-2 text-sm font-medium tracking-wide text-slate-500">

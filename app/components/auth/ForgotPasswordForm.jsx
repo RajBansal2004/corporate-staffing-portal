@@ -126,7 +126,7 @@ export default function ForgotPasswordForm({
                         </div>
                         <div className="text-left">
                             <h2 className="text-[15px] sm:text-[16px] font-bold tracking-tight text-[#0D3B8E] leading-none">
-                                SV INFRATECH
+                                HRMS
                             </h2>
                             <p className="text-[8px] sm:text-[8.5px] font-semibold uppercase tracking-[1.5px] text-slate-500 mt-0.5">
                                 SERVICES PRIVATE LIMITED
